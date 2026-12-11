@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-11T08:36:20.474Z",
+  "commit": "e92d0bb",
+  "package": "0.1.0",
+  "node": "v24.21.0",
+  "files": [
+    {
+      "path": "core/select/semantic.mjs",
+      "bytes": 15496,
+      "sha256": "653208acd0a969fd7d499c1bc6c12981636e7b0c3ac293a0d9be1a88183295ec"
+    },
+    {
+      "path": "core/runtime/app.mjs",
+      "bytes": 228274,
+      "sha256": "ba6e8e7fa309fbe6b6ed27b233b6fdfb3289dcfc0b6b305f1ca2bb1176ff300d"
+    },
+    {
+      "path": "core/select/necessity.mjs",
+      "bytes": 11473,
+      "sha256": "7b9e3e05580377d80df62734fa9d3a665bc9caa825bb7e94c0beed4ff74025c5"
+    },
+    {
+      "path": "core/config/limits.mjs",
+      "bytes": 2342,
+      "sha256": "a3fe7c67834cf4627e25c17f8108908cce0e8a942a8acdf33fbee7643d0af58b"
+    },
+    {
+      "path": "core/config/schema.mjs",
+      "bytes": 46476,
+      "sha256": "c0292d94cf8e70bc7694fdf2463c415c2dde7e99ecd9a0d90f345c3a95bba4c8"
+    },
+    {
+      "path": "client/index.js",
+      "bytes": 55281,
+      "sha256": "34f430de52db6a518599e195239a032237d8798a844fc7f9fc0007fddd5db273"
+    },
+    {
+      "path": "eval/reflex2-p14-runner.mjs",
+      "bytes": 28225,
+      "sha256": "b372fcb5469c6b4dc8a8ffc4cf4a91f3525916261a279ee8f8925ebfe5ca9e88"
+    },
+    {
+      "path": "test/unit/l2-joint.test.mjs",
+      "bytes": 3958,
+      "sha256": "55dc2808764b84b89d816460e57c3d95d2af6ce3b3185b44154ed4783d117872"
+    },
+    {
+      "path": "package.json",
+      "bytes": 5508,
+      "sha256": "fe56df760378cee65660062684fa6f279ff352cc5d6945572472b8fbf82d6cf4"
+    }
+  ],
+  "testSuite": {
+    "tests": 855,
+    "pass": 836,
+    "fail": 0,
+    "skipped": 19,
+    "command": "npm test"
+  },
+  "l2": {
+    "model": "deepseek-v4.1-flash",
+    "joint": true,
+    "timeoutMs": 45000,
+    "maxCandidates": 24
+  },
+  "realRuns": {
+    "A": {
+      "requests": 27,
+      "tokens": 657924,
+      "injections": 0,
+      "answer": "p14-runs/A/answer.md"
+    },
+    "B": {
+      "requests": 44,
+      "tokens": 799653,
+      "injections": 4,
+      "answer": "p14-runs/B/answer.md",
+      "injectedFactIds": [
+        "F99b9cbbf0c",
+        "F17dba49c9e",
+        "Fc9595f7f74",
+        "F991d9611e7"
+      ]
+    }
+  },
+  "confound": "A maxOutputTokens=8192, B maxOutputTokens=16384"
+}

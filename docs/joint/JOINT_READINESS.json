@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T07:22:51.881Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__REFLEX2_LIFECYCLE_FIXED_ZERO_CALL",
+  "generatedAt": "2026-12-11T08:36:48.463Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__LIFECYCLE_FIXED__P14_REAL_AB_COMPLETE_PROVISIONAL",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -24,26 +24,26 @@
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
     },
     "REFLEX2": {
-      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_gates_verified__real_runs_budget_stopped_not_evaluable__task_lifecycle_product_fix_zero_call",
-      "detail": "The P13 gates were verified and the two real runs executed. Both stopped on per_run_token_cap at the 9th model request, before a final answer: A used 47,205 tokens and B 44,535 tokens, each with 8 requests. A produced an empty answer; B produced only a preamble. B had one active memory_recall (4 facts delivered) but zero automatic injections; the automatic path served 74 candidates and abstained 218 times. The experiment is NOT_EVALUABLE; the failure is the final-answer reservation mechanism, not a Reflex result. Real desktop audit showed four Needs from one task book (R2/R12/R7 identical question + R15 instruction fragment), no task model/lifecycle because reflex2.enabled defaulted false, and old Needs still open after a new task. The lifecycle fix always creates the task model, parses long task books into sections, dedupes knowledge Needs, advances taskGeneration on acceptance/new task, expires old-generation Needs (task_closed), rebases the pool and drops stale recall; 12 new zero-call tests pass."
+      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_real_runs_not_evaluable__lifecycle_fixed__p14_joint_l2_real_ab_complete_provisional",
+      "detail": "The P13 gates were verified and the two real runs executed. Both stopped on per_run_token_cap at the 9th model request, before a final answer: A used 47,205 tokens and B 44,535 tokens, each with 8 requests. A produced an empty answer; B produced only a preamble. B had one active memory_recall (4 facts delivered) but zero automatic injections; the automatic path served 74 candidates and abstained 218 times. The experiment is NOT_EVALUABLE; the failure is the final-answer reservation mechanism, not a Reflex result. Real desktop audit showed four Needs from one task book (R2/R12/R7 identical question + R15 instruction fragment), no task model/lifecycle because reflex2.enabled defaulted false, and old Needs still open after a new task. The lifecycle fix always creates the task model, parses long task books into sections, dedupes knowledge Needs, advances taskGeneration on acceptance/new task, expires old-generation Needs (task_closed), rebases the pool and drops stale recall; 12 new zero-call tests pass. P14 wired joint L2 after L1/before hard gates and completed real A/B HI2821 tasks; B delivered four L2-selected facts in actual requests and both arms produced complete answers. No independent evaluator; output-limit confound remains."
     },
     "P6": {
       "status": "pass_with_limitations",
       "detail": "Read-only historical Session association, unified RollingCandidatePool, task boundary handling, schema-2 persistence, compaction A-G and actual DSH Mock Provider request capture are implemented. P6 uses a local frozen archive/topic root; it does not call or modify production OpenViking."
     },
     "P7": {
-      "status": "not_evaluable_budget_stopped_runtime_changed_refreeze_required",
-      "detail": "Both authorized real runs were consumed but neither produced a complete answer. The two-run authorization is exhausted; no rerun is allowed. The research question remains unanswered. The runtime changed after P13 (task lifecycle fix); a future real run must re-freeze both arms with the same runtime/config."
+      "status": "p14_real_ab_completed_provisional",
+      "detail": "Real A/B completed. A: 27 requests, 657,924 tokens, 0 injections, 10,304-char answer. B: 44 requests (20 L2 calls), 799,653 tokens, 4 injections, 5,922-char answer. Both provisional 16/16; A maxOutputTokens=8192 vs B=16384 is a confound."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "db29926",
+      "commit": "e92d0bb",
       "branch": "joint/m14964-integration",
       "workingTree": "real-run evidence and report added; unrelated ledger/e2e dirt excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
-      "tests": "853 tests: 834 pass, 0 fail, 19 skipped",
+      "tests": "855 tests: 836 pass, 0 fail, 19 skipped",
       "measuredContentCommit": "127faec",
       "fullFileList": {
         "path": "JOINT_RUNTIME_FILES.json",
@@ -52,7 +52,7 @@
       },
       "attributionBaseCommit": "6002379",
       "p6Baseline": "2e85a77",
-      "testsDetail": "Full npm test after the lifecycle fix; includes 12 new zero-call lifecycle regressions (A-K, real four-Need pattern, ten-task accumulation).",
+      "testsDetail": "Includes two L2 joint tests, lifecycle A-M tests, and the full existing suite.",
       "baseCommit": "c6f13b9",
       "deliveryCommit": "4bc2b1c"
     },
@@ -301,6 +301,16 @@
       "embeddings": 0,
       "retries": 0,
       "note": "Both runs stopped on per_run_token_cap; authorization exhausted."
+    },
+    "reflex2P14": {
+      "runsCompleted": 2,
+      "validAnswers": 2,
+      "modelRequests": 71,
+      "tokens": 1457577,
+      "injections": 4,
+      "l2Calls": 20,
+      "embeddings": 0,
+      "note": "Final A+B; includes 20 L2 requests. Earlier setup failures are archived separately."
     }
   },
   "independentReview": {
@@ -364,6 +374,15 @@
       "realEmbeddings": false,
       "productionAccess": false,
       "rerunAllowed": false
+    },
+    "reflex2P14": {
+      "realRunsStarted": true,
+      "runsCompleted": 2,
+      "completeAnswers": 2,
+      "realCompletions": true,
+      "realEmbeddings": false,
+      "l2Real": true,
+      "productionAccess": false
     }
   },
   "releaseGate": {
@@ -668,12 +687,12 @@
     "realCompletionCalls": 0,
     "realEmbeddingCalls": 0,
     "fullSuite": {
-      "tests": 853,
-      "pass": 834,
+      "tests": 855,
+      "pass": 836,
       "fail": 0,
       "skipped": 19,
       "command": "npm test",
-      "durationMs": 8595.9554
+      "durationMs": 8251.3614
     },
     "checks": {
       "readOnlyArchiveAdapter": true,
@@ -1099,8 +1118,8 @@
       },
       {
         "path": "client/index.js",
-        "bytes": 53905,
-        "sha256": "df956d3dd4bb139d63e1590893170b55fbdeb071d562f4cdb0620480c25c35ef"
+        "bytes": 55281,
+        "sha256": "34f430de52db6a518599e195239a032237d8798a844fc7f9fc0007fddd5db273"
       },
       {
         "path": "core/need/task-frame.mjs",
@@ -1114,8 +1133,8 @@
       },
       {
         "path": "core/runtime/app.mjs",
-        "bytes": 216000,
-        "sha256": "e6a2473590b0c20f1600359e6727f5c951ce1f969d9988777d5b53c033e5618c"
+        "bytes": 228274,
+        "sha256": "ba6e8e7fa309fbe6b6ed27b233b6fdfb3289dcfc0b6b305f1ca2bb1176ff300d"
       },
       {
         "path": "core/need/detector.mjs",
@@ -1141,6 +1160,176 @@
         "path": "docs/joint/j2/reflex2/ABSTAIN_218_ANALYSIS.json",
         "bytes": 3156,
         "sha256": "d81e404b5b6bc071f38f1cbfd41da67a1617a92fec8e4e1319427a783dee34a9"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P14_REAL_AB_REPORT.md",
+        "bytes": 5954,
+        "sha256": "605d73310b234add3d024e71352feda5dd4470195a228f889c94e168ede884fa"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT_P14.json",
+        "bytes": 2247,
+        "sha256": "dc4d3e6eae79648b581d06584e0e8eed810f3a02db270c650672ec612d8f14c2"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/L2_CANDIDATE_VERDICT.json",
+        "bytes": 1883,
+        "sha256": "fe612bb7537438c8aa77e622e34e72f0698cea019ef98a911c7c524ef7b518ed"
+      },
+      {
+        "path": "eval/reflex2-p14-runner.mjs",
+        "bytes": 28225,
+        "sha256": "b372fcb5469c6b4dc8a8ffc4cf4a91f3525916261a279ee8f8925ebfe5ca9e88"
+      },
+      {
+        "path": "eval/reflex2-l2-candidates.mjs",
+        "bytes": 5056,
+        "sha256": "b3ef7fa6aaf00b2f03fc03f907b6e58630bda53485bbb3956d50095a4cc26df0"
+      },
+      {
+        "path": "test/unit/l2-joint.test.mjs",
+        "bytes": 3958,
+        "sha256": "55dc2808764b84b89d816460e57c3d95d2af6ce3b3185b44154ed4783d117872"
+      },
+      {
+        "path": "core/select/semantic.mjs",
+        "bytes": 15496,
+        "sha256": "653208acd0a969fd7d499c1bc6c12981636e7b0c3ac293a0d9be1a88183295ec"
+      },
+      {
+        "path": "core/select/necessity.mjs",
+        "bytes": 11473,
+        "sha256": "7b9e3e05580377d80df62734fa9d3a665bc9caa825bb7e94c0beed4ff74025c5"
+      },
+      {
+        "path": "core/config/limits.mjs",
+        "bytes": 2342,
+        "sha256": "a3fe7c67834cf4627e25c17f8108908cce0e8a942a8acdf33fbee7643d0af58b"
+      },
+      {
+        "path": "core/config/schema.mjs",
+        "bytes": 46476,
+        "sha256": "c0292d94cf8e70bc7694fdf2463c415c2dde7e99ecd9a0d90f345c3a95bba4c8"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/answer-events.jsonl",
+        "bytes": 24806,
+        "sha256": "4798bd20c64ae0fe777b39a5e3c09a4117b345605fcb418d62803f3886f74828"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/answer.md",
+        "bytes": 16233,
+        "sha256": "0da7081f1c9cec560f35ae0f675c2555eb80edf271cdeeb33254f3fd4896ea1c"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/completion_calls.jsonl",
+        "bytes": 38022,
+        "sha256": "38a709b9ff0f53468d948b04a39f310e7764514d9673bb54e18e794714d73f92"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/dsh.stderr.log",
+        "bytes": 545,
+        "sha256": "df1eff8ba8c879ae507bb00ce88e63a07d995ced562416e58bb3c67e2c16201e"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/patch.yml",
+        "bytes": 3504,
+        "sha256": "4d42f18fe361fefac79b0de8cd27b91ab26b6cebff095ebc08a4471d1c977396"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/proxy.log",
+        "bytes": 105,
+        "sha256": "e5cb3dab4759e6c2c84244662be1a29adc3212ae0e11ecf0fd62d7060a606ac3"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/result.json",
+        "bytes": 23071,
+        "sha256": "0a4b9ba0a14a5fb6ed7394e9b48e44a3fa17648ef7f1f53bbb85c72f0f114d76"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/run-config.json",
+        "bytes": 2865,
+        "sha256": "260ed7c0a2c93317a5c5b4187c48ab2d749a7af0e5baf9b95997dbe67019ae13"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/A/stage/audit/decisions.jsonl",
+        "bytes": 117315,
+        "sha256": "7700e966ace6ffe9a176fef497b5c483ecb5a65a80b20ef743525e579dc32175"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/answer-events.jsonl",
+        "bytes": 18672,
+        "sha256": "68c460df27454d319f212d556e561688c2283c951e7276dc1e0747f014636696"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/answer.md",
+        "bytes": 10152,
+        "sha256": "93dcee1eddc180c64ee3c833b6a9086f214f20c312c1be0ef3b7913cece4d016"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/completion_calls.jsonl",
+        "bytes": 61124,
+        "sha256": "380f45aff219a14e2d9d11768180cf24fa87f7873529fb080ac91a7ae7f7cb17"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/dsh.stderr.log",
+        "bytes": 545,
+        "sha256": "df1eff8ba8c879ae507bb00ce88e63a07d995ced562416e58bb3c67e2c16201e"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/patch.yml",
+        "bytes": 3866,
+        "sha256": "c27be91be688a704272261dbfaed515d4e9ddfd7427b0125d12aac31ba34db63"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/proxy.log",
+        "bytes": 105,
+        "sha256": "aa81bd0932a5ab192ce59547c6e43271fa3808084655c4327fa533944cb16024"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/result.json",
+        "bytes": 29471,
+        "sha256": "5aba429c15244964d502643493927870901d46165334af01eed55961cf3b761b"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/run-config.json",
+        "bytes": 2863,
+        "sha256": "5a7d4634244a0344a5a25b7dd1bb9565b35adf975a2dd2d0e33ea51922d60bce"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/B/stage/audit/decisions.jsonl",
+        "bytes": 5374231,
+        "sha256": "1067eea16ec09dedf92d456e3a39efeddace8bb0fa1d3eedc596e4b147af2dda"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET.json",
+        "bytes": 63661,
+        "sha256": "6f73a155ede36afa24029b9a1698f63207ef6cbd18a0821b7d5e74cd620f1b56"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET_B_MAXTOKENS_8192.json",
+        "bytes": 59130,
+        "sha256": "e7b4c436e92466d4034a8b5e1a31d02e6292e952009e3502efa7dc21f281cb4b"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET_B_OVERLAY_PARTIAL.json",
+        "bytes": 27334,
+        "sha256": "b54f4c461cd9e26246973ec1e846fb5c4f611b11a433be018bd4d6d4b7b9a3cc"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET_FAILED_MAXTOKENS.json",
+        "bytes": 39986,
+        "sha256": "422235ea8aa6aa5ddab006ded3ef082f2d420387709eeb1ccbfc5e9400ebd87d"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET_FAILED_SETUP.json",
+        "bytes": 20361,
+        "sha256": "b1cd3e5a0bb2f5889016c0231e76a282c0ddd354ea214ac7ec13b4edfae2a71d"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET_PARTIAL_A_OK_B_TIMEOUT.json",
+        "bytes": 64783,
+        "sha256": "93f650f97ddd0603cb2963316f340c2ced0fa6ba0bdce98e26d838319953dec0"
       }
     ],
     "limitations": [
@@ -1489,6 +1678,54 @@
         "docs/joint/j2/reflex2/ABSTAIN_218_ANALYSIS.json"
       ],
       "semanticsRun": false
+    },
+    "p14": {
+      "status": "real_ab_complete_provisional",
+      "commit": "e92d0bb",
+      "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
+      "A": {
+        "runId": "reflex2-p14-1796976061578-bad612bc",
+        "requests": 27,
+        "toolCalls": 41,
+        "tokens": 657924,
+        "injections": 0,
+        "answerChars": 10304,
+        "answer": "docs/joint/j2/reflex2/p14-runs/A/answer.md"
+      },
+      "B": {
+        "runId": "reflex2-p14-1796977323350-cfefdb56",
+        "requests": 44,
+        "toolCalls": 40,
+        "tokens": 799653,
+        "injections": 4,
+        "injectedFactIds": [
+          "F99b9cbbf0c",
+          "F17dba49c9e",
+          "Fc9595f7f74",
+          "F991d9611e7"
+        ],
+        "answerChars": 5922,
+        "answer": "docs/joint/j2/reflex2/p14-runs/B/answer.md"
+      },
+      "l2": {
+        "calls": 20,
+        "supplement": 13,
+        "observe": 7,
+        "hardGateRejected": 13,
+        "delivered": 4,
+        "model": "deepseek-v4.1-flash",
+        "offlineVerdict": "docs/joint/j2/reflex2/L2_CANDIDATE_VERDICT.json"
+      },
+      "evaluation": {
+        "status": "provisional",
+        "A": 16,
+        "B": 16,
+        "total": 16,
+        "independent": false,
+        "confound": "A maxOutputTokens=8192, B maxOutputTokens=16384"
+      },
+      "report": "docs/joint/j2/reflex2/P14_REAL_AB_REPORT.md",
+      "fingerprint": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT_P14.json"
     }
   },
   "p13": {
