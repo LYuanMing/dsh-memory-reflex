@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join as joinPath, relative as relativePath, resolve as resolvePath } from "node:path";
+import { basename as basenamePath, join as joinPath, relative as relativePath, resolve as resolvePath } from "node:path";
 import { normalizeConfig } from "../config/schema.mjs";
 import { BudgetController } from "../budget/controller.mjs";
 import { Redactor } from "../log/redact.mjs";
@@ -3550,7 +3550,11 @@ export class MemoryReflexApp {
         }
       }
     };
-    try { if (statSync(root).isDirectory()) walk(root, 0); else files.push(root); } catch { return { status: "error", reason: "path_not_found", matches: [] }; }
+    let fileTarget = false;
+    try {
+      if (statSync(root).isDirectory()) walk(root, 0);
+      else { fileTarget = true; files.push(root); }
+    } catch { return { status: "error", reason: "path_not_found", matches: [] }; }
     const matches = [];
     let bytes = 0;
     for (const file of files) {
@@ -3561,7 +3565,7 @@ export class MemoryReflexApp {
         const text = lines[i].slice(0, 200);
         bytes += Buffer.byteLength(text, "utf8") + 40;
         if (bytes > maxBytes) return { status: "truncated", reason: "byte_cap", matches, files: files.length };
-        matches.push({ path: relativePath(root, file).replace(/\\/g, "/"), line: i + 1, text });
+        matches.push({ path: (fileTarget ? basenamePath(file) : relativePath(root, file)).replace(/\\/g, "/"), line: i + 1, text });
         if (matches.length >= maxMatches) return { status: "truncated", reason: "match_cap", matches, files: files.length };
       }
     }

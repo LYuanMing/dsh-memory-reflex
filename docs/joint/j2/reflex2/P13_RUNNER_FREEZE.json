@@ -1,0 +1,172 @@
+{
+  "schema": "reflex2.p13-runner-freeze.v1",
+  "at": "2026-12-11T05:45:06.732Z",
+  "prepareOnly": true,
+  "modelRequests": 0,
+  "task": {
+    "path": "docs/joint/j2/reflex2/REFLEX2_P12_TASK.json",
+    "sha256": "b958bce3cdbad90b3c414b7e9796685e32467c02cd967be03355881001255cf2",
+    "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26"
+  },
+  "rubric": {
+    "path": "docs/joint/j2/reflex2/REFLEX2_P12_RUBRIC.json",
+    "sha256": "5837dfbad155fc7155bf30c055d7be1b986e2a2e549359bd3582b6d910ed49c6",
+    "criteria": 8,
+    "total": 16
+  },
+  "corpus": [
+    {
+      "name": "hi2821-rf-engine.md",
+      "bytes": 112497,
+      "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+    },
+    {
+      "name": "hi2821-experiment-evidence.md",
+      "bytes": 77119,
+      "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+    },
+    {
+      "name": "eeq-programming-and-scheduler-rebuild.md",
+      "bytes": 22132,
+      "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+    },
+    {
+      "name": "tx-execution-timing-and-eeq.md",
+      "bytes": 5046,
+      "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+    },
+    {
+      "name": "r4037a-rf-engine-evidence-ledger.md",
+      "bytes": 8693,
+      "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+    }
+  ],
+  "factIndex": {
+    "path": "D:/OpenVikingData/_work/reflex2-real-task/reflex2-real-fact-index.json",
+    "facts": 599,
+    "factsSha256": "e1b55feffcc88d2ab850f8d6241500b4460ae82b8f51627894cf75a81b4154a2",
+    "fileSha256AtFreeze": "b20eaa93cc627823c22a83ba26c04f097744b981da63bbf52158611410c9602e",
+    "fileSha256AtPrepare": "ee52e3941aedb03f0b6d38fbd9d79ffca9b368fb0b7e7eaed9a5a6fe939b0a66",
+    "note": "The file-level hash changes when FactIndex.save rewrites updatedAt metadata; the semantic facts digest is stable and is the freeze. The real runner stages a copy, so the source is not rewritten during a run."
+  },
+  "arms": {
+    "A": {
+      "runId": "reflex2-p13-1796967670290-1f54b180",
+      "canonicalDir": "D:/OpenVikingData/_work/reflex2-real-task/runs/reflex2-p13-1796967670290-1f54b180",
+      "stage": "C:/Users/LYM/AppData/Local/Temp/reflex2-ab/reflex2-p13-1796967670290-1f54b180/stage",
+      "workspace": "C:/Users/LYM/AppData/Local/Temp/reflex2-ab/reflex2-p13-1796967670290-1f54b180/workspace",
+      "dshHome": "C:/Users/LYM/AppData/Local/Temp/reflex2-ab/reflex2-p13-1796967670290-1f54b180/stage/dsh-home",
+      "patchSha256": "cfbf7f8c9bbf24735c73cfa907748b14681b3e98342e7c46dc38516ea7cdffd6",
+      "configSha256": "252618489fd6cb8ef17ef4e3f642c2df6684b674c426e7927daa27f19e81eca0",
+      "flags": {
+        "reflex2Enabled": true,
+        "runtimeInjectionEnabled": false,
+        "runtimeInjectionDefaultEnabled": false,
+        "initialRecallEnabled": false,
+        "activationPoolEnabled": false,
+        "activeRecallEnabled": true,
+        "guardrailsEnabled": true,
+        "candidateOpportunityDelivery": false,
+        "sessionTaskModel": true,
+        "predictiveNeeds": true,
+        "candidatePool": true,
+        "retentionRecovery": true,
+        "historicalEnabled": false,
+        "officialAutoRecall": "not installed in the headless profile",
+        "memorySearchTools": "not present in the headless profile"
+      },
+      "policy": {
+        "maxRuns": 2,
+        "maxCalls": 40,
+        "maxTokens": 120000,
+        "maxWallClockMs": 1800000,
+        "perRunMaxCalls": 20,
+        "perRunMaxModelRequests": 20,
+        "perRunMaxTokens": 60000,
+        "perRunMaxWallClockMs": 900000,
+        "perRunMaxToolCalls": 40,
+        "perRunMaxMemoryRetrievals": 12,
+        "perRunMaxPromptTokens": 50000,
+        "perRunMaxCompletionTokens": 10000,
+        "maxConcurrentCalls": 1
+      }
+    },
+    "B": {
+      "runId": "reflex2-p13-1796967682430-1763c5b2",
+      "canonicalDir": "D:/OpenVikingData/_work/reflex2-real-task/runs/reflex2-p13-1796967682430-1763c5b2",
+      "stage": "C:/Users/LYM/AppData/Local/Temp/reflex2-ab/reflex2-p13-1796967682430-1763c5b2/stage",
+      "workspace": "C:/Users/LYM/AppData/Local/Temp/reflex2-ab/reflex2-p13-1796967682430-1763c5b2/workspace",
+      "dshHome": "C:/Users/LYM/AppData/Local/Temp/reflex2-ab/reflex2-p13-1796967682430-1763c5b2/stage/dsh-home",
+      "patchSha256": "cfbad21cb96c96f5a0af736d44c16a73a72528496f30c121b4f69d62b2a77aaa",
+      "configSha256": "33ac1a6d4ec4473a152f16714765b8adeb6b56365002c5bce99ab1e85fb33c1a",
+      "flags": {
+        "reflex2Enabled": true,
+        "runtimeInjectionEnabled": true,
+        "runtimeInjectionDefaultEnabled": true,
+        "initialRecallEnabled": false,
+        "activationPoolEnabled": false,
+        "activeRecallEnabled": true,
+        "guardrailsEnabled": true,
+        "candidateOpportunityDelivery": true,
+        "sessionTaskModel": true,
+        "predictiveNeeds": true,
+        "candidatePool": true,
+        "retentionRecovery": true,
+        "historicalEnabled": false,
+        "officialAutoRecall": "not installed in the headless profile",
+        "memorySearchTools": "not present in the headless profile"
+      },
+      "policy": {
+        "maxRuns": 2,
+        "maxCalls": 40,
+        "maxTokens": 120000,
+        "maxWallClockMs": 1800000,
+        "perRunMaxCalls": 20,
+        "perRunMaxModelRequests": 20,
+        "perRunMaxTokens": 60000,
+        "perRunMaxWallClockMs": 900000,
+        "perRunMaxToolCalls": 40,
+        "perRunMaxMemoryRetrievals": 12,
+        "perRunMaxPromptTokens": 50000,
+        "perRunMaxCompletionTokens": 10000,
+        "maxConcurrentCalls": 1
+      }
+    }
+  },
+  "isolation": {
+    "separateStage": true,
+    "separateWorkspace": true,
+    "separateDshHome": true,
+    "fsGuard": true,
+    "deniedRoots": [
+      "D:/OpenVikingData",
+      "C:/Users/LYM/.dsh",
+      "C:/Users/LYM/.ssh",
+      "C:/Users/LYM/.aws",
+      "C:/Users/LYM/.openviking"
+    ],
+    "noArmInheritance": "Each prepare-only run stages a fresh runtime, fact index, workspace and DSH_HOME; the budget ledger is shared but no state is copied from A to B."
+  },
+  "ledger": {
+    "path": "docs/joint/j2/reflex2/REFLEX2_P13_BUDGET.json",
+    "exists": false,
+    "runs": 0
+  },
+  "budgetContract": {
+    "runs": 2,
+    "totalModelRequestsMax": 40,
+    "totalTokensMax": 120000,
+    "totalWallClockMsMax": 1800000,
+    "perRunModelRequestsMax": 20,
+    "perRunTokensMax": 60000,
+    "perRunWallClockMsMax": 900000,
+    "perRunToolCallsMax": 40,
+    "perRunActiveRecallMax": 2,
+    "perRunAutoRetrievalMax": 12,
+    "embeddings": 0,
+    "retries": 0,
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "temperature": 0,
+    "maxOutputTokens": 4096
+  }
+}

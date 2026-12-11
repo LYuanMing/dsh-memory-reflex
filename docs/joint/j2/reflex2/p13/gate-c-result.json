@@ -1,0 +1,139 @@
+{
+  "schema": "reflex2.p13-budget-sim.v1",
+  "exitCode": 0,
+  "requests": 6,
+  "agentRequests": 5,
+  "tools": [
+    "create_goal",
+    "edit",
+    "get_goal",
+    "glob",
+    "grep",
+    "job_kill",
+    "job_list",
+    "job_output",
+    "list_agents",
+    "memory_grep",
+    "memory_recall",
+    "pwsh",
+    "read",
+    "read_image",
+    "send_message",
+    "skill",
+    "subagent",
+    "subagent_fork",
+    "todo_write",
+    "update_goal",
+    "wait_agent",
+    "web_fetch",
+    "workflow",
+    "working_directory",
+    "write"
+  ],
+  "hasMemoryGrep": true,
+  "hasMemoryRecall": true,
+  "model": "mock-agent",
+  "estimator": "core/tokens/estimate.mjs (conservative; JSON of full messages + tool schemas)",
+  "perRequest": [
+    {
+      "index": 1,
+      "promptTokens": 7162,
+      "deltaTokens": 7162,
+      "completionReserve": 300,
+      "cumulative": 7462
+    },
+    {
+      "index": 2,
+      "promptTokens": 7358,
+      "deltaTokens": 196,
+      "completionReserve": 300,
+      "cumulative": 15120
+    },
+    {
+      "index": 3,
+      "promptTokens": 9329,
+      "deltaTokens": 1971,
+      "completionReserve": 300,
+      "cumulative": 24749
+    },
+    {
+      "index": 4,
+      "promptTokens": 9424,
+      "deltaTokens": 95,
+      "completionReserve": 300,
+      "cumulative": 34473
+    },
+    {
+      "index": 5,
+      "promptTokens": 10182,
+      "deltaTokens": 758,
+      "completionReserve": 4096,
+      "cumulative": 48751
+    }
+  ],
+  "totalPromptTokens": 43455,
+  "totalWithCompletions": 48751,
+  "finalPromptTokens": 10182,
+  "finalPromptWithReserve": 14278,
+  "budget": {
+    "perRunTokens": 60000,
+    "perRunRequests": 20,
+    "perRunToolCalls": 40,
+    "perRunWallClockMs": 900000,
+    "finalReserve": 4096,
+    "toolReserve": 300
+  },
+  "checks": {
+    "fits60000": true,
+    "finalAnswerReserved": true,
+    "fullHistoryCounted": true,
+    "requestsUnder20": true
+  },
+  "injectionBlocks": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "auditKinds": {
+    "fact_index_loaded": 1,
+    "agent_created": 1,
+    "reflex2_task_model_user": 1,
+    "decision_frame": 5,
+    "need_admitted": 1,
+    "knowledge": 10,
+    "recall_scheduled": 3,
+    "reflex2_predictive_batch": 3,
+    "reflex2_pool_evaluated": 5,
+    "cognitive_context": 5,
+    "recall_used": 1,
+    "fact_index_query": 4,
+    "async_recall_partial": 6,
+    "fact_ranking": 7,
+    "async_recall_ready": 3,
+    "recall_ready": 3,
+    "reflex2_pool_served": 11,
+    "abstain_no_gap_coverage": 40,
+    "pre_step_decision": 5,
+    "assistant_usage": 5,
+    "tool_result_observed": 4,
+    "behavior_intent": 4,
+    "activation_discovery_skipped": 3,
+    "token_pressure": 4,
+    "reflex2_predictive_pool_hit": 7,
+    "execution_observation": 1,
+    "active_recall": 1,
+    "token_usage": 1,
+    "turn_stopping": 1
+  },
+  "toolTexts": [
+    "",
+    "hi2821-rf-engine.md:102: - F124 [待解问题] E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+    "hi2821-rf-engine.md:102: - F124 [待解问题] E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。\n<path>D:\\OpenVikingData\\_work\\p13\\gate-c\\workspace\\hi2821-rf-engine.md</path>\n<type>file</type>\n<content>\n1: # Hi2821 射频引擎\n2: Schema-Version: topic-v1\n3: Project: sparklink-eval\n4: 话题边界：覆盖 BS21E/Hi2821 射频引擎的发送停止原语、ES 调度器 urgent 机制、ADPLL 频率编程路径、EEQ 环与任务节点、SED/TXPD 装定与发射判据等已记录事实。别名：BS21E 射频、GLE ES 调度器、SLE 射频引擎。状态：active。\n",
+    "hi2821-rf-engine.md:102: - F124 [待解问题] E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。\n<path>D:\\OpenVikingData\\_work\\p13\\gate-c\\workspace\\hi2821-rf-engine.md</path>\n<type>file</type>\n<content>\n1: # Hi2821 射频引擎\n2: Schema-Version: topic-v1\n3: Project: sparklink-eval\n4: 话题边界：覆盖 BS21E/Hi2821 射频引擎的发送停止原语、ES 调度器 urgent 机制、ADPLL 频率编程路径、EEQ 环与任务节点、SED/TXPD 装定与发射判据等已记录事实。别名：BS21E 射频、GLE ES 调度器、SLE 射频引擎。状态：active。\n",
+    "hi2821-rf-engine.md:102: - F124 [待解问题] E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。\n<path>D:\\OpenVikingData\\_work\\p13\\gate-c\\workspace\\hi2821-rf-engine.md</path>\n<type>file</type>\n<content>\n1: # Hi2821 射频引擎\n2: Schema-Version: topic-v1\n3: Project: sparklink-eval\n4: 话题边界：覆盖 BS21E/Hi2821 射频引擎的发送停止原语、ES 调度器 urgent 机制、ADPLL 频率编程路径、EEQ 环与任务节点、SED/TXPD 装定与发射判据等已记录事实。别名：BS21E 射频、GLE ES 调度器、SLE 射频引擎。状态：active。\n"
+  ],
+  "stdoutTail": "2/0；两处中段访问即已知信道功率补丁 `0x594100D8`/`0x59410050`。结论 [S]：记录正文不是被常量地址读取的，消费者只可能是射频引擎或运行期计算指针的 CPU 走查。来源不可用。 source=viking://user/admin/memories/topics/sparklink-eval/hi2821-experiment-evidence.md\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":4,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"step_start\",\"turn\":1,\"step\":5}\n{\"type\":\"text\",\"text\":\"根据已读证据回答：应用指定 ES 时刻受固定栅格与描述符路径约束；已确认、已撤回和未知项见上。\"}\n{\"type\":\"status\",\"phase\":\"step_end\",\"turn\":1,\"step\":5,\"usage\":{\"inputTokens\":100,\"outputTokens\":10,\"totalTokens\":110}}\n{\"type\":\"status\",\"phase\":\"turn_end\",\"turn\":1,\"reason\":{\"kind\":\"completed\"}}\n{\"type\":\"final\",\"sessionId\":\"session-cdeace3f-97f1-4867-8fd9-7c7953a85dc1\",\"reason\":{\"kind\":\"completed\"},\"text\":\"根据已读证据回答：应用指定 ES 时刻受固定栅格与描述符路径约束；已确认、已撤回和未知项见上。\"}\n",
+  "stderrTail": ""
+}

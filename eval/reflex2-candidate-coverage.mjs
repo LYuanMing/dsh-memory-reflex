@@ -6,6 +6,8 @@ import { buildQuery } from "../core/need/query.mjs";
 import { extractEntities } from "../core/facts/parser.mjs";
 import { bigramContainment } from "../core/util/text.mjs";
 import { RollingCandidatePool } from "../core/session/candidate-pool.mjs";
+import { assessGapCoverage } from "../core/select/necessity.mjs";
+import { normalizeConfig } from "../core/config/schema.mjs";
 
 const ROOT = "D:/OpenVikingData/dsh-memory-reflex";
 const B = "D:/OpenVikingData/_work/reflex2-real-task/runs/reflex2-hi2821-1796907428838-e915cd29/stage";
@@ -46,6 +48,27 @@ for (const need of needs) {
   for (const id of [...head, ...protectedIds]) newSet.add(id);
   perQuery.push({ need: need.id, question: String(need.question).slice(0, 90), returned: ids.length, top3MatchWithRealRun: topMatch, head, protected: protectedIds });
 }
+const protectedSet = new Set(perQuery.flatMap((row) => row.protected));
+const config = normalizeConfig({ mode: "active", scope: { project: "sparklink-eval", scopeUri: "viking://user/admin/memories/topics/sparklink-eval/" }, retrieval: { route: "find" } });
+const protectedValue = [];
+for (const id of protectedSet) {
+  const fact = byId.get(id);
+  if (!fact) continue;
+  let valuable = false;
+  let reason = null;
+  for (const need of needs) {
+    const coverage = assessGapCoverage({ need, facts: [fact], config });
+    if (coverage.ok) { valuable = true; reason = "covers:" + need.id; break; }
+  }
+  if (!valuable) {
+    const text = String(fact.statement ?? "").toLowerCase();
+    const entity = (fact.entities ?? []).find((e) => text.includes(String(e).toLowerCase()));
+    const lexical = Math.max(...needs.map((need) => bigramContainment(need.question ?? "", fact.statement ?? "")));
+    if (entity && lexical >= 0.15) { valuable = true; reason = "lexical:" + lexical.toFixed(2); }
+  }
+  protectedValue.push({ id, nativeId: fact.nativeId ?? null, valuable, reason, statement: String(fact.statement).slice(0, 120) });
+}
+const protectedValuable = protectedValue.filter((row) => row.valuable).length;
 const oldFacts = [...oldSet].map((id) => byId.get(id)).filter(Boolean);
 const newFacts = [...newSet].map((id) => byId.get(id)).filter(Boolean);
 const dropped = oldFacts.filter((f) => !newSet.has(f.id));
@@ -85,6 +108,12 @@ const result = {
   keyRetained: oldFacts.filter((f) => KEY.test(f.statement) && newSet.has(f.id)).length,
   keyDroppedCoveredByNearDuplicate: nearDup.length,
   keyDroppedSamples: keyDropped.slice(0, 8).map((f) => ({ id: f.id, nativeId: f.nativeId, statement: String(f.statement).slice(0, 140) })),
+  protectedValue: {
+    total: protectedSet.size,
+    valuable: protectedValuable,
+    ratio: protectedSet.size ? Number((protectedValuable / protectedSet.size).toFixed(3)) : null,
+    notValuable: protectedValue.filter((row) => !row.valuable).slice(0, 8)
+  },
   servedFacts: [...served].length,
   servedDropped,
   rejoin,

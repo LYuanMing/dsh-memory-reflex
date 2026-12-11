@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T03:26:58.409Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P12_COMPOUND_NEEDS_LIFECYCLE_OPPORTUNITIES_COVERAGE_ACTIVE_RECALL_FIXED_ZERO_CALL__REAL_TASK_NOT_STARTED",
+  "generatedAt": "2026-12-11T05:47:49.203Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_7_OF_7_VERIFIED_REAL_RUNS_NOT_STARTED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -24,8 +24,8 @@
       "detail": "Four serial formal runs (A/B/C/D) under the new 4-run budget. D formed the R15 task Need, recalled 3 facts in 173 ms, injected FJ2-001 into the actual first request, passed the hidden judge 10/10, and used 23,617 ledger tokens/6 model requests. C also passed 10/10 without any memory injection, so task benefit is not established. A and B hit the per-run token cap before implementing; A also made 44 tool calls, over the 25-call task limit (not enforced). This is a development pilot, not a holdout and not a statistical result."
     },
     "REFLEX2": {
-      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__real_task_gate_not_met",
-      "detail": "P12 fixed the three remaining product gaps: a capability judgement is now supported by limits/parameters/counter sub-propositions; recovery Needs close only on the same operation/object with negative controls; candidate opportunities can enter formal evaluation as proposalOnly. The frozen-index memory_recall loop is verified end-to-end (real fact, actual request visibility, no duplicate injection, permission denial). Candidate coverage replay keeps all 17 key counter/condition facts. The two real runs were not started because the P12 runner adaptation and mock cost simulation are incomplete; zero real calls were made."
+      "status": "p0_p6_isolated_pass__p8_zero_call_fixes__p12_compound_lifecycle_opportunity_coverage_recall_fixed__p13_start_gates_verified__real_task_not_started",
+      "detail": "P13 completed the three start gates without changing core architecture: the real headless host refuses over-limit reads (line and UTF-8 byte caps), bounded memory_grep works after refusal, and paged reads continue; the P12 runner prepared A/B with separate stage/workspace/DSH_HOME and frozen prompt/corpus/rubric; the full mock tool sequence costs 48,751 tokens and reserves 14,278 for the final answer, under 60,000. The two real runs remain not started: the gates are verified, but this round was scoped to gates only."
     },
     "P6": {
       "status": "pass_with_limitations",
@@ -33,14 +33,14 @@
     },
     "P7": {
       "status": "not_verified",
-      "detail": "No real run was started in P12: the §7/§8 start gate (guard end-to-end, runner adaptation, mock cost simulation) is not fully met, so no real budget was consumed. The frozen task and rubric are ready."
+      "detail": "The P13 gates are verified; no real run was started in P13 by scope. The next step is a final user review of the gate evidence before spending the two authorized runs."
     }
   },
   "sourceVersions": {
     "reflex": {
-      "commit": "88d979d",
+      "commit": "f72e720",
       "branch": "joint/m14964-integration",
-      "workingTree": "clean for tracked delivery files at ed99cf7; unrelated pre-existing ledger/e2e files excluded",
+      "workingTree": "P13 gate evidence committed; unrelated ledger/e2e dirt excluded",
       "fingerprint": "sha256:625262d2ba76dbc2f049febe21c2daf1af6a3e98be15bf516bc4d8c6cddbd12e",
       "files": 85,
       "tests": "841 tests: 822 pass, 0 fail, 19 skipped",
@@ -52,8 +52,8 @@
       },
       "attributionBaseCommit": "6002379",
       "p6Baseline": "2e85a77",
-      "testsDetail": "P12 added 7 admission/lifecycle/opportunity/recall tests and updated pool/ingest expectations for key-evidence protection.",
-      "baseCommit": "88d979d",
+      "testsDetail": "P13 added the headless guard and budget-simulation harnesses; no production behavior was changed by the gate work except the bounded memory_grep registration/path fix.",
+      "baseCommit": "f72e720",
       "deliveryCommit": "ed99cf7"
     },
     "memoryOps": {
@@ -290,6 +290,16 @@
       "embeddings": 0,
       "retries": 0,
       "note": "Start gate not met; no real budget consumed."
+    },
+    "reflex2P13": {
+      "runsAuthorized": 2,
+      "runsPrepared": 2,
+      "runsStarted": 0,
+      "modelRequests": 0,
+      "tokens": 0,
+      "embeddings": 0,
+      "retries": 0,
+      "note": "Gates verified; no real run started in P13."
     }
   },
   "independentReview": {
@@ -340,6 +350,12 @@
       "zeroCall": true
     },
     "reflex2P12": {
+      "realRunsStarted": false,
+      "realCompletions": false,
+      "realEmbeddings": false,
+      "productionAccess": false
+    },
+    "reflex2P13": {
       "realRunsStarted": false,
       "realCompletions": false,
       "realEmbeddings": false,
@@ -730,7 +746,7 @@
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
         "bytes": 20490,
-        "sha256": "bff9c89e0adfeaf0d7bc03519fd5a4cf45df0a00f1eff1d75ea52bc3b5f25e6b"
+        "sha256": "a0e5484f40e58ff09c9dac94e5b017bc792c0a1dff15b2a2da909f17abafb3df"
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_REAL_TASK_READY.json",
@@ -874,8 +890,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/REFLEX2_CANDIDATE_COVERAGE.json",
-        "bytes": 11934,
-        "sha256": "a6873c9cfd329434778a0c9f29d8a1c3d24f5ab61312ca112ea688e1283f51cc"
+        "bytes": 14752,
+        "sha256": "45aee00ad6eab6a8525bd652768634f859d86cad89ca38c8d599e432a8dd1f01"
       },
       {
         "path": "docs/joint/j2/reflex2/panel/p12-needs.png",
@@ -894,8 +910,53 @@
       },
       {
         "path": "eval/reflex2-candidate-coverage.mjs",
-        "bytes": 5709,
-        "sha256": "1444ce20e30072466c3dcdc084e2e278beabe0b6c10811d62cfb8f043ebc6887"
+        "bytes": 7301,
+        "sha256": "d84b3fe6d46070a9e5c17a503612dd75d12862d19f236f4bfbce143174360668"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P13_GATES.md",
+        "bytes": 5149,
+        "sha256": "178d131b2146deac3bb2d8bea82b7615eef5cecb6dbb4a74e35ca6fa227874e5"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P13_RUNNER_FREEZE.json",
+        "bytes": 6727,
+        "sha256": "9b8974c7bdbd8b1443ac91459453afa741a1d6c6416085b4523b008e0d51dd53"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p13/gate-a4-result.json",
+        "bytes": 6540,
+        "sha256": "4952768bb232df33a4a9ff8f7eb518bbc3bce1161eadfeb876e67cbaabe8f201"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p13/gate-c-result.json",
+        "bytes": 6957,
+        "sha256": "21318ceb29f5c500d3a8c4d21b3e5b267944bd907bea7eb387dfc78e986fae17"
+      },
+      {
+        "path": "test/e2e/p13-guard-headless.mjs",
+        "bytes": 7964,
+        "sha256": "6f64c8dbb83b2f909f9ee4f9e230c973c8a17072f9f2d803caad81e6be8b73d9"
+      },
+      {
+        "path": "test/e2e/p13-budget-sim.mjs",
+        "bytes": 8938,
+        "sha256": "273623bedc8864b93d85467c706b7007d16791d1f7a9aaea7636484720b6e83e"
+      },
+      {
+        "path": "test/e2e/fixtures/p13-guard-mock.mjs",
+        "bytes": 3166,
+        "sha256": "0bf34a246583a304e64ad873047aea3082596977fc3f84a7d81ec6368f85bd95"
+      },
+      {
+        "path": "test/e2e/fixtures/p13-budget-mock.mjs",
+        "bytes": 3123,
+        "sha256": "e8d7982c2f33996d4edcb3850b9523a23a213a2109c217332ccd3e7a8c4292e7"
+      },
+      {
+        "path": "eval/reflex2-p13-runner.mjs",
+        "bytes": 27503,
+        "sha256": "eeda6d74b6ab5dbfe097d2c65ed6bf5975ca522b10af79bfd94dcf020d15a425"
       }
     ],
     "limitations": [
@@ -911,18 +972,21 @@
       "P8 fixes were verified with unit/integration tests, an actual headless DSH + mock provider, and an offline replay; no real completion call was made.",
       "P12 real runs were not started: the start gate is incomplete and no real budget was consumed.",
       "The compound sub-proposition binding and key-evidence protection are deterministic engineering rules; they are not proven optimal across projects.",
-      "The panel fixture is a replay; active-recall delivered status is script-marked there, while the real path uses request visibility."
+      "The panel fixture is a replay; active-recall delivered status is script-marked there, while the real path uses request visibility.",
+      "P13 verified the gates, not the real task: 0 real model calls and 0 real budget consumed.",
+      "The budget simulation had 0 automatic injections, so its token total is a lower bound for an injecting B arm; headroom is 11,249 tokens.",
+      "Protected candidates: 45 total, 6 decision-relevant (13.3%); the protection rule was intentionally not changed in P13."
     ],
     "zeroCallSuite": {
       "path": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.json",
-      "sha256": "bff9c89e0adfeaf0d7bc03519fd5a4cf45df0a00f1eff1d75ea52bc3b5f25e6b",
+      "sha256": "a0e5484f40e58ff09c9dac94e5b017bc792c0a1dff15b2a2da909f17abafb3df",
       "checks": 11,
       "passed": true,
       "historicalPath": "docs/joint/j2/reflex2/REFLEX2_ZERO_CALL_SUITE.historical-33aaa30.json",
       "historicalSha256": "5a6981baa11a9543fd3c71920c20987cd3e11407cbb7caa58a4d3f2138cf17eb",
       "bytes": 20490,
-      "note": "P12 batch; earlier P8 batches f3f62a91/e07bb804 are historical.",
-      "at": "2026-12-11T03:14:57.190Z"
+      "note": "P13 batch; P8/P12 batches are historical.",
+      "at": "2026-12-11T05:46:23.305Z"
     },
     "realAb": {
       "status": "budget_stopped_no_answer",
@@ -1069,6 +1133,63 @@
         "modelRequests": 0,
         "tokens": 0,
         "wallClockMs": 0
+      }
+    },
+    "p13": {
+      "status": "start_gates_verified_real_runs_not_started",
+      "gateA": {
+        "status": "pass",
+        "checks": "12/12",
+        "requests": 7,
+        "evidence": "docs/joint/j2/reflex2/p13/gate-a4-result.json",
+        "harness": "test/e2e/p13-guard-headless.mjs"
+      },
+      "gateB": {
+        "status": "pass",
+        "freeze": "docs/joint/j2/reflex2/P13_RUNNER_FREEZE.json",
+        "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
+        "arms": [
+          "A",
+          "B"
+        ],
+        "separateStage": true,
+        "separateWorkspace": true,
+        "separateDshHome": true,
+        "modelRequests": 0
+      },
+      "gateC": {
+        "status": "pass",
+        "agentRequests": 5,
+        "totalWithCompletions": 48751,
+        "finalPromptWithReserve": 14278,
+        "perRunTokens": 60000,
+        "autoInjections": 0,
+        "evidence": "docs/joint/j2/reflex2/p13/gate-c-result.json",
+        "harness": "test/e2e/p13-budget-sim.mjs"
+      },
+      "checklist": {
+        "readGrepGuardRealHost": true,
+        "runnerArmsFrozen": true,
+        "fullMockCumulativeBudget": true,
+        "finalAnswerReserved": true,
+        "isolatedWorkspacesAndBoundaries": true,
+        "noProcessNameKill": true,
+        "readinessAndHashesVerified": true
+      },
+      "protectedValue": {
+        "total": 45,
+        "valuable": 6,
+        "ratio": 0.133
+      },
+      "realRuns": {
+        "started": 0,
+        "modelRequests": 0,
+        "tokens": 0,
+        "wallClockMs": 0
+      },
+      "safety": {
+        "processNameKills": 0,
+        "rule": "Only stop a PID/port after confirming ownership; no batch Stop-Process by process name; check desktop DSH and isolated harness health before a real run."
       }
     }
   }

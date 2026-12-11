@@ -143,7 +143,9 @@ async function installRecallTool(toolCtx, app) {
 export function apply(ctx, config = {}) {
   const app = new MemoryReflexApp(ctx, config);
 
-  if (config?.activeRecall?.enabled !== false && typeof ctx.inject === "function") {
+  // memory_recall and memory_grep are registered together. Guardrails must be
+  // usable even when active recall is disabled for an experiment.
+  if ((config?.activeRecall?.enabled !== false || config?.guardrails?.enabled === true) && typeof ctx.inject === "function") {
     ctx.inject(["tools"], (toolCtx) => {
       installRecallTool(toolCtx, app).catch((error) => app.recordFailure(error));
     });

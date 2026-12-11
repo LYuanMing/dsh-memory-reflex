@@ -1,12 +1,12 @@
 {
   "schema": "reflex2.candidate-coverage-regression.v1",
-  "at": "2026-12-11T03:23:36.345Z",
+  "at": "2026-12-11T05:44:30.336Z",
   "basis": "Offline replay of the real B-arm task events and the frozen 599-fact index. Not a new model run.",
   "sourceRun": "D:/OpenVikingData/_work/reflex2-real-task/runs/reflex2-hi2821-1796907428838-e915cd29/stage",
   "index": {
     "path": "D:/OpenVikingData/_work/reflex2-real-task/reflex2-real-fact-index.json",
     "facts": 599,
-    "sha256": "ee52e3941aedb03f0b6d38fbd9d79ffca9b368fb0b7e7eaed9a5a6fe939b0a66"
+    "sha256": "b20eaa93cc627823c22a83ba26c04f097744b981da63bbf52158611410c9602e"
   },
   "queries": [
     {
@@ -425,6 +425,69 @@
   "keyRetained": 21,
   "keyDroppedCoveredByNearDuplicate": 0,
   "keyDroppedSamples": [],
+  "protectedValue": {
+    "total": 45,
+    "valuable": 6,
+    "ratio": 0.133,
+    "notValuable": [
+      {
+        "id": "F943c93fa24",
+        "nativeId": "F013",
+        "valuable": false,
+        "reason": null,
+        "statement": "建议下一条实验（判据明确）：用现有能收帧的镜像（R3939A/R3940A 那条），把 `evt_prog_program_eeq` 调用换成 F010 的 12 行自建写入；同屏打印 `allow`、`ring->[13]`、`0x594"
+      },
+      {
+        "id": "F0aef652463",
+        "nativeId": "F037",
+        "valuable": false,
+        "reason": null,
+        "statement": "此前手工 RX 路径绕过了 `evt_task_single_task_start` 中的多个步骤：创建和初始化 72B ES task node；将任务节点关联到 0x4049C+120 定时链；调用 `es_refresh_clkn_a"
+      },
+      {
+        "id": "F9a148b1adb",
+        "nativeId": "F142",
+        "valuable": false,
+        "reason": null,
+        "statement": "R3312A 判定 `PATCHING_THE_COUNT_IS_ADDRESSABLE=YES`：计数字段在应用自己组装的 36 字节元素里（不在控制器对象里），因此下一轮实验不碰未知偏移——自组元素（vendor 常量原样抄，只改 +3"
+      },
+      {
+        "id": "Fd9e6a2ead9",
+        "nativeId": "F245",
+        "valuable": false,
+        "reason": null,
+        "statement": "`gle_hci_command_check_send` 两道闸门：`*(u32*)0x4F954==0` 返回（无待发）、`*(u8*)0x20002B09==0` 返回（全局「可发」字节，0 就永远堆着）；通过后摘链、`blk[28]="
+      },
+      {
+        "id": "Fc15eb9041e",
+        "nativeId": "F062",
+        "valuable": false,
+        "reason": null,
+        "statement": "RX 无法正常推进的原因可能不是 SED/RXPD 配置本身，而是手工路径缺少 ES task 生命周期登记、定时链挂接以及 fine-timer 刷新。"
+      },
+      {
+        "id": "F4673292716",
+        "nativeId": "F004",
+        "valuable": false,
+        "reason": null,
+        "statement": "R4394A 曾判定「EEQ 元素投递即执行、不是定时任务」；该结论已被 R4399A 撤回：`first_key=0ms` 是打印之后的循环下标，提交行+audit+8 个 RAM 字约 170 B，115200 下约 14.8 ms 线"
+      },
+      {
+        "id": "F525cf2cdf9",
+        "nativeId": "F084",
+        "valuable": false,
+        "reason": null,
+        "statement": "R3982A 关键判读：env+8 是事件/单次任务回调而非 RX 完成回调，换掉它会打断 RX 链路；len 只能按「0=未知」使用，上限 71–76%，无静态可得的 100% 方案。"
+      },
+      {
+        "id": "F20ddad6ba5",
+        "nativeId": "F071",
+        "valuable": false,
+        "reason": null,
+        "statement": "F-SCAN-006（UNKNOWN）：能否收到广播包仍未知（缺广告对端+缺 ES 调度层）。"
+      }
+    ]
+  },
   "servedFacts": 9,
   "servedDropped": [
     "F1045ec8ae9",
