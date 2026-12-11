@@ -402,6 +402,42 @@ export class RollingCandidatePool {
     }
   }
 
+  /**
+   * Task boundary: do not clear the pool. Keep every candidate, drop old-task
+   * protections, recompute relevance against the new task, and expire only the
+   * candidates that are no longer relevant. History stays auditable.
+   */
+  rebaseTask({ taskGeneration, taskText = "", minRelevance = 0.12, at = new Date().toISOString() } = {}) {
+    const nextGeneration = Number.isInteger(taskGeneration) ? taskGeneration : this.taskGeneration + 1;
+    const text = normalizeSpace(taskText);
+    let kept = 0;
+    let expired = 0;
+    for (const entry of this.entries.values()) {
+      if (entry.status === "expired" || entry.status === "superseded") continue;
+      if ((entry.taskGeneration ?? 0) >= nextGeneration) continue;
+      entry.taskGeneration = nextGeneration;
+      entry.explicitProtected = false;
+      entry.taskProtected = false;
+      entry.protected = false;
+      if (entry.status === "selected" || entry.status === "qualified") entry.status = "retrieved";
+      if (text) entry.relevance = Math.max(0, Math.min(1, bigramContainment(text, entry.statement ?? entry.fact?.statement ?? "")));
+      if ((entry.relevance ?? 0) < minRelevance) {
+        entry.status = "expired";
+        entry.whyEntered = unique(entry.whyEntered, "task_rebase");
+        entry.expiredAt = at;
+        this.changes.expired++;
+        this._event(entry, "expired", { step: 0, reason: "task_rebase" });
+        expired++;
+      } else {
+        this._event(entry, "updated", { step: 0, reason: "task_rebase" });
+        kept++;
+      }
+    }
+    this.taskGeneration = nextGeneration;
+    this.generation++;
+    return { kept, expired, taskGeneration: nextGeneration };
+  }
+
   _victim() {
     return [...this.entries.values()].sort((a, b) => {
       if (Boolean(a.protected) !== Boolean(b.protected)) return a.protected ? 1 : -1;

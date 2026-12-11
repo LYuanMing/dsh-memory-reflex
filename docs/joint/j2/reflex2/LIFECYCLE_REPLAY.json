@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-11T07:12:38.595Z",
+  "realPattern": {
+    "needs": 0,
+    "questions": [],
+    "goal": "在不读取整份文档的前提下，回答：Hi2821 的射频引擎在应用指定 ES 时刻发射的可行边界是什么？"
+  },
+  "switch": {
+    "before": {
+      "primaryGoal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+      "generation": 0,
+      "status": "active",
+      "history": [
+        {
+          "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "status": "completed",
+          "taskGeneration": 0,
+          "startedAt": "2026-12-11T07:12:38.392Z",
+          "endedAt": "2026-12-11T07:12:38.420Z",
+          "reason": "new_task_after_completion",
+          "completionClaim": {
+            "at": "2026-12-11T07:12:38.406Z",
+            "summary": "已完成并提交 commit abc123，tests passed，已推送。"
+          }
+        }
+      ],
+      "pending": [
+        "任务 A：真实长 Session。 （已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明"
+      ],
+      "constraints": [
+        "预算 60000；",
+        "不得重启用户桌面 DSH。"
+      ],
+      "needs": [
+        {
+          "id": "old-need",
+          "status": "open",
+          "closedBy": null,
+          "taskGeneration": 0,
+          "question": "旧任务知识缺口？",
+          "rule": "R1"
+        }
+      ]
+    },
+    "after": {
+      "primaryGoal": "实现语义判断与真实任务验证。",
+      "generation": 1,
+      "status": "active",
+      "history": [
+        {
+          "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "status": "completed",
+          "taskGeneration": 0,
+          "startedAt": "2026-12-11T07:12:38.392Z",
+          "endedAt": "2026-12-11T07:12:38.420Z",
+          "reason": "new_task_after_completion",
+          "completionClaim": {
+            "at": "2026-12-11T07:12:38.406Z",
+            "summary": "已完成并提交 commit abc123，tests passed，已推送。"
+          }
+        }
+      ],
+      "pending": [
+        "任务 C：Hi2821 完整回答。 （已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明"
+      ],
+      "constraints": [
+        "不得重启用户桌面 DSH。"
+      ],
+      "needs": [
+        {
+          "id": "old-need",
+          "status": "expired",
+          "closedBy": "task_closed",
+          "taskGeneration": 1,
+          "question": "旧任务知识缺口？",
+          "rule": "R1"
+        }
+      ]
+    },
+    "pool": [
+      {
+        "fact": "语义判断需要真实任务验证和审计依据。",
+        "status": "selected",
+        "taskGeneration": 1,
+        "protected": false,
+        "relevance": 0.9067
+      },
+      {
+        "fact": "射频时序边界与 ES 时刻发射。",
+        "status": "expired",
+        "taskGeneration": 1,
+        "protected": false,
+        "relevance": 0
+      }
+    ]
+  },
+  "tenTasks": {
+    "generation": 9,
+    "history": 9,
+    "openOld": 0
+  }
+}

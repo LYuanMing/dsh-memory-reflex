@@ -1,96 +1,32 @@
 import fs from "node:fs";
-import path from "node:path";
-const root = "D:/OpenVikingData/dsh-memory-reflex";
-const out = "D:/OpenVikingData/_work/reflex2-restart-live";
-const result = JSON.parse(fs.readFileSync(out + "/result.json", "utf8"));
-const stateFile = out + "/state/sessions/" + result.state.filesAfter[0];
-const snap = JSON.parse(fs.readFileSync(stateFile, "utf8"));
-const pool = Array.isArray(snap.reflex2.rollingPool) ? snap.reflex2.rollingPool : [];
-const injected = result.run1.audit.find((row) => row.kind === "runtime_injection_injected");
-const txn = result.run1.audit.find((row) => row.kind === "txn_prepared");
-const counts = {};
-for (const row of pool) counts[row.status] = (counts[row.status] ?? 0) + 1;
-const candidates = pool.map((row) => ({
-  candidateId: row.candidateId,
-  factUid: row.factUid,
-  nativeId: row.fact?.nativeId ?? row.localFactId,
-  statement: row.statement,
-  topicUri: row.topicUri,
-  sourceUri: row.fact?.sourceUri ?? row.topicUri,
-  evidenceStatus: row.fact?.evidenceStatus ?? row.evidence,
-  evidenceLevel: row.fact?.evidenceLevel ?? row.evidence,
-  conditions: row.conditions ?? [],
-  exceptions: row.fact?.exceptions ?? [],
-  lifecycle: row.lifecycle,
-  origin: row.origin,
-  origins: row.origins,
-  historicalSources: row.historicalSources ?? [],
-  relatedNeedIds: row.relatedNeedIds ?? [],
-  relatedSubGoalIds: row.relatedSubGoalIds ?? [],
-  relevance: row.relevance,
-  peakRelevance: row.peakRelevance,
-  scope: row.scope,
-  status: row.status,
-  explicitProtected: row.explicitProtected,
-  taskProtected: row.taskProtected,
-  protected: row.protected,
-  hardRejected: row.hardRejected,
-  rejectReason: row.rejectReason,
-  whyEntered: row.whyEntered ?? [],
-  contextEpoch: row.contextEpoch,
-  inCurrentContext: (row.fact?.id ?? row.localFactId) === "Fc0b5b7dc16" || row.localFactId === "F201"
-}));
-const delivered = injected ? [{
-  messageId: injected.messageId,
-  needId: injected.needIds?.[0] ?? null,
-  needIds: injected.needIds ?? [],
-  factIds: injected.factIds ?? [],
-  tokens: txn?.tokens ?? null,
-  contextEpoch: injected.epoch ?? 0,
-  seq: 26,
-  source: "active"
-}] : [];
-const status = {
-  enabled: true,
-  configuredMode: "active",
-  effective: "active",
-  canInject: true,
-  featureEnabled: true,
-  mode: "runtime",
-  requestSeq: injected?.requestSeq ?? null,
-  stage: 4,
-  stageName: "injected_into_request",
-  explain: { attempts: [], latest: null, request: null },
-  reflex2: {
-    enabled: true,
-    taskModel: snap.reflex2.taskModel,
-    candidatePool: candidates,
-    candidateStats: {
-      size: candidates.length,
-      counts,
-      bytes: JSON.stringify(candidates).length,
-      softLimit: 32,
-      hardLimit: 64,
-      maxBytes: 131072,
-      generation: 1,
-      taskGeneration: snap.reflex2.taskGeneration,
-      changes: { added: candidates.length, merged: 0, reopened: 0, rejected: 0, expired: 0, evicted: 0 },
-      protected: candidates.filter((row) => row.protected).length,
-      reopenable: 0
-    },
-    compactionEpochs: 0,
-    latestCompaction: null,
-    contextEpoch: {
-      current: 0,
-      lastCompactedAt: null,
-      delivered,
-      reinjected: [],
-      deliveredFactCount: delivered.reduce((n, row) => n + row.factIds.length, 0),
-      retention: null
-    }
-  }
-};
-const targetDir = path.join(root, "docs/joint/j2/reflex2/panel");
-fs.mkdirSync(targetDir, { recursive: true });
-fs.writeFileSync(path.join(targetDir, "status.json"), JSON.stringify(status, null, 2) + "\n");
-console.log(JSON.stringify({ status: path.join(targetDir, "status.json"), pool: candidates.length, delivered: delivered.length, task: snap.reflex2.taskModel.primaryGoal }, null, 2));
+import { MemoryReflexApp } from "../core/runtime/app.mjs";
+import { makeConfig, makeFact } from "../test/helpers.mjs";
+import { createNeed } from "../core/need/model.mjs";
+const filler = "\n（已知背景，不是知识缺口。" + "补充说明。".repeat(70) + "）\n";
+const bookA = ["# 阶段 A 交付","## 1. 已作出的裁决","接受上一阶段交付。","## 2. 当前任务","先修复任务生命周期缺陷，关闭旧任务 Need。","## 3. 已知约束","预算 60000；不得重启用户桌面 DSH。","## 4. 后续任务","任务 A：真实长 Session。"].join("\n") + filler;
+const bookB = ["# 阶段 B 交付","## 1. 已作出的裁决","接受阶段 A 的修复结果。","## 2. 当前任务","实现语义判断与真实任务验证。","## 3. 已知约束","不得重启用户桌面 DSH。","## 4. 后续任务","任务 C：Hi2821 完整回答。"].join("\n") + filler;
+const app = new MemoryReflexApp({ get: () => null }, makeConfig({ mode: "shadow", reflex2: { enabled: true, predictiveNeeds: false, candidatePool: true } }), { router: { recall: async () => ({ route: "B", items: [], documents: [], errors: [], degraded: false }) } });
+const agent = { id: "panel-session" };
+await app.onAgentCreated(agent, "startup");
+const state = app.store.get(agent.id);
+const msg = (id, text) => ({ id, role: "user", source: { kind: "user" }, content: [{ type: "text", text }] });
+await app.onPreStep({ agent, turn: 1, step: 1, messages: [msg("a1", bookA)] }, { kind: "enter", messages: [msg("a1", bookA)] });
+const old = createNeed({ id: "old-need", kind: "knowledge", question: "旧任务：Hi2821 的 ES 时刻边界？", entities: ["Hi2821"], gap: { type: "condition" }, blocking: true, epoch: 0, step: 1, scopeUri: "viking://user/admin/memories/topics/test-project/", structure: { focus: "Hi2821" }, ruleId: "R1", taskGeneration: 0 });
+state.needs.set(old.id, old);
+const assistant = { id: "done", role: "assistant", content: [{ type: "text", text: "已完成并提交 commit abc123，tests passed，已推送。" }] };
+await app.onPreStep({ agent, turn: 1, step: 2, messages: [msg("a1", bookA), assistant] }, { kind: "enter", messages: [msg("a1", bookA), assistant] });
+await app.onPreStep({ agent, turn: 1, step: 3, messages: [msg("a1", bookA), assistant, msg("b1", bookB)] }, { kind: "enter", messages: [msg("a1", bookA), assistant, msg("b1", bookB)] });
+const current = createNeed({ id: "current-need", kind: "knowledge", question: "语义判断是否改善了真实任务？", entities: ["语义判断"], gap: { type: "condition" }, blocking: true, epoch: 0, step: 3, scopeUri: "viking://user/admin/memories/topics/test-project/", structure: { focus: "语义判断", evidenceKinds: ["condition", "counterexample"] }, ruleId: "R1", taskGeneration: 1 });
+state.needs.set(current.id, current);
+const relevant = makeFact({ id: "F-relevant", statement: "语义判断需要真实任务验证和审计依据。" });
+const irrelevant = makeFact({ id: "F-irrelevant", statement: "射频时序边界与 ES 时刻发射。" });
+state.rollingPool.add(relevant, { origin: "recall", needId: current.id, relevance: 0.9, step: 3, protected: true, enforce: false });
+state.rollingPool.add(irrelevant, { origin: "recall", needId: null, relevance: 0.1, step: 3, protected: true, enforce: false });
+const status = app.runtimeStatus(agent.id);
+status.configuredMode = "shadow";
+status.effective = "shadow_only";
+status.canInject = false;
+status.featureEnabled = true;
+status.explain = status.explain ?? { attempts: [] };
+fs.writeFileSync("docs/joint/j2/reflex2/panel/status-lifecycle.json", JSON.stringify(status, null, 2) + "\n");
+console.log(JSON.stringify({ task: status.reflex2?.task, needs: status.reflex2?.needs?.current?.length, stale: status.reflex2?.needs?.stale?.length, closed: status.reflex2?.needs?.closed?.length, pool: status.reflex2?.candidatePool?.length }, null, 1));

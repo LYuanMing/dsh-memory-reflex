@@ -159,6 +159,14 @@ export class RecallScheduler {
       this.tasks.delete(taskId);
     }
   }
+  cancelNeed(sessionId, needId) {
+    for (const [taskId, task] of this.tasks) {
+      if (task.sessionId !== sessionId || task.needId !== needId) continue;
+      task.controller?.abort(new Error("need_closed"));
+      this.tasks.delete(taskId);
+    }
+  }
+
   cancelAll() {
     for (const task of this.tasks.values()) task.controller?.abort(new Error("cancelled"));
     this.tasks.clear();

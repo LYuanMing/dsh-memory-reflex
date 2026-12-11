@@ -295,15 +295,16 @@ test("F2. a decision-relevant candidate enters formal evaluation as proposalOnly
   assert.ok(state.candidates.get(need.id)?.facts?.length === 1, "the candidate is attached to the Need");
 });
 
-test("G. restored local Needs are released; task-level Needs survive", async () => {
+test("G. all restored Needs are released; a new process re-establishes current gaps", async () => {
   const { app } = makeApp();
   await app.onAgentCreated(agent, "startup");
   const state = app.store.get(agent.id);
   state.needs.set("n-local", { id: "n-local", kind: "recovery", layer: "local", status: "open", gap: { type: "failure_cause" }, question: "q", entities: ["COM15"], structure: { focus: "COM15" }, createdAtStep: 41, events: [] });
   state.needs.set("n-task", { id: "n-task", kind: "knowledge", layer: "task", status: "open", gap: { type: "definition" }, question: "q2", entities: ["HI2821"], structure: { focus: "HI2821" }, createdAtStep: 41, events: [] });
   const expired = app.reconcileRestoredNeeds(state);
-  assert.equal(expired, 1);
+  assert.equal(expired, 2);
   assert.equal(state.needs.get("n-local").status, "expired");
   assert.equal(state.needs.get("n-local").closedBy, "restored_stale");
-  assert.equal(state.needs.get("n-task").status, "open");
+  assert.equal(state.needs.get("n-task").status, "expired");
+  assert.equal(state.needs.get("n-task").closedBy, "restored_stale");
 });

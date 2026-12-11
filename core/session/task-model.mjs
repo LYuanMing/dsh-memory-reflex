@@ -8,6 +8,9 @@ const TASK_ADD = /(另外|同时|顺便|接着|下一步|补充|还要|再帮我
 const UNRELATED = /(完全无关|无关的|unrelated|另一个项目|新项目)/i;
 const PLAN_LINE = /^\s*(?:\d+[.)]|[-*])\s+(.{3,240})$/;
 const PLAN_HEADER = /(计划|步骤|执行方案|plan|steps?|roadmap)/i;
+const ACCEPTANCE = /(接受|通过|验收|同意|批准|认可)/;
+const COMPLETION = /(已完成|完成并|已提交|已推送|已通过|测试通过|全部完成|收口|验收通过|\bdone\b|\bcompleted\b)/i;
+const EVIDENCE = /(commit|提交|测试|tests?|通过|push|sha|文件|报告|evidence|passed)/i;
 
 function textOfMessage(message) {
   if (!message) return "";
@@ -70,6 +73,12 @@ export class SessionTaskModel {
     this.version = 0;
     this.semanticVersion = 0;
     this.taskGeneration = 0;
+    this.taskStatus = "idle";
+    this.taskStartedAt = null;
+    this.taskEndedAt = null;
+    this.taskHistory = [];
+    this.pendingTasks = [];
+    this.completionClaim = null;
     this.lastTransition = null;
     this.boundaryHistory = [];
     this.uncertainTransition = null;
@@ -98,6 +107,20 @@ export class SessionTaskModel {
     while (this.sourceEvents.length > this.maxHistory) this.sourceEvents.shift();
   }
 
+  _finishTask(status, reason, at = new Date().toISOString()) {
+    if (!this.primaryGoal) return null;
+    const row = {
+      goal: this.primaryGoal, status, taskGeneration: this.taskGeneration,
+      startedAt: this.taskStartedAt, endedAt: at, reason,
+      completionClaim: this.completionClaim ? { ...this.completionClaim } : null
+    };
+    this.taskHistory.push(row);
+    while (this.taskHistory.length > 24) this.taskHistory.shift();
+    this.taskStatus = status;
+    this.taskEndedAt = at;
+    return row;
+  }
+
   _transition(type, detail = {}, at = new Date().toISOString()) {
     const row = { type, at, taskGeneration: this.taskGeneration, ...detail };
     this.lastTransition = row;
@@ -110,7 +133,13 @@ export class SessionTaskModel {
     const body = normalizeSpace(text);
     if (!this.primaryGoal) return "initial";
     if (!body) return "continue";
-    if (CORRECTION.test(body)) return "correction";
+    // A correction cue late in a long task book is usually background prose
+    // ("这不是知识缺口"), not a user correction of the current task.
+    if (!frame?.taskBook && CORRECTION.test(body.slice(0, 200))) return "correction";
+    const accepted = frame?.taskBook?.accepted === true || ACCEPTANCE.test(body);
+    const bookGoal = frame?.taskBook?.goal || frame?.goal || "";
+    if (accepted && this.primaryGoal && bookGoal && bigramContainment(this.primaryGoal, bookGoal) < 0.85) return "new_task";
+    if (accepted && this.primaryGoal && this.taskStatus === "completed") return "complete";
     const parsedFrame = frame ?? extractTaskFrame(body);
     const goal = parsedFrame.goal || parsedFrame.question || "";
     const bodyEntities = extractEntities(body);
@@ -122,6 +151,10 @@ export class SessionTaskModel {
       knownEntities.size ? Math.min(1, entityHits / Math.max(1, knownEntities.size)) : 0
     );
     if ((NEW_TASK.test(body) || UNRELATED.test(body)) && overlap < 0.35) return "new_task";
+    // A long task book with a materially different current task is a boundary
+    // even when it shares project vocabulary with the old goal.
+    if (frame?.taskBook && this.primaryGoal && bookGoal && body.length > 400
+      && bigramContainment(this.primaryGoal, bookGoal) < 0.22) return "new_task";
     if (TASK_ADD.test(body) && goal) return "subtask";
     if (overlap >= 0.28) return goal && /(?:完成|实现|分析|调查|编写|修复|构建|判断|验证|build|implement|investigate|analyze|design|fix)/i.test(body) && !/^(继续|再|还|另外)/.test(body) ? "continue" : "continue";
     // A low-overlap message with a concrete action may be a new independent
@@ -133,9 +166,10 @@ export class SessionTaskModel {
 
   applyUserMessage(text, { messageId = null, at = new Date().toISOString() } = {}) {
     if (messageId && this._seen("user:" + messageId)) return this.snapshot();
-    const body = normalizeSpace(text);
+    const raw = String(text ?? "");
+    const body = normalizeSpace(raw);
     if (!body) return this.snapshot();
-    const frame = extractTaskFrame(body);
+    const frame = extractTaskFrame(raw);
     const goal = frame.goal || frame.question || body.slice(0, 400);
     const transition = this.classifyUserMessage(body, frame);
     const beforeGoal = this.primaryGoal;
@@ -145,18 +179,32 @@ export class SessionTaskModel {
     if (transition === "initial") {
       this.primaryGoal = goal.slice(0, 400);
       this.taskGeneration = 0;
+      this.taskStatus = "active";
+      this.taskStartedAt = at;
+      this.pendingTasks = Array.isArray(frame.taskBook?.future) ? frame.taskBook.future.slice(0, 8) : [];
+    } else if (transition === "complete") {
+      this._finishTask("completed", "user_accepted", at);
     } else if (transition === "correction") {
+      const goalChanged = Boolean(this.primaryGoal) && bigramContainment(this.primaryGoal, goal) < 0.5;
+      if (goalChanged) this._finishTask("superseded", "correction", at);
       this.previousGoals.push({ goal: this.primaryGoal, at: this.updatedAt, transition });
       while (this.previousGoals.length > 12) this.previousGoals.shift();
       this.primaryGoal = goal.slice(0, 400);
+      this.taskStatus = "active";
+      this.taskStartedAt = at;
       this.subGoals = [];
       this.executionPlan = [];
       this.currentStep = "";
       this.openQuestions = [];
+      if (goalChanged) this.taskGeneration = beforeGeneration + 1;
     } else if (transition === "new_task") {
+      this._finishTask(this.completionClaim ? "completed" : "superseded", this.completionClaim ? "new_task_after_completion" : "new_task", at);
       this.previousGoals.push({ goal: this.primaryGoal, at: this.updatedAt, transition });
       while (this.previousGoals.length > 12) this.previousGoals.shift();
       this.primaryGoal = goal.slice(0, 400);
+      this.taskStatus = "active";
+      this.taskStartedAt = at;
+      this.completionClaim = null;
       this.entities = extractEntities(body).slice(0, this.maxEntities);
       this.constraints = [...(frame.constraints ?? [])].map((item) => normalizeSpace(item)).filter(Boolean).slice(0, 16);
       this.subGoals = [];
@@ -166,6 +214,7 @@ export class SessionTaskModel {
       this.knownRequirements = [];
       this.uncertainTransition = null;
       this.taskGeneration = beforeGeneration + 1;
+      this.pendingTasks = Array.isArray(frame.taskBook?.future) ? frame.taskBook.future.slice(0, 8) : [];
     } else if (transition === "subtask") {
       const subGoal = { id: "sg-" + (this.subGoals.length + 1), text: (goal || body).slice(0, 300), status: "open", createdAt: at };
       if (!this.subGoals.some((item) => item.text === subGoal.text)) {
@@ -216,6 +265,10 @@ export class SessionTaskModel {
     const beforeEntities = this.entities.length;
     for (const entity of extractEntities(body)) uniquePush(this.entities, entity, this.maxEntities);
     if (this.entities.length !== beforeEntities) material = true;
+    if (COMPLETION.test(body) && EVIDENCE.test(body)) {
+      this.completionClaim = { at, summary: body.slice(0, 300) };
+      material = true;
+    }
     this._touch("assistant/message", messageId ? messageId + ": " + body.slice(0, 200) : body.slice(0, 200), at, material);
     return this.snapshot();
   }
@@ -308,6 +361,12 @@ export class SessionTaskModel {
       version: this.version,
       semanticVersion: this.semanticVersion,
       taskGeneration: this.taskGeneration,
+      taskStatus: this.taskStatus,
+      taskStartedAt: this.taskStartedAt,
+      taskEndedAt: this.taskEndedAt,
+      taskHistory: this.taskHistory.map((item) => ({ ...item })),
+      pendingTasks: [...this.pendingTasks],
+      completionClaim: this.completionClaim ? { ...this.completionClaim } : null,
       lastTransition: this.lastTransition ? { ...this.lastTransition } : null,
       boundaryHistory: this.boundaryHistory.map((item) => ({ ...item })),
       uncertainTransition: this.uncertainTransition ? { ...this.uncertainTransition } : null,

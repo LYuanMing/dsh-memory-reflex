@@ -30,7 +30,7 @@ async function archiveFixture() {
   return { root, sessions, topics };
 }
 
-test("app associates a verified historical session into the unified pool and resets on a new task", async () => {
+test("app associates a verified historical session into the unified pool and re-evaluates it on a new task", async () => {
   const fx = await archiveFixture();
   const app = new MemoryReflexApp({ get: () => null }, makeConfig({
     reflex2: {
@@ -55,7 +55,9 @@ test("app associates a verified historical session into the unified pool and res
   await app.onPreStep({ agent, turn: 2, step: 2, messages: [switchMessage] }, { kind: "enter", messages: [switchMessage] });
   const after = app.store.get("session-history");
   assert.ok(after.taskModel.taskGeneration > beforeGeneration);
-  assert.equal(after.rollingPool.snapshot().filter((row) => row.origin === "historical_session").length, 0);
+  const historicalAfter = after.rollingPool.snapshot().filter((row) => row.origin === "historical_session");
+  assert.equal(historicalAfter.filter((row) => row.status !== "expired").length, 0, "irrelevant historical candidates are expired, not silently served");
+  assert.ok(historicalAfter.every((row) => row.taskGeneration === after.taskModel.taskGeneration), "history is retained for audit");
   assert.equal(after.historicalAssociation?.taskGeneration, after.taskModel.taskGeneration);
   await rm(fx.root, { recursive: true, force: true });
 });

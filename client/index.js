@@ -479,9 +479,11 @@ window.__ModuleLoader__.load({
       const observations = reflex2 && Array.isArray(reflex2.observations) ? reflex2.observations : [];
       const opportunities = reflex2 && Array.isArray(reflex2.opportunities) ? reflex2.opportunities : [];
       const recalls = reflex2 && Array.isArray(reflex2.activeRecall) ? reflex2.activeRecall : [];
-      if (!needs && !observations.length && !opportunities.length && !recalls.length) return null;
+      if (!needs && !task && !observations.length && !opportunities.length && !recalls.length) return null;
       const current = needs && Array.isArray(needs.current) ? needs.current : [];
+      const stale = needs && Array.isArray(needs.stale) ? needs.stale : [];
       const closed = needs && Array.isArray(needs.closed) ? needs.closed : [];
+      const task = reflex2 && reflex2.task ? reflex2.task : null;
       const needBlock = (row) => h("div", { key: row.id, style: css.need, "data-reflex-lifecycle-need": row.id },
         h("div", { style: css.needHead },
           h("div", null,
@@ -489,6 +491,9 @@ window.__ModuleLoader__.load({
             h("div", { style: css.small },
               h("span", { style: css.mono }, text(row.id)),
               " · ", ORIGIN_LABEL[row.origin] || text(row.origin, "来源未记录"),
+              " · 任务 gen " + text(row.taskGeneration, "0"),
+              row.ruleId ? " · 规则 " + text(row.ruleId) : "",
+              Array.isArray(row.evidenceKinds) && row.evidenceKinds.length ? " · 证据 " + row.evidenceKinds.join("/") : "",
               row.askKind ? " · 判断类型 " + text(row.askKind) : "",
               row.decisionObject ? " · 决策对象 " + text(row.decisionObject) : ""
             )
@@ -507,6 +512,31 @@ window.__ModuleLoader__.load({
         h("button", { type: "button", style: css.linkButton, onClick: () => onOpenNeed(row.id), title: "在 Need / 交付链中定位" }, "在交付链中定位")
       );
       return h("div", { "data-reflex2-view": "lifecycle" },
+        task ? h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "当前任务 · " + text(task.status, "unknown") + " · taskGeneration " + text(task.generation, "0")),
+          h("div", { style: css.need, "data-reflex-task": "current" },
+            h("div", { style: css.needTitle }, text(task.primaryGoal, "unavailable（运行时未记录任务目标）")),
+            h("div", { style: css.small }, "session " + text(task.sessionId) + " · task " + text(task.taskId)),
+            task.currentStep ? h("div", { style: css.small }, "当前子任务: " + text(task.currentStep)) : null,
+            Array.isArray(task.subGoals) && task.subGoals.length ? h("div", { style: css.small }, "子目标: " + task.subGoals.map((item) => text(item.text) + "[" + text(item.status) + "]").join(" · ")) : null,
+            Array.isArray(task.pendingTasks) && task.pendingTasks.length ? h("div", { style: css.small }, "待执行: " + task.pendingTasks.join(" · ")) : null,
+            task.completionClaim ? h("div", { style: css.small }, "完成报告（未单独视为验收）: " + text(task.completionClaim.summary)) : null,
+            Array.isArray(task.history) && task.history.length ? h("details", { style: css.small },
+              h("summary", null, "已完成 / 被替代任务（" + task.history.length + "）"),
+              task.history.map((row, i) => h("div", { key: i, style: css.row },
+                h("div", { style: css.key }, text(row.status) + " · gen " + text(row.taskGeneration)),
+                h("div", { style: css.value }, text(row.goal), h("div", { style: css.small }, "结束原因 " + text(row.reason) + " · " + text(row.endedAt)))
+              ))
+            ) : null
+          )
+        ) : null,
+        stale.length ? h("div", { style: css.section },
+          h("div", { style: css.sectionTitle }, "旧任务未关闭 Need（" + stale.length + "，仍占用活动槽位）"),
+          stale.map((row) => h("div", { key: row.id, style: css.need },
+            h("div", { style: css.needTitle }, text(row.question)),
+            h("div", { style: css.small }, "status " + text(row.status) + " · task gen " + text(row.taskGeneration) + " · 当前 gen " + text(task && task.generation, "0") + " · " + text(row.ruleId))
+          ))
+        ) : null,
         observations.length ? h("div", { style: css.section },
           h("div", { style: css.sectionTitle }, "执行观察（不是记忆需求）"),
           observations.slice(-8).reverse().map((row, i) => h("div", { key: row.id || i, style: css.row },
@@ -523,9 +553,9 @@ window.__ModuleLoader__.load({
           h("div", { style: css.sectionTitle }, "当前有效 Need（" + current.length + "）"),
           current.map(needBlock)
         ) : null,
-        closed.length ? h("div", { style: css.section },
-          h("div", { style: css.sectionTitle }, "已满足 / 已关闭 Need（历史，最近 " + closed.length + "）"),
-          closed.slice(-8).reverse().map(needBlock)
+        closed.length ? h("details", { style: css.section },
+          h("summary", { style: css.sectionTitle }, "已关闭 Need 历史（" + closed.length + "，折叠）"),
+          closed.slice(-24).reverse().map(needBlock)
         ) : null,
         opportunities.length ? h("div", { style: css.section },
           h("div", { style: css.sectionTitle }, "潜在记忆机会（提案，不是注入许可）"),

@@ -1,8 +1,8 @@
 import { createNeed, mergeNeed, needKey } from "./model.mjs";
-import { extractKnowledgeGaps } from "./task-frame.mjs";
+import { extractKnowledgeGaps, isTechnicalGapFocus } from "./task-frame.mjs";
 import { isNonMemoryQuery, isStatusOnlyOutput } from "./signals.mjs";
 import { stripVolatilePaths } from "./subject.mjs";
-import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
+import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams, bigramContainment } from "../util/text.mjs";
 import { classifyTaskAsk, taskQuestion, deriveSubPropositions, explicitFocus } from "./task-intent.mjs";
 
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
@@ -164,6 +164,9 @@ export class NeedDetector {
       let hit = false;
       try { hit = rule.test(stimulus); } catch { hit = false; }
       if (!hit) continue;
+      // A task book's constraints (budget, safety, acceptance) are known
+      // execution constraints, not unknown knowledge gaps.
+      if (rule.id === "R2" && stimulus.taskFrame?.taskBook) continue;
       const text = normalizeSpace(stimulus.text ?? "");
       if (!text && stimulus.type !== "compaction") continue;
       if (rule.kind === "knowledge" && !this.isNovel(st, text)) continue;
@@ -334,6 +337,11 @@ export class NeedDetector {
       const frame = st.decisionFrame ?? null;
       for (const gap of gaps) {
         const focus = gap.focus ?? null;
+        // Instructions and task titles are not technical subjects.
+        if (!focus || !isTechnicalGapFocus(focus)) continue;
+        if (/^(使用|请|必须|需要|保持|不得|禁止|可以|本轮|这是|该)/.test(String(gap.sentence ?? ""))) continue;
+        if (/(本轮|这是|必要条件|验收|预算|不得|禁止|必须)/.test(String(focus))) continue;
+        if (stimulus.taskFrame?.taskBook && !/(缺少|缺失|未提供|没有给出|不再|未包含)/.test(String(gap.sentence ?? ""))) continue;
         const entities = [...new Set([focus, ...(stimulus.entities ?? [])].filter(Boolean))].slice(0, 20);
         const gapIntent = classifyTaskAsk(gap.sentence, frame ?? null);
         drafts.push(createNeed({
@@ -372,6 +380,36 @@ export class NeedDetector {
     return drafts;
   }
   admit(st, need) {
+    // Semantic duplicate: the same task generation, focus and question are one
+    // knowledge need even when different rules produced different gap kinds.
+    // Keep the distinct evidence requirements on one slot instead of four.
+    if (need.structure?.focus) {
+      const focus = normalizeSpace(need.structure.focus).toLowerCase();
+      for (const existing of st.needs.values()) {
+        if (existing.status !== "open" && existing.status !== "partially_satisfied") continue;
+        if ((existing.taskGeneration ?? 0) !== (need.taskGeneration ?? 0)) continue;
+        // Dedup applies to knowledge-shaped gaps. Recovery/observation Needs
+        // are execution events with different evidence and must not be merged.
+        const MERGEABLE = new Set(["knowledge", "constraint", "counterevidence"]);
+        if (!MERGEABLE.has(existing.kind) || !MERGEABLE.has(need.kind)) continue;
+        // A compound parent and its role-specific children share the quoted
+        // question but need different evidence; never merge them.
+        if (existing.structure?.compound || need.structure?.compound) continue;
+        if (existing.structure?.subRole || need.structure?.subRole) continue;
+        if (existing.ruleId === "R1-sub" || need.ruleId === "R1-sub") continue;
+        if (normalizeSpace(existing.structure?.focus ?? "").toLowerCase() !== focus) continue;
+        const similarity = bigramContainment(existing.question ?? "", need.question ?? "");
+        if (similarity >= 0.85) {
+          mergeNeed(existing, need, st.step);
+          existing.structure.evidenceKinds = [...new Set([
+            ...(existing.structure?.evidenceKinds ?? []),
+            existing.gap?.type, need.gap?.type, need.kind
+          ].filter(Boolean))];
+          existing.mergedRules = [...new Set([...(existing.mergedRules ?? [existing.ruleId]), need.ruleId])];
+          return { admitted: false, reason: "semantic_duplicate", existing: existing.id };
+        }
+      }
+    }
     const duplicate = this.isDuplicateFailure(st, need);
     if (duplicate) return { admitted: false, reason: "duplicate_failure", existing: duplicate.id };
     // The same decision/entity/attribute is one knowledge gap even if two

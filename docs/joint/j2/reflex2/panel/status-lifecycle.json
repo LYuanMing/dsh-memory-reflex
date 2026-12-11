@@ -1,0 +1,1642 @@
+{
+  "sessionId": "panel-session",
+  "enabled": true,
+  "updatedAt": 1796973217004,
+  "toggleCount": 0,
+  "lastToggleAt": null,
+  "lastToggleSource": null,
+  "requestSeq": null,
+  "requestHeaderAt": null,
+  "stage": 1,
+  "stageName": "retrieval_triggered",
+  "latest": {
+    "id": "runtime-3",
+    "sessionId": "panel-session",
+    "turn": 1,
+    "step": 3,
+    "mode": "shadow",
+    "enabled": true,
+    "startedAt": 1796973217073,
+    "updatedAt": 1796973217094,
+    "stage": 1,
+    "stageName": "retrieval_triggered",
+    "status": "rejected",
+    "needIds": [
+      "need-2247715a-858b-454d-b0d3-80a37b7339f3",
+      "need-d6eeaa05-b9fb-4000-a74d-ef6a65708103"
+    ],
+    "retrievedFactIds": [],
+    "passedFactIds": [],
+    "injectedFactIds": [],
+    "abstainReason": "no_selection",
+    "requestSeq": null,
+    "requestHeaderAt": null,
+    "messageId": null,
+    "tokens": null,
+    "error": null,
+    "retrieval": {
+      "reason": "stimulus",
+      "source": "schedule",
+      "sync": false,
+      "at": 1796973217086
+    },
+    "lastTriggerAt": 1796973217086,
+    "rejectedCount": 0,
+    "abstained": [
+      {
+        "need": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+        "reason": "no_candidates"
+      },
+      {
+        "need": "need-2247715a-858b-454d-b0d3-80a37b7339f3",
+        "reason": "no_candidates"
+      },
+      {
+        "need": "need-d6eeaa05-b9fb-4000-a74d-ef6a65708103",
+        "reason": "no_candidates"
+      }
+    ]
+  },
+  "history": [
+    {
+      "id": "runtime-3",
+      "turn": 1,
+      "step": 3,
+      "enabled": true,
+      "stage": 1,
+      "stageName": "retrieval_triggered",
+      "status": "rejected",
+      "at": 1796973217073,
+      "injectedFactIds": [],
+      "abstainReason": "no_selection"
+    },
+    {
+      "id": "runtime-2",
+      "turn": 1,
+      "step": 2,
+      "enabled": true,
+      "stage": 0,
+      "stageName": "idle",
+      "status": "rejected",
+      "at": 1796973217058,
+      "injectedFactIds": [],
+      "abstainReason": "no_selection"
+    },
+    {
+      "id": "runtime-1",
+      "turn": 1,
+      "step": 1,
+      "enabled": true,
+      "stage": 1,
+      "stageName": "retrieval_triggered",
+      "status": "rejected",
+      "at": 1796973217011,
+      "injectedFactIds": [],
+      "abstainReason": "no_selection"
+    }
+  ],
+  "reflex2": {
+    "enabled": true,
+    "task": {
+      "sessionId": "panel-session",
+      "taskId": "panel-session-task",
+      "generation": 1,
+      "status": "active",
+      "primaryGoal": "实现语义判断与真实任务验证。",
+      "currentStep": "",
+      "subGoals": [],
+      "pendingTasks": [
+        "任务 C：Hi2821 完整回答。"
+      ],
+      "history": [
+        {
+          "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "status": "completed",
+          "taskGeneration": 0,
+          "startedAt": "2026-12-11T07:13:37.012Z",
+          "endedAt": "2026-12-11T07:13:37.074Z",
+          "reason": "new_task_after_completion",
+          "completionClaim": {
+            "at": "2026-12-11T07:13:37.058Z",
+            "summary": "已完成并提交 commit abc123，tests passed，已推送。"
+          }
+        }
+      ],
+      "completionClaim": null,
+      "lastTransition": {
+        "type": "new_task",
+        "at": "2026-12-11T07:13:37.074Z",
+        "taskGeneration": 1,
+        "previousGoal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+        "goal": "实现语义判断与真实任务验证。",
+        "reason": null
+      }
+    },
+    "runtimeLifecycle": {
+      "snapshotRestored": false,
+      "restoredAt": null,
+      "live": true
+    },
+    "taskModel": {
+      "sessionId": "panel-session",
+      "taskId": "panel-session-task",
+      "scopeUri": "viking://user/admin/memories/topics/test-project/",
+      "primaryGoal": "实现语义判断与真实任务验证。",
+      "entities": [
+        "DSH",
+        "Hi2821",
+        "阶段",
+        "交付",
+        "已作出",
+        "裁决",
+        "接受阶段",
+        "修复结果",
+        "当前任务",
+        "实现语义判断",
+        "真实任务验证",
+        "已知约束",
+        "不得重启用户桌面",
+        "后续任务",
+        "任务",
+        "完整回答",
+        "已知背景",
+        "知识缺口",
+        "补充说明"
+      ],
+      "projects": [],
+      "constraints": [
+        "不得重启用户桌面 DSH。"
+      ],
+      "subGoals": [],
+      "currentStep": "",
+      "executionPlan": [],
+      "openQuestions": [],
+      "knownRequirements": [],
+      "compactionSummaries": [],
+      "previousGoals": [
+        {
+          "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "at": "2026-12-11T07:13:37.058Z",
+          "transition": "new_task"
+        }
+      ],
+      "sourceEvents": [
+        {
+          "type": "user/message",
+          "summary": "a1: # 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实长 Session。 （已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充",
+          "at": "2026-12-11T07:13:37.012Z",
+          "material": true
+        },
+        {
+          "type": "assistant/message",
+          "summary": "done: 已完成并提交 commit abc123，tests passed，已推送。",
+          "at": "2026-12-11T07:13:37.058Z",
+          "material": true
+        },
+        {
+          "type": "user/message",
+          "summary": "b1: # 阶段 B 交付 ## 1. 已作出的裁决 接受阶段 A 的修复结果。 ## 2. 当前任务 实现语义判断与真实任务验证。 ## 3. 已知约束 不得重启用户桌面 DSH。 ## 4. 后续任务 任务 C：Hi2821 完整回答。 （已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补",
+          "at": "2026-12-11T07:13:37.074Z",
+          "material": true
+        }
+      ],
+      "version": 3,
+      "semanticVersion": 3,
+      "taskGeneration": 1,
+      "taskStatus": "active",
+      "taskStartedAt": "2026-12-11T07:13:37.074Z",
+      "taskEndedAt": "2026-12-11T07:13:37.074Z",
+      "taskHistory": [
+        {
+          "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "status": "completed",
+          "taskGeneration": 0,
+          "startedAt": "2026-12-11T07:13:37.012Z",
+          "endedAt": "2026-12-11T07:13:37.074Z",
+          "reason": "new_task_after_completion",
+          "completionClaim": {
+            "at": "2026-12-11T07:13:37.058Z",
+            "summary": "已完成并提交 commit abc123，tests passed，已推送。"
+          }
+        }
+      ],
+      "pendingTasks": [
+        "任务 C：Hi2821 完整回答。"
+      ],
+      "completionClaim": null,
+      "lastTransition": {
+        "type": "new_task",
+        "at": "2026-12-11T07:13:37.074Z",
+        "taskGeneration": 1,
+        "previousGoal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+        "goal": "实现语义判断与真实任务验证。",
+        "reason": null
+      },
+      "boundaryHistory": [
+        {
+          "type": "initial",
+          "at": "2026-12-11T07:13:37.012Z",
+          "taskGeneration": 0,
+          "previousGoal": null,
+          "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "reason": null
+        },
+        {
+          "type": "new_task",
+          "at": "2026-12-11T07:13:37.074Z",
+          "taskGeneration": 1,
+          "previousGoal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "goal": "实现语义判断与真实任务验证。",
+          "reason": null
+        }
+      ],
+      "uncertainTransition": null,
+      "seenMessages": [
+        "user:a1",
+        "assistant:done",
+        "user:b1"
+      ],
+      "updatedAt": "2026-12-11T07:13:37.074Z"
+    },
+    "candidatePool": [
+      {
+        "candidateId": "cand-0231e95cef48",
+        "sessionId": "panel-session",
+        "taskGeneration": 1,
+        "factUid": null,
+        "localFactId": "F-relevant",
+        "topicUri": "viking://user/admin/memories/topics/test-project/device.md",
+        "statement": "语义判断需要真实任务验证和审计依据。",
+        "evidence": "verified",
+        "conditions": [],
+        "lifecycle": "unknown",
+        "origin": "recall",
+        "origins": [
+          "recall"
+        ],
+        "historicalSources": [],
+        "factEvidence": null,
+        "associationIsOriginalEvidence": false,
+        "relatedNeedIds": [
+          "current-need"
+        ],
+        "relatedSubGoalIds": [],
+        "relevance": 0.9,
+        "peakRelevance": 0.9,
+        "scope": "viking://user/admin/memories/topics/test-project/",
+        "status": "retrieved",
+        "explicitProtected": true,
+        "taskProtected": false,
+        "protected": true,
+        "hardRejected": false,
+        "rejectReason": null,
+        "retrievedAt": "2026-12-11T07:13:37.095Z",
+        "lastEvaluatedAt": "2026-12-11T07:13:37.095Z",
+        "lastTouchedStep": 3,
+        "contextEpoch": 0,
+        "whyEntered": [
+          "recall"
+        ],
+        "revision": "r1",
+        "nativeId": null,
+        "sourceUri": "viking://user/admin/memories/topics/test-project/device.md",
+        "evidenceStatus": "verified",
+        "evidenceLevel": "verified",
+        "exceptions": [],
+        "inCurrentContext": false
+      },
+      {
+        "candidateId": "cand-4d866d916f53",
+        "sessionId": "panel-session",
+        "taskGeneration": 1,
+        "factUid": null,
+        "localFactId": "F-irrelevant",
+        "topicUri": "viking://user/admin/memories/topics/test-project/device.md",
+        "statement": "射频时序边界与 ES 时刻发射。",
+        "evidence": "verified",
+        "conditions": [],
+        "lifecycle": "unknown",
+        "origin": "recall",
+        "origins": [
+          "recall"
+        ],
+        "historicalSources": [],
+        "factEvidence": null,
+        "associationIsOriginalEvidence": false,
+        "relatedNeedIds": [],
+        "relatedSubGoalIds": [],
+        "relevance": 0.1,
+        "peakRelevance": 0.1,
+        "scope": "viking://user/admin/memories/topics/test-project/",
+        "status": "retrieved",
+        "explicitProtected": true,
+        "taskProtected": false,
+        "protected": true,
+        "hardRejected": false,
+        "rejectReason": null,
+        "retrievedAt": "2026-12-11T07:13:37.096Z",
+        "lastEvaluatedAt": "2026-12-11T07:13:37.096Z",
+        "lastTouchedStep": 3,
+        "contextEpoch": 0,
+        "whyEntered": [
+          "recall"
+        ],
+        "revision": "r1",
+        "nativeId": null,
+        "sourceUri": "viking://user/admin/memories/topics/test-project/device.md",
+        "evidenceStatus": "verified",
+        "evidenceLevel": "verified",
+        "exceptions": [],
+        "inCurrentContext": false
+      }
+    ],
+    "candidateStats": {
+      "size": 2,
+      "counts": {
+        "retrieved": 2
+      },
+      "bytes": 1751,
+      "softLimit": 32,
+      "hardLimit": 64,
+      "maxBytes": 131072,
+      "generation": 1,
+      "taskGeneration": 1,
+      "changes": {
+        "added": 2,
+        "merged": 0,
+        "reopened": 0,
+        "rejected": 0,
+        "expired": 0,
+        "evicted": 0
+      },
+      "eventCount": 2,
+      "protected": 2,
+      "reopenable": 0
+    },
+    "candidateEvents": [
+      {
+        "at": "2026-12-11T07:13:37.096Z",
+        "step": 3,
+        "action": "entered",
+        "candidateId": "cand-0231e95cef48",
+        "factUid": null,
+        "localFactId": "F-relevant",
+        "reason": "recall",
+        "needId": "current-need",
+        "status": "retrieved",
+        "relevance": 0.9
+      },
+      {
+        "at": "2026-12-11T07:13:37.096Z",
+        "step": 3,
+        "action": "entered",
+        "candidateId": "cand-4d866d916f53",
+        "factUid": null,
+        "localFactId": "F-irrelevant",
+        "reason": "recall",
+        "needId": null,
+        "status": "retrieved",
+        "relevance": 0.1
+      }
+    ],
+    "needs": {
+      "current": [
+        {
+          "id": "current-need",
+          "kind": "knowledge",
+          "origin": "knowledge_gap",
+          "layer": "local",
+          "gap": "condition",
+          "question": "语义判断是否改善了真实任务？",
+          "blocking": true,
+          "focus": "语义判断",
+          "requiredAttribute": "condition",
+          "askKind": null,
+          "decisionObject": null,
+          "uncertain": false,
+          "compound": false,
+          "coverage": null,
+          "status": "open",
+          "createdAtStep": 3,
+          "closedAtStep": null,
+          "closedBy": null,
+          "memoryBasis": null,
+          "ruleId": "R1",
+          "mergedRules": null,
+          "evidenceKinds": null,
+          "taskGeneration": 1,
+          "injectionCount": 0,
+          "lastInjectedStep": null,
+          "events": [
+            {
+              "step": 3,
+              "status": "open",
+              "reason": "admitted",
+              "ruleId": "R1",
+              "at": "2026-12-11T07:13:37.094Z"
+            }
+          ]
+        }
+      ],
+      "stale": [],
+      "closed": [
+        {
+          "id": "old-need",
+          "kind": "knowledge",
+          "origin": "knowledge_gap",
+          "layer": "local",
+          "question": "旧任务：Hi2821 的 ES 时刻边界？",
+          "status": "expired",
+          "taskGeneration": 1,
+          "createdAtStep": 1,
+          "closedAtStep": 3,
+          "closedBy": "task_closed",
+          "ruleId": "R1",
+          "events": [
+            {
+              "step": 1,
+              "status": "open",
+              "reason": "admitted",
+              "ruleId": "R1",
+              "at": "2026-12-11T07:13:37.058Z"
+            },
+            {
+              "step": 3,
+              "status": "expired",
+              "reason": "task_closed",
+              "at": "2026-12-11T07:13:37.076Z"
+            }
+          ]
+        }
+      ]
+    },
+    "observations": [],
+    "opportunities": [],
+    "activeRecall": [],
+    "compactionEpochs": 0,
+    "contextEpoch": {
+      "current": 0,
+      "lastCompactedAt": null,
+      "delivered": [],
+      "reinjected": [],
+      "deliveredFactCount": 0,
+      "retention": null
+    },
+    "latestCompaction": null
+  },
+  "explain": {
+    "sessionId": "panel-session",
+    "updatedAt": 1796973217092,
+    "latest": {
+      "id": "runtime-3",
+      "sessionId": "panel-session",
+      "turn": 1,
+      "step": 3,
+      "mode": "shadow",
+      "enabled": true,
+      "startedAt": 1796973217073,
+      "updatedAt": 1796973217092,
+      "requestSeq": null,
+      "outcome": "abstain",
+      "needs": [
+        {
+          "id": "old-need",
+          "kind": "knowledge",
+          "layer": "local",
+          "persistent": false,
+          "blocking": true,
+          "gapType": "condition",
+          "gapDescription": null,
+          "question": "旧任务：Hi2821 的 ES 时刻边界？",
+          "entities": [
+            "Hi2821"
+          ],
+          "status": "open",
+          "ruleId": "R1",
+          "confidence": 0.7,
+          "decisionId": null,
+          "focus": "Hi2821",
+          "requiredAttribute": "condition",
+          "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "createdAtStep": 1,
+          "admittedAt": 1796973217073,
+          "basis": null,
+          "chain": {
+            "needGenerated": true,
+            "recallTriggered": false,
+            "candidatesFound": false,
+            "passedFilter": false,
+            "selected": false,
+            "serialized": false,
+            "inRequest": false
+          },
+          "candidateCount": 0,
+          "candidates": [],
+          "selectionRecorded": false,
+          "serializationRecorded": false,
+          "requestRecorded": false,
+          "shadowSimulated": false,
+          "selectedFactIds": [],
+          "filterReason": null,
+          "outcome": "pending",
+          "shadow": false,
+          "messageId": null,
+          "requestSeq": null,
+          "updatedAt": 1796973217073,
+          "rawNeed": {
+            "id": "old-need",
+            "kind": "knowledge",
+            "layer": "local",
+            "question": "旧任务：Hi2821 的 ES 时刻边界？",
+            "entities": [
+              "Hi2821"
+            ],
+            "gap": {
+              "type": "condition",
+              "description": "",
+              "resolved": false
+            },
+            "blocking": true,
+            "persistent": false,
+            "ruleId": "R1",
+            "status": "open",
+            "createdAtStep": 1,
+            "structure": {
+              "focus": "Hi2821",
+              "requiredAttribute": "condition",
+              "conditions": [],
+              "evidenceRequired": null,
+              "defaultParameter": false,
+              "goal": null,
+              "decisionId": null,
+              "askKind": null,
+              "decisionObject": null,
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
+            }
+          },
+          "recall": null
+        },
+        {
+          "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+          "kind": "counterevidence",
+          "layer": "local",
+          "persistent": false,
+          "blocking": false,
+          "gapType": "counterexample",
+          "gapDescription": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+          "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "entities": [
+            "Need"
+          ],
+          "status": "open",
+          "ruleId": "R12",
+          "confidence": 0.7,
+          "decisionId": "df-9a4f45c758d7",
+          "focus": "Need",
+          "requiredAttribute": "counterexample",
+          "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "createdAtStep": 1,
+          "admittedAt": 1796973217073,
+          "basis": {
+            "type": "user-message",
+            "tool": null,
+            "isError": false,
+            "failureClass": null,
+            "step": 3,
+            "turn": 1,
+            "at": 1796973217073,
+            "excerpt": "# 阶段 A 交付\n## 1. 已作出的裁决\n接受上一阶段交付。\n## 2. 当前任务\n先修复任务生命周期缺陷，关闭旧任务 Need。\n## 3. 已知约束\n预算 60000；不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 A：真实长 Session。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+          },
+          "chain": {
+            "needGenerated": true,
+            "recallTriggered": true,
+            "candidatesFound": false,
+            "passedFilter": false,
+            "selected": false,
+            "serialized": false,
+            "inRequest": false
+          },
+          "candidateCount": 0,
+          "candidates": [],
+          "selectionRecorded": true,
+          "serializationRecorded": false,
+          "requestRecorded": false,
+          "shadowSimulated": false,
+          "selectedFactIds": [],
+          "filterReason": "no_candidates",
+          "outcome": "no_candidates",
+          "shadow": false,
+          "messageId": null,
+          "requestSeq": null,
+          "updatedAt": 1796973217092,
+          "rawNeed": {
+            "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+            "kind": "counterevidence",
+            "layer": "local",
+            "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "entities": [
+              "Need"
+            ],
+            "gap": {
+              "type": "counterexample",
+              "description": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+              "resolved": false
+            },
+            "blocking": false,
+            "persistent": false,
+            "ruleId": "R12",
+            "status": "open",
+            "createdAtStep": 1,
+            "structure": {
+              "focus": "Need",
+              "requiredAttribute": "counterexample",
+              "conditions": [
+                "预算 60000；",
+                "不得重启用户桌面 DSH。"
+              ],
+              "evidenceRequired": "counterexample",
+              "defaultParameter": false,
+              "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+              "decisionId": "df-9a4f45c758d7",
+              "askKind": null,
+              "decisionObject": null,
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null,
+              "evidenceKinds": [
+                "counterexample",
+                "counterevidence"
+              ]
+            }
+          },
+          "recall": {
+            "reason": "stimulus",
+            "source": "async_ready",
+            "sync": false,
+            "route": "B",
+            "durationMs": 23,
+            "error": null,
+            "at": 1796973217070
+          }
+        },
+        {
+          "id": "need-2247715a-858b-454d-b0d3-80a37b7339f3",
+          "kind": "counterevidence",
+          "layer": "local",
+          "persistent": false,
+          "blocking": false,
+          "gapType": "counterexample",
+          "gapDescription": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+          "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+          "entities": [
+            "Need"
+          ],
+          "status": "open",
+          "ruleId": "R12",
+          "confidence": 0.7,
+          "decisionId": "df-b0e76a8b2022",
+          "focus": "Need",
+          "requiredAttribute": "counterexample",
+          "task": "实现语义判断与真实任务验证。",
+          "createdAtStep": 3,
+          "admittedAt": 1796973217083,
+          "basis": {
+            "type": "user-message",
+            "tool": null,
+            "isError": false,
+            "failureClass": null,
+            "step": 3,
+            "turn": 1,
+            "at": 1796973217083,
+            "excerpt": "# 阶段 A 交付\n## 1. 已作出的裁决\n接受上一阶段交付。\n## 2. 当前任务\n先修复任务生命周期缺陷，关闭旧任务 Need。\n## 3. 已知约束\n预算 60000；不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 A：真实长 Session。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+          },
+          "chain": {
+            "needGenerated": true,
+            "recallTriggered": true,
+            "candidatesFound": false,
+            "passedFilter": false,
+            "selected": false,
+            "serialized": false,
+            "inRequest": false
+          },
+          "candidateCount": 0,
+          "candidates": [],
+          "selectionRecorded": true,
+          "serializationRecorded": false,
+          "requestRecorded": false,
+          "shadowSimulated": false,
+          "selectedFactIds": [],
+          "filterReason": "no_candidates",
+          "outcome": "no_candidates",
+          "shadow": false,
+          "messageId": null,
+          "requestSeq": null,
+          "updatedAt": 1796973217092,
+          "rawNeed": {
+            "id": "need-2247715a-858b-454d-b0d3-80a37b7339f3",
+            "kind": "counterevidence",
+            "layer": "local",
+            "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "entities": [
+              "Need"
+            ],
+            "gap": {
+              "type": "counterexample",
+              "description": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+              "resolved": false
+            },
+            "blocking": false,
+            "persistent": false,
+            "ruleId": "R12",
+            "status": "open",
+            "createdAtStep": 3,
+            "structure": {
+              "focus": "Need",
+              "requiredAttribute": "counterexample",
+              "conditions": [
+                "不得重启用户桌面 DSH。"
+              ],
+              "evidenceRequired": "counterexample",
+              "defaultParameter": false,
+              "goal": "实现语义判断与真实任务验证。",
+              "decisionId": "df-b0e76a8b2022",
+              "askKind": null,
+              "decisionObject": null,
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
+            }
+          },
+          "recall": {
+            "reason": "stimulus",
+            "source": "schedule",
+            "sync": false,
+            "route": null,
+            "durationMs": null,
+            "error": null,
+            "at": 1796973217084
+          }
+        },
+        {
+          "id": "need-d6eeaa05-b9fb-4000-a74d-ef6a65708103",
+          "kind": "counterevidence",
+          "layer": "local",
+          "persistent": false,
+          "blocking": false,
+          "gapType": "counterexample",
+          "gapDescription": "# 阶段 B 交付 ## 1. 已作出的裁决 接受阶段 A 的修复结果。 ## 2. 当前任务 实现语义判断与真实任务验证。 ## 3. 已知约束 不得重启用户桌面 DSH。 ## 4. 后续任务 任务 C：Hi2821 完整回答。 （已知",
+          "question": "实现语义判断与真实任务验证。",
+          "entities": [
+            "实现语义判断",
+            "真实任务验证"
+          ],
+          "status": "open",
+          "ruleId": "R12",
+          "confidence": 0.7,
+          "decisionId": "df-b0e76a8b2022",
+          "focus": "实现语义判断",
+          "requiredAttribute": "counterexample",
+          "task": "实现语义判断与真实任务验证。",
+          "createdAtStep": 3,
+          "admittedAt": 1796973217086,
+          "basis": {
+            "type": "user-message",
+            "tool": null,
+            "isError": false,
+            "failureClass": null,
+            "step": 3,
+            "turn": 1,
+            "at": 1796973217086,
+            "excerpt": "# 阶段 B 交付\n## 1. 已作出的裁决\n接受阶段 A 的修复结果。\n## 2. 当前任务\n实现语义判断与真实任务验证。\n## 3. 已知约束\n不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 C：Hi2821 完整回答。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+          },
+          "chain": {
+            "needGenerated": true,
+            "recallTriggered": true,
+            "candidatesFound": false,
+            "passedFilter": false,
+            "selected": false,
+            "serialized": false,
+            "inRequest": false
+          },
+          "candidateCount": 0,
+          "candidates": [],
+          "selectionRecorded": true,
+          "serializationRecorded": false,
+          "requestRecorded": false,
+          "shadowSimulated": false,
+          "selectedFactIds": [],
+          "filterReason": "no_candidates",
+          "outcome": "no_candidates",
+          "shadow": false,
+          "messageId": null,
+          "requestSeq": null,
+          "updatedAt": 1796973217092,
+          "rawNeed": {
+            "id": "need-d6eeaa05-b9fb-4000-a74d-ef6a65708103",
+            "kind": "counterevidence",
+            "layer": "local",
+            "question": "实现语义判断与真实任务验证。",
+            "entities": [
+              "实现语义判断",
+              "真实任务验证"
+            ],
+            "gap": {
+              "type": "counterexample",
+              "description": "# 阶段 B 交付 ## 1. 已作出的裁决 接受阶段 A 的修复结果。 ## 2. 当前任务 实现语义判断与真实任务验证。 ## 3. 已知约束 不得重启用户桌面 DSH。 ## 4. 后续任务 任务 C：Hi2821 完整回答。 （已知",
+              "resolved": false
+            },
+            "blocking": false,
+            "persistent": false,
+            "ruleId": "R12",
+            "status": "open",
+            "createdAtStep": 3,
+            "structure": {
+              "focus": "实现语义判断",
+              "requiredAttribute": "counterexample",
+              "conditions": [
+                "不得重启用户桌面 DSH。"
+              ],
+              "evidenceRequired": "counterexample",
+              "defaultParameter": false,
+              "goal": "实现语义判断与真实任务验证。",
+              "decisionId": "df-b0e76a8b2022",
+              "askKind": null,
+              "decisionObject": null,
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
+            }
+          },
+          "recall": {
+            "reason": "stimulus",
+            "source": "schedule",
+            "sync": false,
+            "route": null,
+            "durationMs": null,
+            "error": null,
+            "at": 1796973217086
+          }
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "id": "runtime-3",
+        "sessionId": "panel-session",
+        "turn": 1,
+        "step": 3,
+        "mode": "shadow",
+        "enabled": true,
+        "startedAt": 1796973217073,
+        "updatedAt": 1796973217092,
+        "requestSeq": null,
+        "outcome": "abstain",
+        "needs": [
+          {
+            "id": "old-need",
+            "kind": "knowledge",
+            "layer": "local",
+            "persistent": false,
+            "blocking": true,
+            "gapType": "condition",
+            "gapDescription": null,
+            "question": "旧任务：Hi2821 的 ES 时刻边界？",
+            "entities": [
+              "Hi2821"
+            ],
+            "status": "open",
+            "ruleId": "R1",
+            "confidence": 0.7,
+            "decisionId": null,
+            "focus": "Hi2821",
+            "requiredAttribute": "condition",
+            "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "createdAtStep": 1,
+            "admittedAt": 1796973217073,
+            "basis": null,
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": false,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": false,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": null,
+            "outcome": "pending",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217073,
+            "rawNeed": {
+              "id": "old-need",
+              "kind": "knowledge",
+              "layer": "local",
+              "question": "旧任务：Hi2821 的 ES 时刻边界？",
+              "entities": [
+                "Hi2821"
+              ],
+              "gap": {
+                "type": "condition",
+                "description": "",
+                "resolved": false
+              },
+              "blocking": true,
+              "persistent": false,
+              "ruleId": "R1",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "Hi2821",
+                "requiredAttribute": "condition",
+                "conditions": [],
+                "evidenceRequired": null,
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null,
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
+              }
+            },
+            "recall": null
+          },
+          {
+            "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+            "kind": "counterevidence",
+            "layer": "local",
+            "persistent": false,
+            "blocking": false,
+            "gapType": "counterexample",
+            "gapDescription": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+            "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "entities": [
+              "Need"
+            ],
+            "status": "open",
+            "ruleId": "R12",
+            "confidence": 0.7,
+            "decisionId": "df-9a4f45c758d7",
+            "focus": "Need",
+            "requiredAttribute": "counterexample",
+            "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "createdAtStep": 1,
+            "admittedAt": 1796973217073,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 3,
+              "turn": 1,
+              "at": 1796973217073,
+              "excerpt": "# 阶段 A 交付\n## 1. 已作出的裁决\n接受上一阶段交付。\n## 2. 当前任务\n先修复任务生命周期缺陷，关闭旧任务 Need。\n## 3. 已知约束\n预算 60000；不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 A：真实长 Session。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": true,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": "no_candidates",
+            "outcome": "no_candidates",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217092,
+            "rawNeed": {
+              "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+              "kind": "counterevidence",
+              "layer": "local",
+              "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+              "entities": [
+                "Need"
+              ],
+              "gap": {
+                "type": "counterexample",
+                "description": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R12",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "Need",
+                "requiredAttribute": "counterexample",
+                "conditions": [
+                  "预算 60000；",
+                  "不得重启用户桌面 DSH。"
+                ],
+                "evidenceRequired": "counterexample",
+                "defaultParameter": false,
+                "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+                "decisionId": "df-9a4f45c758d7",
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null,
+                "evidenceKinds": [
+                  "counterexample",
+                  "counterevidence"
+                ]
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "async_ready",
+              "sync": false,
+              "route": "B",
+              "durationMs": 23,
+              "error": null,
+              "at": 1796973217070
+            }
+          },
+          {
+            "id": "need-2247715a-858b-454d-b0d3-80a37b7339f3",
+            "kind": "counterevidence",
+            "layer": "local",
+            "persistent": false,
+            "blocking": false,
+            "gapType": "counterexample",
+            "gapDescription": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+            "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "entities": [
+              "Need"
+            ],
+            "status": "open",
+            "ruleId": "R12",
+            "confidence": 0.7,
+            "decisionId": "df-b0e76a8b2022",
+            "focus": "Need",
+            "requiredAttribute": "counterexample",
+            "task": "实现语义判断与真实任务验证。",
+            "createdAtStep": 3,
+            "admittedAt": 1796973217083,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 3,
+              "turn": 1,
+              "at": 1796973217083,
+              "excerpt": "# 阶段 A 交付\n## 1. 已作出的裁决\n接受上一阶段交付。\n## 2. 当前任务\n先修复任务生命周期缺陷，关闭旧任务 Need。\n## 3. 已知约束\n预算 60000；不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 A：真实长 Session。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": true,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": "no_candidates",
+            "outcome": "no_candidates",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217092,
+            "rawNeed": {
+              "id": "need-2247715a-858b-454d-b0d3-80a37b7339f3",
+              "kind": "counterevidence",
+              "layer": "local",
+              "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+              "entities": [
+                "Need"
+              ],
+              "gap": {
+                "type": "counterexample",
+                "description": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R12",
+              "status": "open",
+              "createdAtStep": 3,
+              "structure": {
+                "focus": "Need",
+                "requiredAttribute": "counterexample",
+                "conditions": [
+                  "不得重启用户桌面 DSH。"
+                ],
+                "evidenceRequired": "counterexample",
+                "defaultParameter": false,
+                "goal": "实现语义判断与真实任务验证。",
+                "decisionId": "df-b0e76a8b2022",
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "schedule",
+              "sync": false,
+              "route": null,
+              "durationMs": null,
+              "error": null,
+              "at": 1796973217084
+            }
+          },
+          {
+            "id": "need-d6eeaa05-b9fb-4000-a74d-ef6a65708103",
+            "kind": "counterevidence",
+            "layer": "local",
+            "persistent": false,
+            "blocking": false,
+            "gapType": "counterexample",
+            "gapDescription": "# 阶段 B 交付 ## 1. 已作出的裁决 接受阶段 A 的修复结果。 ## 2. 当前任务 实现语义判断与真实任务验证。 ## 3. 已知约束 不得重启用户桌面 DSH。 ## 4. 后续任务 任务 C：Hi2821 完整回答。 （已知",
+            "question": "实现语义判断与真实任务验证。",
+            "entities": [
+              "实现语义判断",
+              "真实任务验证"
+            ],
+            "status": "open",
+            "ruleId": "R12",
+            "confidence": 0.7,
+            "decisionId": "df-b0e76a8b2022",
+            "focus": "实现语义判断",
+            "requiredAttribute": "counterexample",
+            "task": "实现语义判断与真实任务验证。",
+            "createdAtStep": 3,
+            "admittedAt": 1796973217086,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 3,
+              "turn": 1,
+              "at": 1796973217086,
+              "excerpt": "# 阶段 B 交付\n## 1. 已作出的裁决\n接受阶段 A 的修复结果。\n## 2. 当前任务\n实现语义判断与真实任务验证。\n## 3. 已知约束\n不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 C：Hi2821 完整回答。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": true,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": "no_candidates",
+            "outcome": "no_candidates",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217092,
+            "rawNeed": {
+              "id": "need-d6eeaa05-b9fb-4000-a74d-ef6a65708103",
+              "kind": "counterevidence",
+              "layer": "local",
+              "question": "实现语义判断与真实任务验证。",
+              "entities": [
+                "实现语义判断",
+                "真实任务验证"
+              ],
+              "gap": {
+                "type": "counterexample",
+                "description": "# 阶段 B 交付 ## 1. 已作出的裁决 接受阶段 A 的修复结果。 ## 2. 当前任务 实现语义判断与真实任务验证。 ## 3. 已知约束 不得重启用户桌面 DSH。 ## 4. 后续任务 任务 C：Hi2821 完整回答。 （已知",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R12",
+              "status": "open",
+              "createdAtStep": 3,
+              "structure": {
+                "focus": "实现语义判断",
+                "requiredAttribute": "counterexample",
+                "conditions": [
+                  "不得重启用户桌面 DSH。"
+                ],
+                "evidenceRequired": "counterexample",
+                "defaultParameter": false,
+                "goal": "实现语义判断与真实任务验证。",
+                "decisionId": "df-b0e76a8b2022",
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "schedule",
+              "sync": false,
+              "route": null,
+              "durationMs": null,
+              "error": null,
+              "at": 1796973217086
+            }
+          }
+        ]
+      },
+      {
+        "id": "runtime-2",
+        "sessionId": "panel-session",
+        "turn": 1,
+        "step": 2,
+        "mode": "shadow",
+        "enabled": true,
+        "startedAt": 1796973217058,
+        "updatedAt": 1796973217071,
+        "requestSeq": null,
+        "outcome": "abstain",
+        "needs": [
+          {
+            "id": "old-need",
+            "kind": "knowledge",
+            "layer": "local",
+            "persistent": false,
+            "blocking": true,
+            "gapType": "condition",
+            "gapDescription": null,
+            "question": "旧任务：Hi2821 的 ES 时刻边界？",
+            "entities": [
+              "Hi2821"
+            ],
+            "status": "open",
+            "ruleId": "R1",
+            "confidence": 0.7,
+            "decisionId": null,
+            "focus": "Hi2821",
+            "requiredAttribute": "condition",
+            "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "createdAtStep": 1,
+            "admittedAt": 1796973217058,
+            "basis": null,
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": false,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": false,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": null,
+            "outcome": "pending",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217058,
+            "rawNeed": {
+              "id": "old-need",
+              "kind": "knowledge",
+              "layer": "local",
+              "question": "旧任务：Hi2821 的 ES 时刻边界？",
+              "entities": [
+                "Hi2821"
+              ],
+              "gap": {
+                "type": "condition",
+                "description": "",
+                "resolved": false
+              },
+              "blocking": true,
+              "persistent": false,
+              "ruleId": "R1",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "Hi2821",
+                "requiredAttribute": "condition",
+                "conditions": [],
+                "evidenceRequired": null,
+                "defaultParameter": false,
+                "goal": null,
+                "decisionId": null,
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
+              }
+            }
+          },
+          {
+            "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+            "kind": "counterevidence",
+            "layer": "local",
+            "persistent": false,
+            "blocking": false,
+            "gapType": "counterexample",
+            "gapDescription": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+            "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "entities": [
+              "Need"
+            ],
+            "status": "open",
+            "ruleId": "R12",
+            "confidence": 0.7,
+            "decisionId": "df-9a4f45c758d7",
+            "focus": "Need",
+            "requiredAttribute": "counterexample",
+            "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "createdAtStep": 1,
+            "admittedAt": 1796973217058,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 2,
+              "turn": 1,
+              "at": 1796973217058,
+              "excerpt": "# 阶段 A 交付\n## 1. 已作出的裁决\n接受上一阶段交付。\n## 2. 当前任务\n先修复任务生命周期缺陷，关闭旧任务 Need。\n## 3. 已知约束\n预算 60000；不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 A：真实长 Session。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": true,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": "no_candidates",
+            "outcome": "no_candidates",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217071,
+            "rawNeed": {
+              "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+              "kind": "counterevidence",
+              "layer": "local",
+              "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+              "entities": [
+                "Need"
+              ],
+              "gap": {
+                "type": "counterexample",
+                "description": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R12",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "Need",
+                "requiredAttribute": "counterexample",
+                "conditions": [
+                  "预算 60000；",
+                  "不得重启用户桌面 DSH。"
+                ],
+                "evidenceRequired": "counterexample",
+                "defaultParameter": false,
+                "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+                "decisionId": "df-9a4f45c758d7",
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null,
+                "evidenceKinds": [
+                  "counterexample",
+                  "counterevidence"
+                ]
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "async_ready",
+              "sync": false,
+              "route": "B",
+              "durationMs": 23,
+              "error": null,
+              "at": 1796973217070
+            }
+          }
+        ]
+      },
+      {
+        "id": "runtime-1",
+        "sessionId": "panel-session",
+        "turn": 1,
+        "step": 1,
+        "mode": "shadow",
+        "enabled": true,
+        "startedAt": 1796973217011,
+        "updatedAt": 1796973217056,
+        "requestSeq": null,
+        "outcome": "abstain",
+        "needs": [
+          {
+            "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+            "kind": "counterevidence",
+            "layer": "local",
+            "persistent": false,
+            "blocking": false,
+            "gapType": "counterexample",
+            "gapDescription": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+            "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "entities": [
+              "Need"
+            ],
+            "status": "open",
+            "ruleId": "R12",
+            "confidence": 0.7,
+            "decisionId": "df-9a4f45c758d7",
+            "focus": "Need",
+            "requiredAttribute": "counterexample",
+            "task": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+            "createdAtStep": 1,
+            "admittedAt": 1796973217037,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 1,
+              "turn": 1,
+              "at": 1796973217037,
+              "excerpt": "# 阶段 A 交付\n## 1. 已作出的裁决\n接受上一阶段交付。\n## 2. 当前任务\n先修复任务生命周期缺陷，关闭旧任务 Need。\n## 3. 已知约束\n预算 60000；不得重启用户桌面 DSH。\n## 4. 后续任务\n任务 A：真实长 Session。\n（已知背景，不是知识缺口。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。补充说明。）\n"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": true,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": "no_candidates",
+            "outcome": "no_candidates",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796973217056,
+            "rawNeed": {
+              "id": "need-2898397a-d7f4-4ac6-9fb4-905e874db4eb",
+              "kind": "counterevidence",
+              "layer": "local",
+              "question": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+              "entities": [
+                "Need"
+              ],
+              "gap": {
+                "type": "counterexample",
+                "description": "# 阶段 A 交付 ## 1. 已作出的裁决 接受上一阶段交付。 ## 2. 当前任务 先修复任务生命周期缺陷，关闭旧任务 Need。 ## 3. 已知约束 预算 60000；不得重启用户桌面 DSH。 ## 4. 后续任务 任务 A：真实",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R12",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "Need",
+                "requiredAttribute": "counterexample",
+                "conditions": [
+                  "预算 60000；",
+                  "不得重启用户桌面 DSH。"
+                ],
+                "evidenceRequired": "counterexample",
+                "defaultParameter": false,
+                "goal": "先修复任务生命周期缺陷，关闭旧任务 Need。",
+                "decisionId": "df-9a4f45c758d7",
+                "askKind": null,
+                "decisionObject": null,
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null,
+                "evidenceKinds": [
+                  "counterexample",
+                  "counterevidence"
+                ]
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "schedule",
+              "sync": false,
+              "route": null,
+              "durationMs": null,
+              "error": null,
+              "at": 1796973217038
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "configuredMode": "shadow",
+  "effective": "shadow_only",
+  "canInject": false,
+  "featureEnabled": true,
+  "mode": "runtime"
+}

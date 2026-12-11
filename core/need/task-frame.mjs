@@ -6,7 +6,7 @@ const DELEGATED = /(?:你是|作为)[^。；\n]{0,60}(?:subagent|子代理|子\s
 const BACKGROUND = /^(背景|上下文|context|previous|checkpoint|说明：)/i;
 const GOAL = /(任务|目标|请|需要|实现|设计|修复|分析|调查|评估|制定|完成|编写|构建|验证|排查)/;
 const ASK = /(返回|给出|说明|总结|交付|提供|回答|告诉我|确认|报告|列出|比较)/;
-const CONSTRAINT = /(必须|不能|不要|禁止|只能|仅|不得|务必|至少|最多)/;
+const CONSTRAINT = /(必须|不能|不要|禁止|只能|仅|不得|务必|至少|最多|预算|上限|不超过|不超|限额|成本)/;
 const DELIVERABLE = /(交付|输出|返回|报告|总结|文档|文件|结果)/;
 
 function splitSentences(text) {
@@ -14,6 +14,94 @@ function splitSentences(text) {
     .split(/(?<=[。！？!?；;])|\n+/)
     .map((s) => normalizeSpace(s))
     .filter(Boolean);
+}
+
+
+const FUTURE_SECTION = /(后续|下一轮|下一阶段|待执行|随后|之后|未来|实验任务|执行真实任务|任务\s*[A-Z]|待办)/i;
+const ACCEPT_SECTION = /(验收|通过标准|启动条件|检查表|验收标准)/i;
+const CONSTRAINT_SECTION = /(约束|限制|预算|安全|边界|禁止|不得|红线)/i;
+const BACKGROUND_SECTION = /(背景|现状|已知|上下文|历史|裁决|决定|基线|前提)/i;
+const DECISION_SECTION = /(启动批准|裁决|批准|结论|决定|状态|研发策略|优先级)/i;
+const CURRENT_SECTION = /(本轮|当前|任务|目标|交付|执行|阶段|P\d|启动|首先|完成|修复|开发|实现|调查|缺陷)/i;
+const CURRENT_GOAL = /(任务|目标|请|需要|实现|设计|修复|分析|调查|评估|制定|完成|编写|构建|验证|排查|先|首先|继续|处理|解决|检查|建立|完善|跟踪)/;
+const ACCEPTANCE = /(?:接受|通过|验收|同意|批准|认可)[^。；\n]{0,20}(?:本轮|这次|本阶段|该轮|修复|方案|结果|提交|报告|门禁)?/;
+
+function sectionizeTaskBook(text) {
+  const lines = String(text ?? "").replace(/\r/g, "").split("\n");
+  const sections = [];
+  let current = { title: "", lines: [] };
+  const push = () => {
+    const body = normalizeSpace(current.lines.join(" "));
+    if (current.title || body) sections.push({ title: normalizeSpace(current.title).slice(0, 120), body });
+  };
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const heading = trimmed.match(/^#{1,6}\s+(.+)$/) || (trimmed.length <= 90 && /^\d+(?:\.\d+)*[.、]\s+\S/.test(trimmed) ? [null, trimmed] : null);
+    if (heading) {
+      push();
+      current = { title: heading[1], lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+  push();
+  return sections;
+}
+
+/**
+ * Parse a long task book into sections. This is deliberately structural: it
+ * separates the current task from background, decisions, constraints, acceptance
+ * criteria and future tasks, so the detector never treats the whole book (or a
+ * future experiment question) as the current knowledge need.
+ */
+export function parseTaskBook(text) {
+  const sections = sectionizeTaskBook(text);
+  if (sections.length < 3) return null;
+  const current = [];
+  const other = [];
+  const future = [];
+  const constraints = [];
+  const acceptance = [];
+  const known = [];
+  for (const section of sections) {
+    const title = section.title;
+    const body = section.body;
+    const scope = title || body.slice(0, 80);
+    if (FUTURE_SECTION.test(scope)) {
+      const first = splitSentences(body)[0] ?? body.slice(0, 160);
+      if (first) future.push(first.slice(0, 240));
+      continue;
+    }
+    if (ACCEPT_SECTION.test(scope)) {
+      acceptance.push(...splitSentences(body).filter((item) => CONSTRAINT.test(item) || /(通过|验收|满足|启动)/.test(item)).slice(0, 8));
+      continue;
+    }
+    if (CONSTRAINT_SECTION.test(scope)) {
+      constraints.push(...splitSentences(body).filter((item) => CONSTRAINT.test(item)).slice(0, 8));
+      continue;
+    }
+    if (DECISION_SECTION.test(scope) || BACKGROUND_SECTION.test(scope)) {
+      if (body) known.push(body.slice(0, 240));
+      continue;
+    }
+    if (CURRENT_SECTION.test(scope)) current.push(body);
+    else if (body) other.push(body);
+  }
+  const currentText = (current.length ? current : other.slice(0, 1)).filter(Boolean).join("\n").slice(0, 4000);
+  const sentences = splitSentences(currentText);
+  const goal = sentences.find((item) => CURRENT_GOAL.test(item) && !CONSTRAINT.test(item) && !/[?？]$/.test(item)) ?? "";
+  const ask = [...sentences].reverse().find((item) => /[?？]$/.test(item)) ?? "";
+  const constraintsAll = [...new Set([...constraints, ...splitSentences(text).filter((item) => CONSTRAINT.test(item) && /(预算|上限|不得|禁止|必须|仅|至少|最多|不能|不要)/.test(item))])].slice(0, 12);
+  return {
+    currentText,
+    goal: goal.slice(0, 400),
+    ask: ask.slice(0, 400),
+    constraints: constraintsAll,
+    acceptance: [...new Set(acceptance)].slice(0, 8),
+    known: known.slice(0, 6),
+    future: [...new Set(future)].slice(0, 8),
+    accepted: ACCEPTANCE.test(String(text ?? ""))
+  };
 }
 
 export function isCheckpointMessage(text) {
@@ -31,6 +119,7 @@ export function isDelegatedMessage(text) {
  */
 export function extractTaskFrame(text) {
   let body = String(text ?? "").replace(/\r/g, "");
+  const taskBook = parseTaskBook(body);
   // Delegated-checkpoint envelopes are machine summaries, not a user task.
   body = body.replace(/^\[dsh-mnemon:[^\]]*\][^\n]*\n?/i, "");
   const sentences = splitSentences(body).filter((s) => !BOILERPLATE.test(s));
@@ -50,23 +139,32 @@ export function extractTaskFrame(text) {
     if (idx >= 0 && /[?？]$/.test(ask)) return normalizeSpace(ask.slice(idx + 1));
     return ask;
   })();
-  const constraints = foreground.filter((s) => CONSTRAINT.test(s)).slice(0, 4);
+  // A long task book has explicit sections. Use its current-task section only;
+  // background, decisions, constraints, acceptance criteria and future tasks
+  // must not become the current Need question.
+  const useBook = Boolean(taskBook && body.length > 400 && taskBook.currentText);
+  const bookGoal = useBook ? taskBook.goal : "";
+  const bookAsk = useBook ? taskBook.ask : "";
+  const goalText = useBook ? bookGoal : goal;
+  const askText = useBook ? bookAsk : askTail;
+  const constraints = useBook ? taskBook.constraints : foreground.filter((s) => CONSTRAINT.test(s)).slice(0, 4);
   const deliverable = foreground.filter((s) => DELIVERABLE.test(s)).slice(-2);
   const parts = [];
-  for (const p of [goal, askTail]) {
+  for (const p of [goalText, askText]) {
     if (p && !parts.includes(p)) parts.push(p);
   }
   if (!parts.length && foreground.length) parts.push(foreground[0]);
-  const question = normalizeSpace(parts.join("；")).slice(0, 600);
+  const question = useBook && !parts.length ? "" : normalizeSpace(parts.join("；")).slice(0, 600);
   return {
-    goal: goal.slice(0, 400),
-    ask: ask.slice(0, 400),
-    question: question || normalizeSpace(body).slice(0, 300),
+    goal: goalText.slice(0, 400),
+    ask: askText.slice(0, 400),
+    question: useBook ? (parts.length ? question : "") : (question || normalizeSpace(body).slice(0, 300)),
     constraints,
     deliverable,
     checkpoint: isCheckpointMessage(text),
     delegated: isDelegatedMessage(text),
-    knowledgeGaps: extractKnowledgeGaps(text),
+    knowledgeGaps: extractKnowledgeGaps(useBook ? taskBook.currentText : text),
+    taskBook,
     backgroundChars: Math.max(0, String(text ?? "").length - question.length)
   };
 }
@@ -92,6 +190,22 @@ function normalizeGapFocus(raw) {
   if (!s || GENERIC_GAP_FOCUS.test(s) || s.length < 2) return null;
   if (/(?:检索|查询|知识库|不确定|不知道|retrieve|search|consult)/i.test(s)) return null;
   return s.slice(0, 80);
+}
+
+// A knowledge-gap focus must be a technical subject, not an instruction
+// fragment, a task title or a whole sentence ("这是本轮…的必要条件").
+const NON_TECHNICAL_FOCUS = /(本轮|这次|该轮|这是|上述|前述|当前|必要|条件|要求|任务|工作|阶段|流程|方案|结果|报告|提交|验收|预算|安全|边界|约束|指令|说明)/;
+export function isTechnicalGapFocus(focus) {
+  return technicalGapFocus(focus);
+}
+
+function technicalGapFocus(focus) {
+  const value = normalizeSpace(focus ?? "");
+  if (!value || value.length > 36) return false;
+  if (NON_TECHNICAL_FOCUS.test(value)) return false;
+  if (/[。；;，,：:]/.test(value)) return false;
+  if (/^(使用|请|必须|需要|保持|不得|禁止|可以|如果|若|当|本轮|这是|该)/.test(value)) return false;
+  return /[A-Za-z]/.test(value) || /[\u4e00-\u9fff]{2,20}$/.test(value);
 }
 
 function gapFocusFromSentence(sentence) {
@@ -122,12 +236,16 @@ export function extractKnowledgeGaps(text) {
     const sentence = sentences[i];
     const hit = KNOWLEDGE_GAP_EN.test(sentence) || KNOWLEDGE_GAP_ZH.test(sentence);
     if (!hit) continue;
+    // "可查询的知识库" is a capability statement, not an omitted fact.
+    if (/可(?:查询|检索|访问)|能够(?:查询|检索|访问)|支持(?:查询|检索|访问)/.test(sentence)
+      && !/(未|没有|缺少|缺失|不再|不)/.test(sentence)) continue;
     // "…not repeated; retrieve it from project knowledge" splits at the
     // semicolon. The second sentence carries the retrieval verb but the first
     // carries the subject, so use the preceding sentence when needed.
     const retrievalOnly = /^(?:retrieve|look up|consult|search|check|请|可|需|应|从|在|查|检索|查询|如|若|如果)/i.test(sentence.trim());
     const context = retrievalOnly && i > 0 ? sentences[i - 1] + "；" + sentence : sentence;
     let focus = gapFocusFromSentence(context);
+    if (!technicalGapFocus(focus)) continue;
     if (!focus && i > 0) focus = gapFocusFromSentence(sentences[i - 1]);
     if (!focus) continue;
     const gap = /(?:numeric|number|value|band|range|threshold|limit|取值|数值|区间|范围|阈值|边界|多少)/i.test(context)

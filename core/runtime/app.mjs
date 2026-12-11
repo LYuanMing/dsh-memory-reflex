@@ -952,11 +952,13 @@ export class MemoryReflexApp {
     return this.config.reflex2?.enabled === true;
   }
   observeTaskModelUser(state, text, messageId = null) {
-    if (!this.reflex2On() || !state?.taskModel) return null;
-    const body = normalizeSpace(text);
-    if (!body || body === state.reflex2LastUserText) return null;
-    state.reflex2LastUserText = body;
-    const snapshot = state.taskModel.applyUserMessage(body, { messageId, at: new Date().toISOString() });
+    if (!state?.taskModel) return null;
+    const raw = String(text ?? "");
+    const flat = normalizeSpace(raw);
+    if (!flat || flat === state.reflex2LastUserText) return null;
+    state.reflex2LastUserText = flat;
+    // Keep the raw newlines/headings: the task-book section parser needs them.
+    const snapshot = state.taskModel.applyUserMessage(raw, { messageId, at: new Date().toISOString() });
     this.loggers.decisions.write("reflex2_task_model_user", {
       sessionId: state.sessionId, version: snapshot.version,
       semanticVersion: snapshot.semanticVersion ?? null,
@@ -977,6 +979,20 @@ export class MemoryReflexApp {
   }
   ingestRollingCandidates(state, facts = [], { origin = "active", needId = null, step = 0, epoch = 0, source = "recall" } = {}) {
     if (!this.reflex2On() || !state?.rollingPool) return 0;
+    if (needId) {
+      const need = state.needs.get(needId);
+      const generation = state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0;
+      if (!need || (need.status !== "open" && need.status !== "partially_satisfied")
+        || (need.taskGeneration ?? 0) !== generation) {
+        this.loggers.decisions.write("recall_stale_dropped", {
+          sessionId: state.sessionId, need: needId, step, origin,
+          needStatus: need?.status ?? "missing",
+          needGeneration: need?.taskGeneration ?? null, taskGeneration: generation,
+          facts: facts.length
+        });
+        return 0;
+      }
+    }
     // P5: a recall result is a ranked batch, not a dump into a 32-entry cache.
     // Rank first, take a bounded head, and enforce once at the end. Adding 64
     // candidates one at a time ran the soft-limit eviction 64 times per query,
@@ -1882,11 +1898,13 @@ export class MemoryReflexApp {
   async onAgentCreated(agent, source) {
     const state = this.store.ensure(agent?.id ?? "unknown");
     state.sessionId = agent?.id ?? state.sessionId;
+    // Task understanding and lifecycle are product invariants, not optional
+    // predictive features. They must exist even when reflex2 is disabled.
+    state.taskModel ??= new SessionTaskModel({
+      sessionId: state.sessionId,
+      scopeUri: this.config.scope.scopeUri ?? ""
+    });
     if (this.config.reflex2.enabled) {
-      state.taskModel ??= new SessionTaskModel({
-        sessionId: state.sessionId,
-        scopeUri: this.config.scope.scopeUri ?? ""
-      });
       state.rollingPool ??= new RollingCandidatePool({
         sessionId: state.sessionId,
         softLimit: this.config.reflex2.poolSoftLimit,
@@ -2046,6 +2064,77 @@ export class MemoryReflexApp {
       });
     }
   }
+  /**
+   * Task lifecycle maintenance. Runs before the off/shadow retrieval gate so a
+   * disabled or shadow runtime never accumulates stale task Needs. Closing is
+   * expiry (task_closed/task_completed), never a fabricated satisfaction.
+   */
+  maintainTaskLifecycle(state, payload, mode = this.mode) {
+    if (!state) return { changed: false };
+    state.taskModel ??= new SessionTaskModel({ sessionId: state.sessionId, scopeUri: this.config.scope.scopeUri ?? "" });
+    const model = state.taskModel;
+    const beforeGeneration = model.taskGeneration ?? 0;
+    const beforeTransitionAt = model.lastTransition?.at ?? null;
+    const beforeStatus = model.taskStatus;
+    for (const message of payload.messages ?? []) {
+      if (isRealUserMessage(message)) this.observeTaskModelUser(state, contentText(message), message.id ?? null);
+      else if (isAssistantTextMessage(message)) this.observeTaskModelAssistant(state, message);
+    }
+    const transition = model.lastTransition ?? null;
+    const transitionNew = Boolean(transition && transition.at !== beforeTransitionAt);
+    const generation = model.taskGeneration ?? 0;
+    const boundary = generation !== beforeGeneration
+      || (transitionNew && ["new_task", "correction"].includes(transition?.type));
+    const completed = model.taskStatus === "completed" && beforeStatus !== "completed";
+    if (!boundary && !completed) {
+      state.taskGeneration = generation;
+      return { changed: false };
+    }
+    const closed = [];
+    for (const need of state.needs?.values?.() ?? []) {
+      if (need.status !== "open" && need.status !== "partially_satisfied") continue;
+      const oldGeneration = need.taskGeneration ?? 0;
+      if (boundary && oldGeneration === generation) continue;
+      transitionNeed(need, "expired", {
+        step: payload.step, closedAtStep: payload.step,
+        closedBy: boundary ? "task_closed" : "task_completed",
+        taskGeneration: generation
+      });
+      state.candidates?.delete(need.id);
+      this.recall?.cancelNeed?.(state.sessionId, need.id);
+      closed.push(need.id);
+      this.loggers.decisions.write("need_closed", {
+        sessionId: state.sessionId, need: need.id, step: payload.step, status: "expired",
+        by: boundary ? "task_closed" : "task_completed",
+        origin: need.origin ?? null, ruleId: need.ruleId ?? null,
+        previousGeneration: oldGeneration, taskGeneration: generation
+      });
+    }
+    let pool = null;
+    if (boundary && state.rollingPool?.rebaseTask) {
+      pool = state.rollingPool.rebaseTask({
+        taskGeneration: generation,
+        taskText: model.primaryGoal ?? "",
+        minRelevance: this.config.reflex2?.poolRebaseMinRelevance ?? 0.12
+      });
+      this.loggers.decisions.write("task_pool_rebased", {
+        sessionId: state.sessionId, step: payload.step, taskGeneration: generation,
+        kept: pool.kept, expired: pool.expired
+      });
+    }
+    state.taskGeneration = generation;
+    state.historicalAssociation = null;
+    this.loggers.decisions.write("task_boundary", {
+      sessionId: state.sessionId, step: payload.step,
+      previousGeneration: beforeGeneration, taskGeneration: generation,
+      previousStatus: beforeStatus, status: model.taskStatus,
+      transition: transition?.type ?? null,
+      goal: (model.primaryGoal ?? "").slice(0, 200),
+      closedNeeds: closed, pool
+    });
+    return { changed: true, closed, pool, taskGeneration: generation };
+  }
+
   async onPreStep(payload, decision) {
     if (decision.kind !== "enter") return decision;
     const state = this.store.ensure(payload.agent?.id ?? "unknown");
@@ -2101,6 +2190,9 @@ export class MemoryReflexApp {
     for (const openNeed of explainNeeds.values()) {
       this.runtimeExplain.recordNeed(runtimeGateKey, openNeed, state.needBasis?.get(openNeed.id) ?? null, state);
     }
+    // Lifecycle maintenance is independent of retrieval mode: OFF/Shadow must
+    // still close the previous task's Needs and release their resources.
+    this.maintainTaskLifecycle(state, payload, mode);
     if (mode === "off") {
       this.runtimeInjection.markAbstained(runtimeGateKey, "mode_off");
       return decision;
@@ -2155,65 +2247,6 @@ export class MemoryReflexApp {
       }
     }
     const view = this.view(state, mode);
-    const taskGenerationBeforeObservation = state.taskModel?.taskGeneration ?? 0;
-    const transitionBeforeObservation = state.taskModel?.lastTransition?.at ?? null;
-    if (this.reflex2On()) {
-      for (const m of payload.messages ?? []) {
-        if (isRealUserMessage(m)) this.observeTaskModelUser(state, contentText(m), m.id ?? null);
-        else if (isAssistantTextMessage(m)) this.observeTaskModelAssistant(state, m);
-      }
-    }
-    // A new independent task or a user correction invalidates the previous
-    // task's pool. This is deliberately narrower than "any new user message":
-    // continuing/subtask turns keep the pool and let relevance re-evaluate it.
-    const observedTransition = state.taskModel?.lastTransition ?? null;
-    const taskTransitionNew = Boolean(observedTransition && observedTransition.at !== transitionBeforeObservation);
-    if (taskTransitionNew) state.reflex2LastTransitionAt = observedTransition.at;
-    const currentTaskGeneration = state.taskModel?.taskGeneration ?? 0;
-    const taskBoundaryChanged = currentTaskGeneration !== taskGenerationBeforeObservation
-      || (taskTransitionNew && ["new_task", "correction"].includes(observedTransition?.type));
-    if (this.reflex2On() && (taskBoundaryChanged || currentTaskGeneration !== (state.taskGeneration ?? 0))) {
-      const reset = state.rollingPool?.reset("task_changed", { taskGeneration: currentTaskGeneration }) ?? null;
-      for (const oldNeed of state.needs.values()) {
-        if (!["open", "partially_satisfied"].includes(oldNeed.status)) continue;
-        if (oldNeed.source?.kind !== "predictive") continue;
-        if ((oldNeed.taskGeneration ?? 0) === currentTaskGeneration) continue;
-        transitionNeed(oldNeed, "expired", {
-          step: payload.step, closedAtStep: payload.step, closedBy: "task_changed", taskGeneration: currentTaskGeneration
-        });
-        state.candidates.delete(oldNeed.id);
-      }
-      // P3: a local Need belongs to the previous task's execution. The old code
-      // only expired predictive needs, so a stale recovery Need survived every
-      // task change and eventually filled maxOpen.
-      for (const oldNeed of state.needs.values()) {
-        if (oldNeed.status !== "open" && oldNeed.status !== "partially_satisfied") continue;
-        if ((oldNeed.layer ?? "local") !== "local") continue;
-        if ((oldNeed.taskGeneration ?? 0) === currentTaskGeneration) continue;
-        transitionNeed(oldNeed, "expired", {
-          step: payload.step, closedAtStep: payload.step, closedBy: "task_changed", taskGeneration: currentTaskGeneration
-        });
-        state.candidates.delete(oldNeed.id);
-        this.loggers.decisions.write("need_closed", {
-          sessionId: state.sessionId, need: oldNeed.id, step: payload.step, status: "expired", by: "task_changed",
-          origin: oldNeed.origin ?? null, ruleId: oldNeed.ruleId ?? null
-        });
-      }
-      for (const observation of state.executionObservations ?? []) {
-        if (observation.resolvedAtStep != null) continue;
-        observation.resolvedAtStep = payload.step;
-        observation.resolvedBy = "task_changed";
-      }
-      state.taskGeneration = currentTaskGeneration;
-      state.historicalAssociation = null;
-      this.loggers.decisions.write("reflex2_task_boundary", {
-        sessionId: state.sessionId, step: payload.step,
-        previousGeneration: taskGenerationBeforeObservation, taskGeneration: currentTaskGeneration,
-        transition: observedTransition?.type ?? null, poolReset: reset
-      });
-    } else if (currentTaskGeneration !== (state.taskGeneration ?? 0)) {
-      state.taskGeneration = currentTaskGeneration;
-    }
     for (const expired of this.transactions.expire(payload.step)) this.controller.onExpired(expired, state);
     const stimuli = [];
     for (const m of (payload.messages ?? []).filter(isRealUserMessage)) {
@@ -2235,8 +2268,12 @@ export class MemoryReflexApp {
       }
       state.bumpEvidence();
       noteUserText(state, frame.question || text, payload.step);
+      // Detect on the current-task section, not on background/decisions/future
+      // tasks from the same task book.
+      const detectText = frame.taskBook?.currentText && frame.taskBook.currentText.length >= 40
+        ? frame.taskBook.currentText : text;
       stimuli.push({
-        type: "user-message", text, entities: extractQuestionEntities(frame.question || text),
+        type: "user-message", text: detectText, entities: extractQuestionEntities(frame.question || text),
         question: frame.question, taskFrame: frame, knowledgeGaps: frame.knowledgeGaps, confidence: 0.7
       });
     }
@@ -3482,7 +3519,8 @@ export class MemoryReflexApp {
     let expired = 0;
     for (const need of state.needs.values()) {
       if (need.status !== "open" && need.status !== "partially_satisfied") continue;
-      if ((need.layer ?? "local") !== "local") continue;
+      // A snapshot Need belongs to an earlier process/task generation. Do not
+      // restore it as active: a new process must re-establish the gap.
       transitionNeed(need, "expired", { step: 0, closedAtStep: 0, closedBy: "restored_stale" });
       state.candidates?.delete(need.id);
       expired++;
@@ -3772,8 +3810,9 @@ export class MemoryReflexApp {
         : (gate.enabled ? "active" : "disabled");
     const state = this.store.get(key);
     let reflex2 = null;
-    if (state && this.reflex2On()) {
+    if (state) {
       const currentEpoch = state.epoch ?? 0;
+      const currentGeneration = state.taskModel?.taskGeneration ?? state.taskGeneration ?? 0;
       const records = [...state.injections.values()];
       const delivered = records.filter((record) => record.contextEpoch === currentEpoch && !record.compacted).map((record) => ({
         messageId: record.messageId ?? null,
@@ -3812,7 +3851,20 @@ export class MemoryReflexApp {
         reason: record.need?.recoveryReason ?? record.need?.source?.reason ?? null
       }));
       reflex2 = {
-        enabled: true,
+        enabled: this.reflex2On(),
+        task: state.taskModel ? {
+          sessionId: state.taskModel.sessionId,
+          taskId: state.taskModel.taskId,
+          generation: state.taskModel.taskGeneration ?? 0,
+          status: state.taskModel.taskStatus ?? "idle",
+          primaryGoal: state.taskModel.primaryGoal ?? "",
+          currentStep: state.taskModel.currentStep ?? "",
+          subGoals: (state.taskModel.subGoals ?? []).map((item) => ({ ...item })),
+          pendingTasks: [...(state.taskModel.pendingTasks ?? [])],
+          history: (state.taskModel.taskHistory ?? []).slice(-12).map((item) => ({ ...item })),
+          completionClaim: state.taskModel.completionClaim ? { ...state.taskModel.completionClaim } : null,
+          lastTransition: state.taskModel.lastTransition ? { ...state.taskModel.lastTransition } : null
+        } : null,
         runtimeLifecycle: {
           snapshotRestored: state.snapshotRestored === true,
           restoredAt: state.snapshotRestoredAt ?? null,
@@ -3825,7 +3877,8 @@ export class MemoryReflexApp {
         // P7: one lifecycle per Need, not one row per step.
         needs: {
           current: [...state.needs.values()]
-            .filter((need) => need.status === "open" || need.status === "partially_satisfied")
+            .filter((need) => (need.status === "open" || need.status === "partially_satisfied")
+              && (need.taskGeneration ?? 0) === currentGeneration)
             .map((need) => ({
               id: need.id, kind: need.kind, origin: need.origin ?? null, layer: need.layer ?? "local",
               gap: need.gap?.type ?? null, question: need.question, blocking: need.blocking === true,
@@ -3845,15 +3898,28 @@ export class MemoryReflexApp {
               status: need.status, createdAtStep: need.createdAtStep ?? null,
               closedAtStep: need.closedAtStep ?? null, closedBy: need.closedBy ?? null,
               memoryBasis: need.memoryBasis ?? null, ruleId: need.ruleId ?? null,
+              mergedRules: need.mergedRules ?? null,
+              evidenceKinds: need.structure?.evidenceKinds ?? null,
+              taskGeneration: need.taskGeneration ?? 0,
               injectionCount: need.injectionCount ?? 0, lastInjectedStep: need.lastInjectedStep ?? null,
               events: (need.events ?? []).slice(-16)
+            })),
+          // Open Needs from an older task generation are not current; keep them
+          // visible as stale instead of hiding the fact that they still hold a slot.
+          stale: [...state.needs.values()]
+            .filter((need) => (need.status === "open" || need.status === "partially_satisfied")
+              && (need.taskGeneration ?? 0) !== currentGeneration)
+            .map((need) => ({
+              id: need.id, status: need.status, question: need.question,
+              taskGeneration: need.taskGeneration ?? 0, ruleId: need.ruleId ?? null,
+              origin: need.origin ?? null, layer: need.layer ?? "local"
             })),
           closed: [...state.needs.values()]
             .filter((need) => need.status !== "open" && need.status !== "partially_satisfied")
             .slice(-24)
             .map((need) => ({
               id: need.id, kind: need.kind, origin: need.origin ?? null, layer: need.layer ?? "local",
-              question: need.question, status: need.status,
+              question: need.question, status: need.status, taskGeneration: need.taskGeneration ?? 0,
               createdAtStep: need.createdAtStep ?? null, closedAtStep: need.closedAtStep ?? null,
               closedBy: need.closedBy ?? null, ruleId: need.ruleId ?? null,
               events: (need.events ?? []).slice(-8)
