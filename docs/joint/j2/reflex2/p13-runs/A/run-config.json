@@ -1,0 +1,90 @@
+{
+  "schema": "reflex2-p13-run-config-v1",
+  "arm": "A",
+  "runId": "reflex2-p13-1796969667783-e4073050",
+  "createdAt": "2026-12-11T06:14:27.998Z",
+  "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
+  "model": {
+    "provider": "j2proxy",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0,
+    "maxOutputTokens": 4096,
+    "reasoningEffort": "none/absent",
+    "retries": 0,
+    "stream": true
+  },
+  "flags": {
+    "reflex2Enabled": true,
+    "runtimeInjectionEnabled": false,
+    "runtimeInjectionDefaultEnabled": false,
+    "initialRecallEnabled": false,
+    "activationPoolEnabled": false,
+    "activeRecallEnabled": true,
+    "guardrailsEnabled": true,
+    "candidateOpportunityDelivery": false,
+    "sessionTaskModel": true,
+    "predictiveNeeds": true,
+    "candidatePool": true,
+    "retentionRecovery": true,
+    "historicalEnabled": false,
+    "officialAutoRecall": "not installed in the headless profile",
+    "memorySearchTools": "not present in the headless profile"
+  },
+  "corpus": [
+    {
+      "name": "hi2821-rf-engine.md",
+      "bytes": 112497,
+      "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+    },
+    {
+      "name": "hi2821-experiment-evidence.md",
+      "bytes": 77119,
+      "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+    },
+    {
+      "name": "eeq-programming-and-scheduler-rebuild.md",
+      "bytes": 22132,
+      "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+    },
+    {
+      "name": "tx-execution-timing-and-eeq.md",
+      "bytes": 5046,
+      "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+    },
+    {
+      "name": "r4037a-rf-engine-evidence-ledger.md",
+      "bytes": 8693,
+      "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+    }
+  ],
+  "factIndex": {
+    "path": "D:\\OpenVikingData\\_work\\reflex2-real-task\\reflex2-real-fact-index.json",
+    "sha256": "b20eaa93cc627823c22a83ba26c04f097744b981da63bbf52158611410c9602e",
+    "mode": "bm25",
+    "facts": 599
+  },
+  "policy": {
+    "maxRuns": 2,
+    "maxCalls": 40,
+    "maxTokens": 120000,
+    "maxWallClockMs": 1800000,
+    "perRunMaxCalls": 20,
+    "perRunMaxModelRequests": 20,
+    "perRunMaxTokens": 60000,
+    "perRunMaxWallClockMs": 900000,
+    "perRunMaxToolCalls": 40,
+    "perRunMaxMemoryRetrievals": 12,
+    "perRunMaxPromptTokens": 50000,
+    "perRunMaxCompletionTokens": 10000,
+    "maxConcurrentCalls": 1
+  },
+  "workspaceFiles": [
+    "EVIDENCE_MANIFEST.json",
+    "eeq-programming-and-scheduler-rebuild.md",
+    "hi2821-experiment-evidence.md",
+    "hi2821-rf-engine.md",
+    "r4037a-rf-engine-evidence-ledger.md",
+    "tx-execution-timing-and-eeq.md"
+  ],
+  "patchSha256": "fcd1d3fe24d9739e6680058d3065f34aec7c490f3c354cc79a8839dcccec3146"
+}
