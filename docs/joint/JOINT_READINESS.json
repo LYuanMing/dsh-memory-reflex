@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T07:18:44.667Z",
+  "generatedAt": "2026-12-11T07:21:37.897Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__REFLEX2_LIFECYCLE_FIXED_ZERO_CALL",
   "stages": {
     "J0": {
@@ -1054,8 +1054,8 @@
       },
       {
         "path": "docs/joint/j2/reflex2/TASK_LIFECYCLE_FIX_REPORT.md",
-        "bytes": 8110,
-        "sha256": "2989dfd35c2f2618932e03dd5c32b8010ac11e28c1ae03476f4594328fe2dc41"
+        "bytes": 8236,
+        "sha256": "3c0b5e665fa711a1d3eae768897ed50df10dc738d96a5011a1b1e7dc5905fbc0"
       },
       {
         "path": "docs/joint/j2/reflex2/LIFECYCLE_REPLAY.json",
@@ -1131,6 +1131,16 @@
         "path": "core/runtime/recall.mjs",
         "bytes": 8232,
         "sha256": "627ea21fc8c71d4a053894d210789b10c3e8e4ad9c8282faa7c5310dda1424f4"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/ABSTAIN_218_ANALYSIS.md",
+        "bytes": 4157,
+        "sha256": "40c4529bdb0f07c7d35761f9ac737d6b47617bd25b57c3635ddf2c6c1802a20c"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/ABSTAIN_218_ANALYSIS.json",
+        "bytes": 3156,
+        "sha256": "d81e404b5b6bc071f38f1cbfd41da67a1617a92fec8e4e1319427a783dee34a9"
       }
     ],
     "limitations": [
@@ -1455,6 +1465,30 @@
         "docs/joint/j2/reflex2/panel/lifecycle-panel-crop.png"
       ],
       "runtimeFingerprint": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT.json"
+    },
+    "abstain218Analysis": {
+      "status": "read_only_analysis_complete_semantics_not_run",
+      "sourceRun": "reflex2-p13-1796969770788-f787be4d",
+      "abstainRows": 218,
+      "needs": 32,
+      "uniqueNeedCandidatePairs": 788,
+      "repeatedPairs": 785,
+      "candidateRejections": 1646,
+      "reasons": {
+        "low_relevance": 1484,
+        "entity_mismatch": 150,
+        "attribute_gap_mismatch": 12
+      },
+      "keyCandidates": {
+        "F124": "64 appearances; 36 entity_mismatch, 28 low_relevance; exact E2 fixed-326-grid decision fact",
+        "F215": "8 appearances; low_relevance 0.069; 6B/8-bit GLE high-bit limit",
+        "F023": "89 appearances; low_relevance; insertion path parameter"
+      },
+      "documents": [
+        "docs/joint/j2/reflex2/ABSTAIN_218_ANALYSIS.md",
+        "docs/joint/j2/reflex2/ABSTAIN_218_ANALYSIS.json"
+      ],
+      "semanticsRun": false
     }
   },
   "p13": {

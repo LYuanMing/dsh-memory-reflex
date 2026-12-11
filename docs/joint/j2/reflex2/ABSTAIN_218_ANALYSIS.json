@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-11T07:21:24.826Z",
+  "sourceRun": "reflex2-p13-1796969770788-f787be4d",
+  "sourceAudit": "D:/OpenVikingData/_work/reflex2-real-task/runs/reflex2-p13-1796969770788-f787be4d/stage/audit/decisions.jsonl",
+  "abstainRows": 218,
+  "needs": 32,
+  "uniqueNeedCandidatePairs": 788,
+  "repeatedPairs": 785,
+  "maxRepeats": 9,
+  "candidateRejections": 1646,
+  "rejectionReasons": {
+    "low_relevance": 1484,
+    "entity_mismatch": 150,
+    "attribute_gap_mismatch": 12
+  },
+  "keyCandidates": {
+    "F215": {
+      "factId": "F0ec07f147e",
+      "appearances": 8,
+      "reason": "low_relevance",
+      "relevance": 0.06896551724137931,
+      "answersGap": [
+        "condition",
+        "failure_cause",
+        "counterexample"
+      ],
+      "statement": "元素只有 6 B，时刻字段只有 (elt[16]&0xFF)<<8 共 8 位，装不下 27 位 GLE 时钟 ⇒ 引擎必须从别处取高位（内部「最后一次被编程的时刻」或 SED 的 +0xA0/+0xA2 窗口基准）；若高位来源在我们这条路径上为空/过期，引擎会算出目标在「过去」而静默丢弃。",
+      "assessment": "deterministically low-relevance; semantically a direct limit/counterexample for the ES-time question"
+    },
+    "F124": {
+      "factId": "F17dba49c9e",
+      "appearances": 64,
+      "reasons": {
+        "entity_mismatch": 36,
+        "low_relevance": 28
+      },
+      "answersGap": [],
+      "statement": "E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+      "assessment": "the exact decision fact, rejected mainly by entity_mismatch because the Need question is used as the entity"
+    },
+    "F023": {
+      "factId": "Fd4fbb34f78",
+      "appearances": 89,
+      "reason": "low_relevance",
+      "answersGap": [
+        "parameter"
+      ],
+      "statement": "urgent=0：元素插入普通就绪链 0x404C8，经过任务链、已编程元素及就绪链相关检查；插入成功后调用 es_finetimer_refresh，交由 ES 引擎按时间推进。",
+      "assessment": "supporting insertion-path parameter; not decisive for the boundary, plausible correct reject as a top-level answer"
+    }
+  },
+  "interpretation": {
+    "repeatedEvaluation": "218 rows are not 218 distinct candidates; 788 unique need-candidate pairs repeated up to 9 steps. Most rejection work is duplicate re-evaluation.",
+    "wrongNeedExpression": "The R2 constraint Need and R15 knowledge Need both use the experiment question; R15 uses a parameter gap. Thirty predictive definition Needs each pull 64 generic candidates.",
+    "deterministicVsSemantic": "Deterministic gap/entity matching rejects the exact E2 decision fact (F124) and the 6B/8-bit limit (F215). A joint semantic judge is needed to decide whether they change the current answer; this run did not enable L2."
+  },
+  "semanticsRun": false,
+  "note": "Read-only audit analysis of the consumed P13 B run; no model call and no new experiment."
+}

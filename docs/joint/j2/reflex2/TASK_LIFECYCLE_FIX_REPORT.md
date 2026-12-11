@@ -77,7 +77,7 @@ R15 的 focus 是“这是本轮启动真实任务之前的必要条件。”，
 
 - 未重启桌面 DSH；运行中的旧进程仍持有修复前的内存状态，代码修复需下次加载生效。面板截图为隔离夹具回放。
 - 0 次真实 completion / embedding；未访问 Memory OS 写入、pending、autoCapture、Commit、Worker；未改生产 Active 权限；未按进程名停 Harness。
-- 本轮未执行新指令中的 218 次 abstain 逐候选分析、L2 SemanticAssessor 联合判断、真实任务 A–D。这些是下一阶段；本轮先把任务/Need 生命周期闭环修正并通过零调用回归。
+- 218 次 abstain 已完成只读统计（见 ABSTAIN_218_ANALYSIS.md）：218 行 = 32 个 Need × 9 step 的重复评估，788 个唯一 need-candidate 对；F124 64 次（36 entity_mismatch、28 low_relevance）、F215 8 次 low_relevance、F023 89 次 low_relevance。L2 联合语义判断与真实任务 A–D 仍未执行，是下一阶段。
 - P13 两次真实运行已消耗且 NOT_EVALUABLE；本轮改变了 runtime，若未来重跑，两臂必须重新冻结相同 runtime 配置后再申请授权。
 
 ## 8. 结论
