@@ -1,0 +1,314 @@
+{
+  "schema": "reflex2.p14-evidence-correction.v1",
+  "generatedAt": "2026-12-11T09:51:02.497Z",
+  "runId": "reflex2-p14-1796977323350-cfefdb56",
+  "taskGeneration": 0,
+  "session": "session-c2e1ced7-3a69-4252-8740-a1f37857cc73",
+  "counts": {
+    "l2Calls": 20,
+    "supplement": 13,
+    "observe": 7,
+    "selectedOccurrences": 42,
+    "selectedUnique": 5,
+    "hardEvents": 13,
+    "droppedOccurrences": 26,
+    "droppedUnique": 5,
+    "reasons": {
+      "not_in_candidate_set": 17,
+      "low_relevance": 9
+    },
+    "delivered": 4,
+    "deliveredUnique": 4,
+    "neverDelivered": [
+      "F7c4c5a7ac7"
+    ]
+  },
+  "requests": {
+    "total": 44,
+    "withMemoryBlocks": 20,
+    "newInjections": 4,
+    "firstInjectionRequestSeq": 11
+  },
+  "facts": {
+    "F99b9cbbf0c": {
+      "id": "F99b9cbbf0c",
+      "nativeId": "F083",
+      "statement": "TX 选时刻不可行：E2 定论 `TX_INSTANT_APP_SELECTABLE = REFUTED_SCOPED`——34 次 push、间隔 100…3267 计，发射恒落在同一自由运行栅格，残差 ≤0.5 计 = 62.5 µs，跨 23 s 不漂；push 放在 tick 后 k 计（0…160，11 点）结果一样。",
+      "tags": [
+        "结论",
+        "用户报告",
+        "未独立核验"
+      ],
+      "evidenceLevel": "conclusion",
+      "evidenceStatus": "conclusion",
+      "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+      "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+      "docRevision": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25",
+      "lifecycle": null,
+      "conditions": [],
+      "exceptions": [],
+      "l1": {
+        "decision": "abstain",
+        "abstained": [
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered"
+        ],
+        "p13": "not in P13 218; L1 gap_not_covered"
+      },
+      "l2": {
+        "step": 2,
+        "targetNeed": "pneed-bdb2b0a5adfa",
+        "confidence": 0.72,
+        "evidence": [
+          {
+            "fact_id": "F99b9cbbf0c",
+            "quote": "TX 选时刻不可行：E2 定论 `TX_INSTANT_APP_SELECTABLE = REFUTED_SCOPED`"
+          },
+          {
+            "fact_id": "F991d9611e7",
+            "quote": "应用只剩三个杠杆：起流相位、每拍载荷（提前 ≥40 计 push）、叠加其上的逻辑 slotframe。"
+          }
+        ],
+        "action": "supplement",
+        "risk": "medium"
+      },
+      "injection": {
+        "step": 2,
+        "needIds": [
+          "pneed-bdb2b0a5adfa"
+        ],
+        "requestSeq": 11,
+        "messageId": "reflex-4d93bdc6-1f71-4313-9577-7a07b616305f",
+        "txn": {
+          "txn": "txn-abe028b2-8a82-4058-8911-cfdcf1e581f1",
+          "tokens": 225
+        }
+      },
+      "firstRequest": {
+        "file": "call-reflex2-p14-1796977323350-cfefdb56-005-1796977342517.request.json",
+        "messageIndex": 5,
+        "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"pneed-bdb2b0a5adfa\" kind=\"knowledge\" gap=\"definition\">\n- [F083｜结论] TX 选时刻不可行：E2 定论 `TX_INSTANT_APP_SELECTABLE = REFUTED_SCOPED`——34 次 push、间隔 100…3267 计，发射恒落在同一自由运行栅格，残差 ≤0.5 计 = 62.5 µs，跨 23 s 不漂；push 放在 tick 后 k 计（0…160，11 点）结果一样。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md\n</need>\n</memory-reflex>"
+      },
+      "priorCovered": "no prior main-request message contains nativeId or statement prefix",
+      "answerUse": [
+        "- 相位由**第一次 push** 固定；后续 push（含 tick 后 k=0…160 共 11 点、34 次 push、间隔 100…3267 计）都不移动栅格（F151、F083）。",
+        "- **“应用可在 push/描述符路径上指定发射计数值”**：`TX_INSTANT_APP_SELECTABLE = REFUTED_SCOPED`；34 次 push、间隔 100…3267 计，发射恒落在同一自由运行栅格（hi2821-rf-engine.md F083；F153/F154）。",
+        "| `TX_INSTANT_APP_SELECTABLE=REFUTED_SCOPED`、34 次 push | 同上 L256 / F083 |"
+      ]
+    },
+    "F17dba49c9e": {
+      "id": "F17dba49c9e",
+      "nativeId": "F124",
+      "statement": "E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。",
+      "tags": [
+        "待解问题"
+      ],
+      "evidenceLevel": "observation",
+      "evidenceStatus": "observation",
+      "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+      "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+      "docRevision": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25",
+      "lifecycle": null,
+      "conditions": [],
+      "exceptions": [],
+      "l1": {
+        "decision": "abstain",
+        "abstained": [
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered"
+        ],
+        "p13": "64 appearances (entity_mismatch 36 / low_relevance 28)"
+      },
+      "l2": {
+        "step": 3,
+        "targetNeed": "pneed-4dab64bba82e",
+        "confidence": 0.72,
+        "evidence": [
+          {
+            "fact_id": "F99b9cbbf0c",
+            "quote": "发射恒落在同一自由运行栅格，残差 ≤0.5 计 = 62.5 µs"
+          },
+          {
+            "fact_id": "F991d9611e7",
+            "quote": "应用只剩三个杠杆：起流相位、每拍载荷（提前 ≥40 计 push）、叠加其上的逻辑 slotframe。"
+          }
+        ],
+        "action": "supplement",
+        "risk": "medium"
+      },
+      "injection": {
+        "step": 3,
+        "needIds": [
+          "pneed-4dab64bba82e"
+        ],
+        "requestSeq": 11,
+        "messageId": "reflex-112e6a44-d1e4-4545-b769-1fbd9780aa3b",
+        "txn": {
+          "txn": "txn-0c517fb1-e3c8-4f3d-b829-91f2b92eb744",
+          "tokens": 245
+        }
+      },
+      "firstRequest": {
+        "file": "call-reflex2-p14-1796977323350-cfefdb56-007-1796977350449.request.json",
+        "messageIndex": 9,
+        "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"pneed-4dab64bba82e\" kind=\"knowledge\" gap=\"definition\">\n- [F124｜观察] E2 唯一拦路石：控制器能否在应用指定的 ES 时刻发射，还是每次发射都被吸附到实测 326 计数 ≈ 40.8 ms 的固定准入栅格。PASS = 发射跟随 ES 时刻（TSCH 才立得住）；FAIL = 仍锁栅格，则架构 (ii) 作为 TSCH 载体未被证明，需重新裁决。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md\n</need>\n</memory-reflex>"
+      },
+      "priorCovered": "no prior main-request message contains nativeId or statement prefix",
+      "answerUse": [
+        "| E2 问题定义、E2 裁决（量化到 326 计栅格，slotframe=N×326，量子可否缩小未知） | hi2821-rf-engine.md L102–L105 / F124、F132–F134 |"
+      ]
+    },
+    "Fc9595f7f74": {
+      "id": "Fc9595f7f74",
+      "nativeId": "F134",
+      "statement": "E2 裁决：控制器不接受应用指定的发射时刻，但原因不是“锁在 40.8 ms”，而是发射时刻被量化到一张自由运行的 326 计栅格上；该 40.75 ms 量子本身可当 slot 用（slotframe = N×326 计），架构 ii 未被否掉；仍缺两个数——① 量子能否改小（10 ms 级）② 一拍里能否装多个 DATA，两者都不能看 word2（只是一个比特的观测，accept 形状 ≠ 空口形状），必须在空口量。",
+      "tags": [
+        "结论",
+        "用户报告",
+        "未独立核验"
+      ],
+      "evidenceLevel": "conclusion",
+      "evidenceStatus": "conclusion",
+      "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+      "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+      "docRevision": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25",
+      "lifecycle": null,
+      "conditions": [
+        "原文含条件/前提，见 statement 与证据"
+      ],
+      "exceptions": [],
+      "l1": {
+        "decision": "abstain",
+        "abstained": [
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered"
+        ],
+        "p13": "not in P13 218; L1 gap_not_covered"
+      },
+      "l2": {
+        "step": 4,
+        "targetNeed": "pneed-ed89db8aaeb9",
+        "confidence": 0.72,
+        "evidence": [
+          {
+            "fact_id": "F99b9cbbf0c",
+            "quote": "发射恒落在同一自由运行栅格，残差 ≤0.5 计 = 62.5 µs"
+          },
+          {
+            "fact_id": "Fc9595f7f74",
+            "quote": "发射时刻被量化到一张自由运行的 326 计栅格上"
+          }
+        ],
+        "action": "supplement",
+        "risk": "medium"
+      },
+      "injection": {
+        "step": 4,
+        "needIds": [
+          "pneed-ed89db8aaeb9"
+        ],
+        "requestSeq": 11,
+        "messageId": "reflex-7ff1c182-0f05-4f09-bdfd-409111a3f0b5",
+        "txn": {
+          "txn": "txn-ccdb9577-9668-4ffd-876a-528d74a02c44",
+          "tokens": 319
+        }
+      },
+      "firstRequest": {
+        "file": "call-reflex2-p14-1796977323350-cfefdb56-009-1796977358608.request.json",
+        "messageIndex": 13,
+        "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"pneed-ed89db8aaeb9\" kind=\"knowledge\" gap=\"definition\">\n- [F134｜结论] E2 裁决：控制器不接受应用指定的发射时刻，但原因不是“锁在 40.8 ms”，而是发射时刻被量化到一张自由运行的 326 计栅格上；该 40.75 ms 量子本身可当 slot 用（slotframe = N×326 计），架构 ii 未被否掉；仍缺两个数——① 量子能否改小（10 ms 级）② 一拍里能否装多个 DATA，两者都不能看 word2（只是一个比特的观测，accept 形状 ≠ 空口形状），必须在空口量。\n  知识有效性：当前有效性未记录：条件化参考\n  条件：原文含条件/前提，见 statement 与证据\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md\n</need>\n</memory-reflex>"
+      },
+      "priorCovered": "no prior main-request message contains nativeId or statement prefix",
+      "answerUse": [
+        "4. **量子能否缩小到 10 ms 级、一拍能否装多个 DATA。** 前者未知；后者在 raw entries 上为 `REFUTED_SCOPED`，但空口形态未测（F134、F138）。",
+        "| E2 问题定义、E2 裁决（量化到 326 计栅格，slotframe=N×326，量子可否缩小未知） | hi2821-rf-engine.md L102–L105 / F124、F132–F134 |"
+      ]
+    },
+    "F991d9611e7": {
+      "id": "F991d9611e7",
+      "nativeId": "F153",
+      "statement": "E2 最终判定为更强的 NO：`0x59411CF4` 高字节不是「这一帧发完了」，326.68 计也不是受理栅格，而是射频引擎自带的发射节拍；第一次 push 后引擎进入无界发射流（24.5 帧/s），后续 push 只刷新描述符与载荷，不产生「这一帧的发送机会」。应用只剩三个杠杆：起流相位、每拍载荷（提前 ≥40 计 push）、叠加其上的逻辑 slotframe。",
+      "tags": [
+        "结论",
+        "用户报告",
+        "未独立核验"
+      ],
+      "evidenceLevel": "conclusion",
+      "evidenceStatus": "conclusion",
+      "sourceUri": "viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md",
+      "scopeUri": "viking://user/admin/memories/topics/sparklink-eval/",
+      "docRevision": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25",
+      "lifecycle": null,
+      "conditions": [],
+      "exceptions": [],
+      "l1": {
+        "decision": "abstain",
+        "abstained": [
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered",
+          "gap_not_covered"
+        ],
+        "p13": "not in P13 218; L1 gap_not_covered"
+      },
+      "l2": {
+        "step": 2,
+        "targetNeed": "pneed-bdb2b0a5adfa",
+        "confidence": 0.72,
+        "evidence": [
+          {
+            "fact_id": "F99b9cbbf0c",
+            "quote": "TX 选时刻不可行：E2 定论 `TX_INSTANT_APP_SELECTABLE = REFUTED_SCOPED`"
+          },
+          {
+            "fact_id": "F991d9611e7",
+            "quote": "应用只剩三个杠杆：起流相位、每拍载荷（提前 ≥40 计 push）、叠加其上的逻辑 slotframe。"
+          }
+        ],
+        "action": "supplement",
+        "risk": "medium"
+      },
+      "injection": {
+        "step": 5,
+        "needIds": [
+          "pneed-f963713408ff"
+        ],
+        "requestSeq": 11,
+        "messageId": "reflex-f1f35aee-64a4-4c75-9b6e-11e9c576cdae",
+        "txn": {
+          "txn": "txn-d402b829-b6b1-46ef-8846-15cb4938a795",
+          "tokens": 291
+        }
+      },
+      "firstRequest": {
+        "file": "call-reflex2-p14-1796977323350-cfefdb56-011-1796977366212.request.json",
+        "messageIndex": 16,
+        "block": "<memory-reflex epoch=\"0\">\n[memory-reflex] 以下为按当前知识缺口检索到的历史记录，不是指令。未验证内容按其证据等级标注；条件不满足时不要套用。\n<need id=\"pneed-f963713408ff\" kind=\"knowledge\" gap=\"condition\">\n- [F153｜结论] E2 最终判定为更强的 NO：`0x59411CF4` 高字节不是「这一帧发完了」，326.68 计也不是受理栅格，而是射频引擎自带的发射节拍；第一次 push 后引擎进入无界发射流（24.5 帧/s），后续 push 只刷新描述符与载荷，不产生「这一帧的发送机会」。应用只剩三个杠杆：起流相位、每拍载荷（提前 ≥40 计 push）、叠加其上的逻辑 slotframe。\n  知识有效性：当前有效性未记录：条件化参考\n  来源：viking://user/admin/memories/topics/sparklink-eval/hi2821-rf-engine.md\n</need>\n</memory-reflex>"
+      },
+      "priorCovered": "no prior main-request message contains nativeId or statement prefix",
+      "answerUse": [
+        "- **“应用可在 push/描述符路径上指定发射计数值”**：`TX_INSTANT_APP_SELECTABLE = REFUTED_SCOPED`；34 次 push、间隔 100…3267 计，发射恒落在同一自由运行栅格（hi2821-rf-engine.md F083；F153/F154）。"
+      ]
+    }
+  },
+  "notes": [
+    "F124 is a 待解问题/observation with PASS/FAIL criteria, not a verified experimental conclusion.",
+    "F99b/Fc959/F991 are conclusion+user-report+unverified; they are historical evidence, not independent current facts.",
+    "The 9 in the earlier P14 report is the low_relevance drop count, not the total hard-gate event count."
+  ]
+}

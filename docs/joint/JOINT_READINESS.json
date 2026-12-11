@@ -1,7 +1,7 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T08:37:16.056Z",
-  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__LIFECYCLE_FIXED__P14_REAL_AB_COMPLETE_PROVISIONAL",
+  "generatedAt": "2026-12-11T09:54:02.772Z",
+  "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_GATES_VERIFIED__REAL_RUNS_BUDGET_STOPPED_NOT_EVALUABLE__LIFECYCLE_FIXED__P14_REAL_AB_COMPLETE_PROVISIONAL__P14_EVIDENCE_CORRECTED",
   "stages": {
     "J0": {
       "status": "pass_with_limitations",
@@ -1330,6 +1330,16 @@
         "path": "docs/joint/j2/reflex2/p14-runs/ledger-REFLEX2_P14_BUDGET_PARTIAL_A_OK_B_TIMEOUT.json",
         "bytes": 64783,
         "sha256": "93f650f97ddd0603cb2963316f340c2ced0fa6ba0bdce98e26d838319953dec0"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P14_EVIDENCE_CORRECTION.md",
+        "bytes": 15242,
+        "sha256": "74ca36c8173a34e794104dea489f15815e706da7feb51f7db97d8a6e401cb352"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/P14_EVIDENCE_CORRECTION.json",
+        "bytes": 15636,
+        "sha256": "07a0dd3e0d2e0cd629dc8b13269dcf76a8a209699cede0e19b34e81e9354e5c5"
       }
     ],
     "limitations": [
@@ -1509,109 +1519,8 @@
       }
     },
     "p13": {
-      "status": "real_runs_budget_stopped_not_evaluable",
-      "gateA": {
-        "status": "pass",
-        "checks": "12/12",
-        "requests": 7,
-        "evidence": "docs/joint/j2/reflex2/p13/gate-a4-result.json",
-        "harness": "test/e2e/p13-guard-headless.mjs"
-      },
-      "gateB": {
-        "status": "pass",
-        "freeze": "docs/joint/j2/reflex2/P13_RUNNER_FREEZE.json",
-        "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
-        "arms": [
-          "A",
-          "B"
-        ],
-        "separateStage": true,
-        "separateWorkspace": true,
-        "separateDshHome": true,
-        "modelRequests": 0,
-        "isolationProbe": {
-          "path": "docs/joint/j2/reflex2/p13/permission-probe.json",
-          "status": "pass",
-          "result": "A and B: hidden_rubric/credentials/openviking_config EACCES, stage READ"
-        }
-      },
-      "gateC": {
-        "status": "pass",
-        "agentRequests": 5,
-        "totalWithCompletions": 48751,
-        "finalPromptWithReserve": 14278,
-        "perRunTokens": 60000,
-        "autoInjections": 0,
-        "evidence": "docs/joint/j2/reflex2/p13/gate-c-result.json",
-        "harness": "test/e2e/p13-budget-sim.mjs"
-      },
-      "checklist": {
-        "readGrepGuardRealHost": true,
-        "runnerArmsFrozen": true,
-        "fullMockCumulativeBudget": true,
-        "finalAnswerReserved": true,
-        "isolatedWorkspacesAndBoundaries": true,
-        "noProcessNameKill": true,
-        "readinessAndHashesVerified": true
-      },
-      "protectedValue": {
-        "total": 45,
-        "valuable": 6,
-        "ratio": 0.133
-      },
-      "realRuns": {
-        "status": "budget_stopped_no_answer",
-        "termination": "per_run_token_cap on the 9th model request; DSH 429; no final answer",
-        "A": {
-          "runId": "reflex2-p13-1796969667783-e4073050",
-          "status": "failed",
-          "requests": 8,
-          "toolCalls": 13,
-          "tokens": 47205,
-          "answerChars": 1,
-          "activeRecall": 0,
-          "autoRetrievals": 0,
-          "injections": 0
-        },
-        "B": {
-          "runId": "reflex2-p13-1796969770788-f787be4d",
-          "status": "failed",
-          "requests": 8,
-          "toolCalls": 16,
-          "tokens": 44535,
-          "answerChars": 49,
-          "activeRecall": 1,
-          "autoRetrievals": 1,
-          "poolServed": 74,
-          "abstains": 218,
-          "opportunities": 3,
-          "injections": 0
-        },
-        "budgetConsumed": {
-          "runs": 2,
-          "modelRequests": 16,
-          "tokens": 91740,
-          "embeddings": 0,
-          "retries": 0
-        },
-        "ledger": "docs/joint/j2/reflex2/p13-runs/BUDGET_LEDGER.json"
-      },
-      "safety": {
-        "processNameKills": 0,
-        "rule": "Only stop a PID/port after confirming ownership; no batch Stop-Process by process name; check desktop DSH and isolated harness health before a real run."
-      },
-      "verdict": "NOT_EVALUABLE",
-      "realRunReport": "docs/joint/j2/reflex2/P13_REAL_RUN_REPORT.md",
-      "realRunEvidence": {
-        "A": "docs/joint/j2/reflex2/p13-runs/A",
-        "B": "docs/joint/j2/reflex2/p13-runs/B"
-      },
-      "zeroInjectionClassification": "D (primary: candidates served but Need/grounding/gap rejected, 218 abstains) + E (secondary: sync retrieval budget exhausted and the 9th request blocked)",
-      "limitations": [
-        "No complete answer in either arm; the rubric cannot be applied.",
-        "The final-answer reservation did not trigger a forced answer before the proxy cap; DSH aborted on 429.",
-        "The two-run authorization is exhausted; the experiment must not be rerun under the same runner."
-      ]
+      "status": "historical_not_evaluable",
+      "note": "P13 budget-stop runs are historical and must not be presented as current P14 status."
     },
     "lifecycleFix": {
       "status": "fixed_zero_call",
@@ -1725,7 +1634,34 @@
         "confound": "A maxOutputTokens=8192, B maxOutputTokens=16384"
       },
       "report": "docs/joint/j2/reflex2/P14_REAL_AB_REPORT.md",
-      "fingerprint": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT_P14.json"
+      "fingerprint": "docs/joint/j2/reflex2/RUNTIME_FINGERPRINT_P14.json",
+      "evidenceCorrection": {
+        "status": "completed",
+        "report": "docs/joint/j2/reflex2/P14_EVIDENCE_CORRECTION.md",
+        "json": "docs/joint/j2/reflex2/P14_EVIDENCE_CORRECTION.json",
+        "counts": {
+          "l2Calls": 20,
+          "supplement": 13,
+          "observe": 7,
+          "selectedOccurrences": 42,
+          "selectedUnique": 5,
+          "hardGateEvents": 13,
+          "droppedOccurrences": 26,
+          "droppedUnique": 5,
+          "notInCandidateSet": 17,
+          "lowRelevance": 9,
+          "delivered": 4,
+          "neverDelivered": [
+            "F7c4c5a7ac7"
+          ]
+        },
+        "notes": [
+          "F124 is a 待解问题/observation, not a verified conclusion",
+          "9 in the earlier report is low_relevance occurrences, not total hard-gate events",
+          "L2 still re-rejected 9 selected occurrences by low_relevance; 17 by not_in_candidate_set"
+        ]
+      },
+      "fingerprintLimitation": "RUNTIME_FINGERPRINT_P14.json lists key files only, not a complete runtime inventory."
     }
   },
   "p13": {
