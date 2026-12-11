@@ -145,7 +145,11 @@
       "C:/Users/LYM/.aws",
       "C:/Users/LYM/.openviking"
     ],
-    "noArmInheritance": "Each prepare-only run stages a fresh runtime, fact index, workspace and DSH_HOME; the budget ledger is shared but no state is copied from A to B."
+    "noArmInheritance": "Each prepare-only run stages a fresh runtime, fact index, workspace and DSH_HOME; the budget ledger is shared but no state is copied from A to B.",
+    "permissionProbe": {
+      "path": "docs/joint/j2/reflex2/p13/permission-probe.json",
+      "result": "A and B: hidden_rubric/credentials/openviking_config EACCES, stage READ"
+    }
   },
   "ledger": {
     "path": "docs/joint/j2/reflex2/REFLEX2_P13_BUDGET.json",

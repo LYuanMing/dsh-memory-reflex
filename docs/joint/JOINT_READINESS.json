@@ -1,6 +1,6 @@
 {
   "schema": "joint-readiness-v1",
-  "generatedAt": "2026-12-11T05:48:27.069Z",
+  "generatedAt": "2026-12-11T05:49:25.467Z",
   "overall": "J0_PASS_WITH_LIMITATIONS__J1_PARTIAL__J2_COMPLETED_WITH_CONTROL_FAILURES__T3R1_DEV_PILOT_COMPLETED__J3_NOT_AUTHORIZED__REFLEX2_P13_START_GATES_7_OF_7_VERIFIED_REAL_RUNS_NOT_STARTED",
   "stages": {
     "J0": {
@@ -915,13 +915,13 @@
       },
       {
         "path": "docs/joint/j2/reflex2/P13_GATES.md",
-        "bytes": 5149,
-        "sha256": "178d131b2146deac3bb2d8bea82b7615eef5cecb6dbb4a74e35ca6fa227874e5"
+        "bytes": 5354,
+        "sha256": "ebc020b18382fcfae1f2086e0b7cda6ac36453069cfc7d1c14ec02748967bef9"
       },
       {
         "path": "docs/joint/j2/reflex2/P13_RUNNER_FREEZE.json",
-        "bytes": 6727,
-        "sha256": "9b8974c7bdbd8b1443ac91459453afa741a1d6c6416085b4523b008e0d51dd53"
+        "bytes": 6914,
+        "sha256": "f68c2221064035efd8c487397fb1c7a59b8dd6e9c55de2e5efc05d148fcb0d27"
       },
       {
         "path": "docs/joint/j2/reflex2/p13/gate-a4-result.json",
@@ -957,6 +957,16 @@
         "path": "eval/reflex2-p13-runner.mjs",
         "bytes": 27503,
         "sha256": "eeda6d74b6ab5dbfe097d2c65ed6bf5975ca522b10af79bfd94dcf020d15a425"
+      },
+      {
+        "path": "eval/p13-permission-probe.mjs",
+        "bytes": 2610,
+        "sha256": "c236d9a813a27a75d2235cdea906d50067112db5edb70d696f57a2212394a191"
+      },
+      {
+        "path": "docs/joint/j2/reflex2/p13/permission-probe.json",
+        "bytes": 898,
+        "sha256": "7f97d8f9138b0a935b2a6d83accdf40207e588ea0533a9894be4f56e31e5998a"
       }
     ],
     "limitations": [
@@ -1155,7 +1165,12 @@
         "separateStage": true,
         "separateWorkspace": true,
         "separateDshHome": true,
-        "modelRequests": 0
+        "modelRequests": 0,
+        "isolationProbe": {
+          "path": "docs/joint/j2/reflex2/p13/permission-probe.json",
+          "status": "pass",
+          "result": "A and B: hidden_rubric/credentials/openviking_config EACCES, stage READ"
+        }
       },
       "gateC": {
         "status": "pass",

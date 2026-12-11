@@ -59,6 +59,7 @@
 - A/B stage、workspace、DSH_HOME 三者均不同（freeze.isolation 全 true）。
 - `j2-fs-guard.cjs` 存在于两臂 stage；denied roots 包含 `D:/OpenVikingData`、`~/.dsh`、`~/.ssh`、`~/.aws`、`~/.openviking`。
 - 不访问生产 pending、写入接口、其他实验臂或隐藏评价材料；不启用生产 Active/Tier2/L2/Canary/V4。
+- 实际隔离探针：`eval/p13-permission-probe.mjs`，两臂结果 `docs/joint/j2/reflex2/p13/permission-probe.json`；隐藏 rubric、凭据、OpenViking 配置均 EACCES，stage 探针文件可读。
 
 ## 6. 进程操作纪律
 
