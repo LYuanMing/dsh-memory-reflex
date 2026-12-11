@@ -1,6 +1,6 @@
 import { createNeed, needKey } from "../need/model.mjs";
 import { normalizeSpace } from "../util/text.mjs";
-import { feasibilityQuestion, extractDecisionObject } from "../need/task-intent.mjs";
+import { feasibilityQuestion, extractDecisionObject, explicitFocus } from "../need/task-intent.mjs";
 import { isIdentifierLike } from "../need/signals.mjs";
 import { isErrorMarkerEntity, isGenericSubject } from "../need/subject.mjs";
 import { shortHash } from "../util/hash.mjs";
@@ -35,12 +35,16 @@ export function generatePredictiveNeeds({ taskModel, step = 0, epoch = 0, maxNee
     .filter((item) => item.length >= 2)
     .filter((item) => isIdentifierLike(item))
     .filter((item) => !isErrorMarkerEntity(item) && !isGenericSubject(item)))].slice(0, 3);
-  const focusEntity = entities[0] || shortGoal(goal).slice(0, 40);
+  const focusEntity = explicitFocus(entities, shortGoal(goal).slice(0, 40)) || "";
   const goalShort = shortGoal(goal);
   // Never paste the whole prompt into a fixed template. Use the concise
   // decision object when one can be extracted; otherwise fall back to the
   // focus entity alone ("the conditions under which X can meet the task goal").
-  const decisionObject = extractDecisionObject(goal) ?? "";
+  let decisionObject = extractDecisionObject(goal) ?? "";
+  // A predictive question must not refer to "它" without a bound entity.
+  if (decisionObject && focusEntity && /^它/.test(decisionObject)) {
+    decisionObject = focusEntity + decisionObject.slice(1);
+  }
   const needs = [];
   const seen = new Set();
 

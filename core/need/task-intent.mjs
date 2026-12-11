@@ -87,6 +87,60 @@ export function feasibilityQuestion(focus, decisionObject) {
   return d.replace(/\s+/g, " ").replace(/[?？]+$/, "") + "？";
 }
 
+const PRONOUN = /^(?:它|他|她|其|该|这个|那个|这|那|此|上述|前述)$/;
+
+export function isPronounFocus(value) {
+  return PRONOUN.test(clean(value));
+}
+
+/** Prefer an explicit entity over a pronoun or an empty focus. */
+export function explicitFocus(entities = [], fallback = null) {
+  const list = (entities ?? []).map(clean).filter(Boolean);
+  const hit = list.find((item) => !isPronounFocus(item) && item.length >= 2);
+  return hit ?? (fallback && !isPronounFocus(fallback) ? clean(fallback) : null) ?? null;
+}
+
+/**
+ * Decompose a task-level judgement into bounded sub-propositions. A capability
+ * judgement is not one definition: it needs limits, parameters and
+ * counter-evidence, and each can be covered by a different fact. The parent is
+ * a bookkeeping Need (structure.compound=true); selection only sees the
+ * sub-propositions.
+ */
+export function deriveSubPropositions({ askKind, decisionObject, focus } = {}) {
+  const f = clean(focus);
+  let object = clean(decisionObject).replace(/[?？]+$/, "");
+  if (!f || !object) return [];
+  // A leading pronoun has no reliable referent in a predictive question.
+  if (/^它/.test(object)) object = f + object.slice(1);
+  const core = object.toLowerCase().startsWith(f.toLowerCase())
+    ? object.slice(f.length).replace(/^[\s，,：:]*/, "")
+    : object;
+  const target = core || object;
+  const subs = [];
+  const add = (role, gap, question) => subs.push({ role, gap, question });
+  if (askKind === "capability" || askKind === "option") {
+    add("limits", "condition", `${f} 实现「${target}」有哪些限制或能力边界？`);
+    add("parameters", "parameter", `${f} 实现「${target}」需要哪些参数、阈值和时序约束？`);
+    add("counter", "counterexample", `有哪些证据表明 ${f} 不能实现「${target}」？`);
+  } else if (askKind === "mechanism") {
+    add("mechanism", "definition", `${f} 实现「${target}」的机制和分工是什么？`);
+    add("parameters", "parameter", `${f} 实现「${target}」涉及哪些参数和时序约束？`);
+    add("limits", "condition", `${f} 实现「${target}」有哪些限制或边界？`);
+  } else if (askKind === "performance") {
+    add("bottleneck", "condition", `${f} 在「${target}」上的性能瓶颈和边界是什么？`);
+    add("parameters", "parameter", `${f} 在「${target}」上的关键参数和指标是什么？`);
+    add("counter", "counterexample", `有哪些证据表明 ${f} 在「${target}」上不成立或已被否证？`);
+  } else if (askKind === "decision_rationale") {
+    add("rationale", "condition", `${f} 为什么在「${target}」上做此决定？有哪些条件和依据？`);
+    add("counter", "counterexample", `有哪些证据与 ${f} 在「${target}」上的决定冲突或被撤回？`);
+  } else if (askKind === "evidence_conflict") {
+    add("conflict", "counterexample", `哪些证据与「${target}」冲突、被撤回或无法复现？`);
+    add("conditions", "condition", `「${target}」在什么条件下成立或不成立？`);
+  }
+  return subs;
+}
+
 /** A concise task question that never embeds the full user prompt. */
 export function taskQuestion(frame, intent) {
   if (intent?.question) return intent.question;

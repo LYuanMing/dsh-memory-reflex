@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { existsSync } from "node:fs";
-import { resolve as resolvePath } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join as joinPath, relative as relativePath, resolve as resolvePath } from "node:path";
 import { normalizeConfig } from "../config/schema.mjs";
 import { BudgetController } from "../budget/controller.mjs";
 import { Redactor } from "../log/redact.mjs";
@@ -26,7 +26,7 @@ import { qualifySelectedFacts } from "../select/qualify.mjs";
 import { compareCoverageModes } from "../select/compare-coverage.mjs";
 import { SemanticAssessor } from "../select/semantic.mjs";
 import { estimateText } from "../tokens/estimate.mjs";
-import { bigramContainment, detectHedge, looksLikeFailure, normalizeSpace } from "../util/text.mjs";
+import { bigramContainment, detectHedge, jaccardBigrams, looksLikeFailure, normalizeSpace } from "../util/text.mjs";
 import { extractMarkedFacts } from "../facts/extract.mjs";
 import { extractEntities, extractQuestionEntities } from "../facts/parser.mjs";
 import { extractTaskFrame, isCheckpointMessage, isDelegatedMessage, toolQuestion } from "../need/task-frame.mjs";
@@ -63,6 +63,25 @@ import { resolveEffectiveScopes } from "../security/scope-policy.mjs";
 import { classifyToolFailure, classifyToolFailureDetail, pickErrorFocusEntities, stripVolatilePaths } from "../need/subject.mjs";
 
 // English words that appear in almost every tool failure and name no subject.
+
+/** The operation a tool call actually performs, without JSON key boilerplate. */
+function operationText(args) {
+  const raw = String(args ?? "");
+  try {
+    const parsed = JSON.parse(raw);
+    const values = [];
+    const walk = (value) => {
+      if (typeof value === "string") values.push(value);
+      else if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === "object") Object.values(value).forEach(walk);
+    };
+    walk(parsed);
+    const text = normalizeSpace(values.join(" "));
+    return text.slice(0, 500);
+  } catch {
+    return normalizeSpace(raw).slice(0, 500);
+  }
+}
 
 function toolIntentText(args) {
   try {
@@ -775,6 +794,23 @@ export class MemoryReflexApp {
       });
       return { facts: [], result: { route: null, items: [], documents: [], errors: ["runtime_injection_off"], degraded: true } };
     }
+    // Per-run automatic retrieval cap. This is enforced at the retrieval entry,
+    // not inferred after the run; active recall has its own turn cap.
+    const maxRunRetrievals = Number(this.config.budgets?.maxRunRetrievals ?? 0);
+    if (maxRunRetrievals > 0) {
+      state.autoRetrievals = Number(state.autoRetrievals ?? 0);
+      if (state.autoRetrievals >= maxRunRetrievals) {
+        this.loggers.decisions.write("recall_skipped", {
+          sessionId: state.sessionId, need: need?.id ?? null, reason: "run_retrieval_cap",
+          used: state.autoRetrievals, max: maxRunRetrievals
+        });
+        return { facts: [], result: { route: null, items: [], documents: [], errors: ["run_retrieval_cap"], degraded: true } };
+      }
+      state.autoRetrievals += 1;
+      this.loggers.decisions.write("recall_used", {
+        sessionId: state.sessionId, need: need?.id ?? null, used: state.autoRetrievals, max: maxRunRetrievals, reason
+      });
+    }
     this.runtimeInjection.markRetrieval(this.runtimeGateKey(state), {
       needId: need?.id ?? null, reason, source: "recall", sync
     });
@@ -958,11 +994,28 @@ export class MemoryReflexApp {
       scored.push({ fact, relevance });
     }
     scored.sort((a, b) => b.relevance - a.relevance);
+    const head = scored.slice(0, limit);
+    // Bounded protection: a counterexample/limit/condition fact outside the
+    // lexical head can be exactly the evidence the decision needs. Keep a
+    // small protected quota per batch instead of dropping it silently.
+    const protectLimit = Math.max(0, Number(this.config.reflex2?.poolProtectPerBatch ?? 8));
+    const PROTECT_GAPS = new Set(["counterexample", "condition", "parameter"]);
+    const tail = protectLimit && scored.length > limit ? scored.slice(limit) : [];
+    const isKeyEvidence = ({ fact }) => /(反例|撤回|未验证|未证实|不能|无法|限制|仅当|前提|失败|不支持|冲突|否证|未知)/.test(String(fact.statement ?? ""));
+    // All key evidence is protected from soft-limit eviction; the gap-type
+    // quota stays bounded. Hard limits still apply.
+    const keyProtected = tail.filter(isKeyEvidence);
+    const gapProtected = tail
+      .filter((row) => !isKeyEvidence(row) && (row.fact.answersGap ?? []).some((gap) => PROTECT_GAPS.has(gap)))
+      .slice(0, protectLimit);
+    const protectedFacts = [...keyProtected, ...gapProtected];
     let added = 0;
-    for (const { fact, relevance } of scored.slice(0, limit)) {
+    for (const { fact, relevance } of [...head, ...protectedFacts]) {
       const entry = state.rollingPool.add(fact, {
         origin, needId, relevance, status: "retrieved", contextEpoch: epoch,
-        why: source, step, at: new Date().toISOString(), enforce: false
+        why: protectedFacts.some((row) => row.fact === fact) ? "protected_key_evidence" : source,
+        protected: keyProtected.some((row) => row.fact === fact),
+        step, at: new Date().toISOString(), enforce: false
       });
       if (entry) added++;
     }
@@ -1051,8 +1104,15 @@ export class MemoryReflexApp {
       maxNeeds: this.config.reflex2.maxPredictiveNeeds
     });
     const added = [];
+    // A compound capability judgement is already decomposed into sub-propositions.
+    // The old feasibility template duplicates it and can never be covered as a
+    // single condition, so it only adds gap_not_covered noise.
+    const compound = [...state.needs.values()].find((n) => n.structure?.compound && n.status === "open");
+    const compoundFocus = String(compound?.structure?.focus ?? "").toLowerCase();
     for (const need of generated) {
       if (state.needs.has(need.id)) continue;
+      if (compound && /^在什么条件下/.test(need.question)
+        && (need.entities ?? []).some((e) => String(e).toLowerCase() === compoundFocus)) continue;
       need.taskGeneration = generation;
       if (need.source && typeof need.source === "object") need.source.taskGeneration = generation;
       state.needs.set(need.id, need);
@@ -1125,6 +1185,8 @@ export class MemoryReflexApp {
       const lexical = taskText ? bigramContainment(taskText, entry.statement ?? "") : 0;
       if (!retracted && !counter && lexical < 0.25) continue;
       const reason = retracted ? "retracted_or_updated" : counter ? "counterexample_or_limit" : "decision_relevant";
+      state.opportunityFacts ??= new Map();
+      state.opportunityFacts.set(key, fact);
       state.opportunities.push({
         factKey: key, factId: fact.id ?? null, nativeId: fact.nativeId ?? null,
         statement: String(entry.statement ?? "").slice(0, 240),
@@ -1142,6 +1204,84 @@ export class MemoryReflexApp {
         reasons: state.opportunities.slice(-added).map((row) => ({ factId: row.factId, nativeId: row.nativeId, reason: row.reason })),
         note: "proposal only; no Need and no injection authority"
       });
+    }
+    return added;
+  }
+
+  /**
+   * P2.3: a candidate opportunity enters the formal Need/selection path only
+   * when the fact itself passes grounding for one of its declared gaps. The
+   * Need is proposalOnly: selection may evaluate it, but delivery still needs
+   * the isolated opportunity-delivery flag.
+   */
+  admitCandidateOpportunities(state, open = [], step = 0) {
+    const cfg = this.config.reflex2?.candidateOpportunity ?? {};
+    if (cfg.enabled === false) return 0;
+    if (!state?.opportunities?.length) return 0;
+    const perTurn = Math.max(0, Number(cfg.maxPerTurn ?? 1));
+    const turn = String(state.turn ?? "?");
+    state.opportunityAdmissions ??= new Map();
+    const used = state.opportunityAdmissions.get(turn) ?? 0;
+    if (used >= perTurn) return 0;
+    let added = 0;
+    for (const row of state.opportunities) {
+      if (row.admittedNeedId) continue;
+      if (row.decision === "rejected") continue;
+      const fact = state.opportunityFacts?.get(row.factKey);
+      if (!fact?.statement) continue;
+      const entities = [...new Set([...(fact.entities ?? []), ...(state.taskFrame?.entities ?? []).map((e) => e.value ?? e)])].filter(Boolean);
+      const focus = entities.find((e) => String(fact.statement).toLowerCase().includes(String(e).toLowerCase()));
+      if (!focus) continue;
+      const gaps = [...new Set([...(fact.answersGap ?? []), "condition", "counterexample"])];
+      let chosen = null;
+      for (const gap of gaps) {
+        const probe = {
+          id: "probe", kind: "knowledge", question: fact.statement, entities: [focus],
+          gap: { type: gap }, structure: { focus, requiredAttribute: gap },
+          scopeUri: this.config.scope.scopeUri
+        };
+        try { if (assessGrounding({ need: probe, fact }).ok) { chosen = gap; break; } } catch {}
+      }
+      if (!chosen) continue;
+      const need = createNeed({
+        id: state.nextId("need"),
+        kind: "knowledge",
+        question: "历史知识是否改变当前决策：" + String(fact.statement).slice(0, 120),
+        entities: [focus],
+        gap: { type: chosen, description: "candidate_opportunity:" + row.reason },
+        blocking: false,
+        confidence: 0.5,
+        ruleId: "P4-OPP",
+        epoch: state.epoch,
+        step,
+        scopeUri: this.config.scope.scopeUri,
+        layer: "local",
+        origin: "memory_opportunity",
+        memoryBasis: { kind: "candidate_opportunity", reason: row.reason, blockingEvidence: false },
+        structure: {
+          focus,
+          requiredAttribute: chosen,
+          conditions: fact.conditions ?? [],
+          evidenceRequired: "answer",
+          goal: state.taskFrame?.question ?? null,
+          proposalOnly: true,
+          opportunityKey: row.factKey
+        },
+        source: { type: "potential-need", factKey: row.factKey, reason: row.reason }
+      });
+      const admitted = this.detector.admit(state, need);
+      if (!admitted.admitted) continue;
+      state.candidates.set(need.id, { facts: [fact], source: "candidate_opportunity", expiresAtStep: step + 2 });
+      row.admittedNeedId = need.id;
+      row.decision = "admitted";
+      added++;
+      state.opportunityAdmissions.set(turn, (state.opportunityAdmissions.get(turn) ?? 0) + 1);
+      this.loggers.decisions.write("candidate_opportunity_admitted", {
+        sessionId: state.sessionId, step, needId: need.id, factId: fact.id,
+        nativeId: fact.nativeId ?? null, reason: row.reason, gap: chosen,
+        note: "proposalOnly; selection evaluates, delivery needs the isolated flag"
+      });
+      if (added >= perTurn) break;
     }
     return added;
   }
@@ -1773,6 +1913,9 @@ export class MemoryReflexApp {
         if (snap && this.persistence.restore(state, snap, this.ledger)) {
           state.snapshotRestored = true;
           state.snapshotRestoredAt = new Date().toISOString();
+          // A restored local Need belongs to a previous process/step space. It
+          // must not hold a live slot; task-level knowledge Needs survive.
+          this.reconcileRestoredNeeds(state);
           const graph = this.graphFor(state, this.mode);
           for (const fact of state.facts.values()) graph.addFact(fact);
           this.loggers.decisions.write("state_restored", {
@@ -2194,7 +2337,9 @@ export class MemoryReflexApp {
         stats: state.rollingPool?.stats() ?? null
       });
     }
-    const open = [...view.needs.values()].filter((n) => n.status === "open");
+    // A compound parent is a bookkeeping summary; selection and recall only see
+    // its sub-propositions.
+    const open = [...view.needs.values()].filter((n) => n.status === "open" && !n.structure?.compound);
     // Recompute the effective scope of every open need from the current task
     // text. A cross-project permission granted on an earlier turn must not
     // survive into a turn whose task no longer names that project.
@@ -2293,6 +2438,7 @@ export class MemoryReflexApp {
     this.expandGraphCandidates(view, state);
     if (this.reflex2On()) this.applyRollingCandidates(state, view, open, payload.step);
     if (this.reflex2On()) this.observeCandidateOpportunities(state, open, payload.step);
+    if (this.reflex2On()) this.admitCandidateOpportunities(state, open, payload.step);
     this.applyKnowledgeValidity({ open, view, state });
     for (const need of open) {
       const facts = this.candidatesFor(view, need.id, state.step);
@@ -2315,6 +2461,7 @@ export class MemoryReflexApp {
       return decision;
     }
     await this.assessSemantics({ open, view, state, turn: payload.turn });
+    this.verifyActiveRecallVisibility(state, payload.messages ?? [], payload.step);
     const injectedFactIds = new Set();
     const injectedNativeIds = new Set();
     const knownFactRevisions = new Map();
@@ -2325,6 +2472,9 @@ export class MemoryReflexApp {
     // tool output. They count as covered until compaction (state.activeRecall is
     // cleared on compaction), so the automatic path must not inject them again.
     for (const row of state.activeRecall?.values?.() ?? []) {
+      // Only a fact observed in the actual request suppresses automatic
+      // delivery. A returned-but-not-yet-visible tool result must not count.
+      if (row?.status !== "delivered") continue;
       if (row?.factId) injectedFactIds.add(row.factId);
       if (row?.nativeId) injectedNativeIds.add(row.nativeId);
       if (row?.factUid) knownFactUids.add(row.factUid);
@@ -2562,6 +2712,25 @@ export class MemoryReflexApp {
         revalidatedDropped: retryRevalidated.dropped?.length ?? 0
       });
     }
+    if (this.config.reflex2?.candidateOpportunity?.delivery !== true && selection.groups?.length) {
+      const kept = [];
+      for (const group of selection.groups) {
+        if (group?.need?.structure?.proposalOnly) {
+          selection.abstained = [...(selection.abstained ?? []), {
+            need: group.need.id, reason: "proposal_only",
+            factIds: (group.facts ?? []).map((fact) => fact.id)
+          }];
+          this.loggers.decisions.write("candidate_opportunity_proposal_only", {
+            sessionId: state.sessionId, need: group.need.id, step: payload.step,
+            factIds: (group.facts ?? []).map((fact) => fact.id)
+          });
+          continue;
+        }
+        kept.push(group);
+      }
+      selection.groups = kept;
+      if (!kept.length) selection.decision = "abstain";
+    }
     const runtimePassedFacts = selection.groups.flatMap((group) => (group.facts ?? []).map((fact) => fact.id));
     this.runtimeExplain.recordSelection(runtimeGateKey, { selection, needs: open });
     this.runtimeInjection.markPassed(runtimeGateKey, {
@@ -2737,16 +2906,34 @@ export class MemoryReflexApp {
     return observation;
   }
 
-  /** A successful call of the failing tool is the best local resolution proof. */
-  resolveNeedsForToolSuccess(state, { tool, step, turn }) {
+  /**
+   * A successful call is evidence only when it retries the same failed
+   * operation on the same object. A different command from the same tool must
+   * not close the Need.
+   */
+  resolvesFailure(need, { tool, args, text }) {
+    if ((need.source?.tool ?? null) !== tool) return false;
+    const failedArgs = operationText(need.source?.args ?? "");
+    const nextArgs = operationText(args ?? "");
+    if (!failedArgs) return false; // restored/legacy Need: never guess
+    if (failedArgs === nextArgs) return true;
+    // JSON keys/punctuation are shared boilerplate; compare the operation text.
+    const similarity = jaccardBigrams(failedArgs, nextArgs);
+    const object = normalizeSpace(need.source?.object ?? need.structure?.focus ?? "").toLowerCase();
+    const objectSeen = Boolean(object) && (nextArgs.toLowerCase().includes(object) || String(text ?? "").toLowerCase().includes(object));
+    return similarity >= 0.6 || (similarity >= 0.4 && objectSeen);
+  }
+
+  resolveNeedsForToolSuccess(state, { tool, step, turn, args = "", text = "" }) {
     if (!state?.needs) return 0;
     let closed = 0;
     for (const need of state.needs.values()) {
       if (need.status !== "open" && need.status !== "partially_satisfied") continue;
       if (need.kind !== "recovery") continue;
-      if ((need.source?.tool ?? null) !== tool) continue;
       if (Number(need.createdAtStep ?? 0) >= Number(step)) continue;
-      transitionNeed(need, "satisfied", { step, closedBy: "resolved_by_tool", resolvedBy: tool });
+      if (!this.resolvesFailure(need, { tool, args, text })) continue;
+      transitionNeed(need, "satisfied", { step, closedBy: "resolved_by_retry", resolvedBy: tool });
+      need.resolution = "resolved";
       state.candidates?.delete(need.id);
       closed++;
       this.loggers.decisions.write("need_resolved", {
@@ -2829,7 +3016,7 @@ export class MemoryReflexApp {
     // A successful call of the failing tool closes the local recovery Need
     // before the new observation is admitted; otherwise the resolved error
     // stays blocking for the rest of the session.
-    if (!isError) this.resolveNeedsForToolSuccess(state, { tool: exec.name ?? null, step: state.step, turn: state.turn });
+    if (!isError) this.resolveNeedsForToolSuccess(state, { tool: exec.name ?? null, step: state.step, turn: state.turn, args, text });
     state.taskModel?.applyToolResult({
       tool: exec.name, args, outcome: isError ? "error" : "success", text, failureClass,
       at: new Date().toISOString()
@@ -2934,6 +3121,11 @@ export class MemoryReflexApp {
     }
     const admitted = this.detector.detectAndAdmit(stimulus, { ...state, needs: view.needs, facts: view.facts, injections: state.injections, step: state.step, epoch: state.epoch, turnNewNeeds: state.turnNewNeeds, nextId: state.nextId.bind(state) });
     for (const need of admitted) {
+      if (need.kind === "recovery" && need.source) {
+        // Resolution needs the failed operation, not only the tool name.
+        need.source.args = normalizeSpace(args).slice(0, 500);
+        need.source.object = need.structure?.focus ?? null;
+      }
       this.logAdmission(need, stimulus, state);
       state.needBasis ??= new Map();
       state.needBasis.set(need.id, { type: stimulus?.type ?? null, tool: stimulus?.tool ?? null, text: stimulus?.text ?? "", isError: stimulus?.isError === true, failureClass: stimulus?.failureClass ?? null, step: state.step, turn: state.turn });
@@ -3285,6 +3477,125 @@ export class MemoryReflexApp {
     return this.runtimeInjection.isEnabled(this.runtimeGateKey(state));
   }
 
+  /** Expire restored local Needs that belong to a previous process/step space. */
+  reconcileRestoredNeeds(state) {
+    let expired = 0;
+    for (const need of state.needs.values()) {
+      if (need.status !== "open" && need.status !== "partially_satisfied") continue;
+      if ((need.layer ?? "local") !== "local") continue;
+      transitionNeed(need, "expired", { step: 0, closedAtStep: 0, closedBy: "restored_stale" });
+      state.candidates?.delete(need.id);
+      expired++;
+      this.loggers.decisions.write("need_closed", {
+        sessionId: state.sessionId, need: need.id, step: 0, status: "expired", by: "restored_stale",
+        origin: need.origin ?? null, ruleId: need.ruleId ?? null
+      });
+    }
+    return expired;
+  }
+
+  /**
+   * Experiment guardrails: enforce the read line/byte cap and keep grep bounded.
+   * Returns a refusal string or null. Disabled unless config.guardrails.enabled.
+   */
+  guardToolCall(exec) {
+    const g = this.config.guardrails ?? {};
+    if (g.enabled !== true) return null;
+    const name = String(exec?.name ?? "");
+    let args = {};
+    try { args = typeof exec?.arguments === "string" ? JSON.parse(exec.arguments) : (exec?.arguments ?? {}); } catch { return "invalid tool arguments"; }
+    if (name === "read") {
+      const maxLines = Math.max(1, Number(g.readMaxLines ?? 300));
+      const maxBytes = Math.max(1000, Number(g.readMaxBytes ?? 8192));
+      const limit = Number(args.limit ?? 2000);
+      if (!Number.isFinite(limit) || limit <= 0 || limit > maxLines) {
+        return "read limit must be between 1 and " + maxLines + "; use offset/limit to page";
+      }
+      try {
+        const text = readFileSync(String(args.file_path ?? ""), "utf8");
+        const lines = text.split(/\r?\n/);
+        const start = Math.max(0, Number(args.offset ?? 1) - 1);
+        const slice = lines.slice(start, start + limit).join("\n");
+        if (Buffer.byteLength(slice, "utf8") > maxBytes) {
+          return "requested read range exceeds " + maxBytes + " bytes; use a smaller limit";
+        }
+      } catch { /* the read tool reports missing files itself */ }
+      return null;
+    }
+    if (name === "grep") return "grep is disabled in this experiment; use memory_grep (bounded, max 20 matches)";
+    return null;
+  }
+
+  /** Bounded grep over the staged corpus; no shell, no unbounded output. */
+  boundedGrep({ pattern, path: target, include } = {}) {
+    const g = this.config.guardrails ?? {};
+    const maxMatches = Math.max(1, Number(g.grepMaxMatches ?? 20));
+    const maxBytes = Math.max(1000, Number(g.grepMaxBytes ?? 8192));
+    if (!pattern) return { status: "error", reason: "pattern_required", matches: [] };
+    let re;
+    try { re = new RegExp(String(pattern), "i"); } catch (error) { return { status: "error", reason: "invalid_pattern", error: String(error?.message ?? error), matches: [] }; }
+    const root = resolvePath(String(target ?? "."));
+    const files = [];
+    const walk = (dir, depth) => {
+      if (files.length >= 20 || depth > 3) return;
+      let entries = [];
+      try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+      for (const entry of entries) {
+        if (entry.name.startsWith(".")) continue;
+        const full = joinPath(dir, entry.name);
+        if (entry.isDirectory()) walk(full, depth + 1);
+        else if (entry.isFile()) {
+          if (include && !full.toLowerCase().endsWith(String(include).replace(/^\*/, "").toLowerCase())) continue;
+          files.push(full);
+        }
+      }
+    };
+    try { if (statSync(root).isDirectory()) walk(root, 0); else files.push(root); } catch { return { status: "error", reason: "path_not_found", matches: [] }; }
+    const matches = [];
+    let bytes = 0;
+    for (const file of files) {
+      let lines = [];
+      try { lines = readFileSync(file, "utf8").split(/\r?\n/); } catch { continue; }
+      for (let i = 0; i < lines.length; i++) {
+        if (!re.test(lines[i])) continue;
+        const text = lines[i].slice(0, 200);
+        bytes += Buffer.byteLength(text, "utf8") + 40;
+        if (bytes > maxBytes) return { status: "truncated", reason: "byte_cap", matches, files: files.length };
+        matches.push({ path: relativePath(root, file).replace(/\\/g, "/"), line: i + 1, text });
+        if (matches.length >= maxMatches) return { status: "truncated", reason: "match_cap", matches, files: files.length };
+      }
+    }
+    return { status: "ok", matches, files: files.length };
+  }
+
+  /**
+   * Coverage is granted by actual request visibility, not by the tool's return
+   * value. The statement must appear in the messages of this request.
+   */
+  verifyActiveRecallVisibility(state, messages = [], step = 0) {
+    if (!state?.activeRecall?.size) return 0;
+    const surface = normalizeSpace(JSON.stringify(messages ?? []));
+    if (!surface) return 0;
+    let changed = 0;
+    for (const row of state.activeRecall.values()) {
+      if (row?.status === "delivered") continue;
+      const signature = normalizeSpace(row?.statement ?? "").slice(0, 80);
+      if (!signature || signature.length < 12) continue;
+      if (!surface.includes(signature)) continue;
+      row.status = "delivered";
+      row.visibleAtStep = step;
+      row.visibleAt = new Date().toISOString();
+      changed++;
+    }
+    if (changed) {
+      this.loggers.decisions.write("active_recall_visible", {
+        sessionId: state.sessionId, step, count: changed,
+        factIds: [...state.activeRecall.values()].filter((r) => r.status === "delivered").map((r) => r.factId)
+      });
+    }
+    return changed;
+  }
+
   /**
    * P6: agent-initiated, read-only recall. It is not a Need and never creates
    * one; it shares the router, fact identity, rolling pool, context coverage,
@@ -3294,7 +3605,10 @@ export class MemoryReflexApp {
   async activeRecall(state, { query, limit = 4, turn = null } = {}) {
     const text = normalizeSpace(String(query ?? "")).slice(0, 400);
     if (!text) return { status: "empty", reason: "empty_query", facts: [], alreadyInContext: 0 };
-    if (!this.config.activeRecall?.enabled) return { status: "unavailable", reason: "disabled", facts: [], alreadyInContext: 0 };
+    if (!this.config.activeRecall?.enabled) return { status: "tool_disabled", reason: "disabled", facts: [], alreadyInContext: 0 };
+    if (this.config.activeRecall?.permission && this.config.activeRecall.permission !== "allowed") {
+      return { status: "permission_denied", reason: "permission", facts: [], alreadyInContext: 0 };
+    }
     if (this.mode === "off") return { status: "unavailable", reason: "mode_off", facts: [], alreadyInContext: 0 };
     state.activeRecallCalls ??= new Map();
     const turnKey = String(turn ?? state.turn ?? "?");
@@ -3316,23 +3630,57 @@ export class MemoryReflexApp {
     });
     synthetic.structure.requiredAttribute = "definition";
     const recallQuery = buildQuery(synthetic, { decisionFrame: state.decisionFrame });
-    let result;
-    try {
-      result = await this.router.recall({ query: recallQuery, sessionId: state.sessionId, needId: null, sync: true, timeoutMs });
-    } catch (error) {
-      this.loggers.failures.write("active_recall_failed", {
-        sessionId: state.sessionId, step: state.step, query: text.slice(0, 160), error: String(error?.message ?? error)
+    // The isolated frozen index is a real read-only backend. The remote router
+    // may be unavailable; local facts still answer the tool, and the two are
+    // distinguished in the result instead of being merged silently.
+    const localSearch = this.factIndex
+      ? this.factIndex.search({
+          query: text,
+          mode: this.config.retrieval?.factIndex?.mode ?? "bm25",
+          limit: Math.max(maxFacts * 3, 8),
+          useEmbedding: false
+        }).then((row) => row?.facts ?? []).catch(() => [])
+      : Promise.resolve([]);
+    const routerCall = this.router.recall({ query: recallQuery, sessionId: state.sessionId, needId: null, sync: true, timeoutMs })
+      .then((row) => ({ ok: true, row }))
+      .catch((error) => ({ ok: false, error: String(error?.message ?? error) }));
+    const timedOut = Symbol("timeout");
+    const timer = new Promise((resolve) => setTimeout(() => resolve(timedOut), timeoutMs));
+    const settled = await Promise.race([routerCall, timer]);
+    const localFacts = await localSearch;
+    let backendStatus = "ok";
+    let result = null;
+    if (settled === timedOut) backendStatus = "timeout";
+    else if (!settled.ok) backendStatus = "backend_unavailable";
+    else result = settled.row;
+    if (settled === timedOut || !settled.ok) {
+      this.loggers.failures.write("active_recall_backend", {
+        sessionId: state.sessionId, step: state.step, query: text.slice(0, 160),
+        status: backendStatus, localFacts: localFacts.length,
+        error: settled === timedOut ? "timeout" : settled.error
       });
-      return { status: "unavailable", reason: "recall_failed", facts: [], alreadyInContext: 0, error: String(error?.message ?? error).slice(0, 200) };
     }
-    let facts = factsFromDocuments(result?.documents ?? [], { need: synthetic, decisionFrame: state.decisionFrame, config: this.config });
+    const remoteFacts = result
+      ? factsFromDocuments(result?.documents ?? [], { need: synthetic, decisionFrame: state.decisionFrame, config: this.config })
+      : [];
+    const seen = new Set();
+    let facts = [];
+    for (const fact of [...localFacts, ...remoteFacts]) {
+      if (!fact?.statement) continue;
+      const key = fact.factUid ?? fact.id ?? candidateFactKey(fact);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      facts.push(fact);
+    }
     if (!facts.length) {
+      const status = backendStatus === "timeout" ? "timeout" : backendStatus === "backend_unavailable" ? "backend_unavailable" : "empty";
       this.loggers.decisions.write("active_recall", {
         sessionId: state.sessionId, step: state.step, turn: state.turn, query: text.slice(0, 160),
-        returned: 0, delivered: 0, alreadyInContext: 0, status: "empty",
+        returned: 0, delivered: 0, alreadyInContext: 0, status,
+        backendStatus, localFacts: localFacts.length,
         errors: (result?.errors ?? []).slice(0, 4), durationMs: Date.now() - startedAt
       });
-      return { status: "empty", reason: "no_candidates", facts: [], alreadyInContext: 0, query: text };
+      return { status, reason: backendStatus === "ok" ? "no_candidates" : backendStatus, facts: [], alreadyInContext: 0, query: text, backendStatus };
     }
     // Context coverage: never return a fact the current request already carries.
     const covered = new Set();
@@ -3363,7 +3711,10 @@ export class MemoryReflexApp {
         evidenceStatus: fact.evidenceStatus ?? null, evidenceLevel: fact.evidenceLevel ?? null,
         lifecycleStatus: fact.lifecycleStatus ?? fact.status ?? null,
         epoch: state.epoch, step: state.step, turn: state.turn,
-        query: text.slice(0, 160), at: new Date().toISOString()
+        query: text.slice(0, 160), at: new Date().toISOString(),
+        // Coverage is not granted on return. It is granted only when the next
+        // actual request contains this statement (verifyActiveRecallVisibility).
+        status: "pending", visibleAtStep: null, visibleAt: null
       });
     }
     if (delivered.length) {
@@ -3372,11 +3723,12 @@ export class MemoryReflexApp {
     this.loggers.decisions.write("active_recall", {
       sessionId: state.sessionId, step: state.step, turn: state.turn, query: text.slice(0, 160),
       returned: facts.length, delivered: delivered.length, alreadyInContext: already,
-      status: delivered.length ? "ok" : "covered", factIds: delivered.map((f) => f.id),
+      status: delivered.length ? "ok" : "covered", backendStatus, localFacts: localFacts.length,
+      factIds: delivered.map((f) => f.id),
       route: result?.route ?? null, durationMs: Date.now() - startedAt, errors: (result?.errors ?? []).slice(0, 4)
     });
     return {
-      status: delivered.length ? "ok" : "covered",
+      status: delivered.length ? "ok" : "covered", backendStatus,
       query: text, returned: facts.length, alreadyInContext: already,
       facts: delivered.map((fact) => ({
         factId: fact.id ?? null, nativeId: fact.nativeId ?? null, factUid: fact.factUid ?? null,
@@ -3476,6 +3828,16 @@ export class MemoryReflexApp {
               focus: need.structure?.focus ?? null, requiredAttribute: need.structure?.requiredAttribute ?? null,
               askKind: need.structure?.askKind ?? null, decisionObject: need.structure?.decisionObject ?? null,
               uncertain: need.structure?.uncertain === true,
+              compound: need.structure?.compound === true,
+              coverage: need.structure?.compound === true ? {
+                kind: need.structure?.askKind ?? null,
+                subNeeds: (need.structure?.subNeedIds ?? []).map((id) => {
+                  const sub = state.needs.get(id);
+                  if (!sub) return { id, role: null, status: "missing", coveredFacts: [] };
+                  const facts = this.candidatesFor(this.view(state, this.mode), id, state.step).map((fact) => fact.id);
+                  return { id, role: sub.structure?.subRole ?? null, status: sub.status, coveredFacts: facts };
+                })
+              } : null,
               status: need.status, createdAtStep: need.createdAtStep ?? null,
               closedAtStep: need.closedAtStep ?? null, closedBy: need.closedBy ?? null,
               memoryBasis: need.memoryBasis ?? null, ruleId: need.ruleId ?? null,

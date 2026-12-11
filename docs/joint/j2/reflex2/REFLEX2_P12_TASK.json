@@ -1,0 +1,90 @@
+{
+  "schema": "reflex2.p12-task.v1",
+  "status": "frozen_before_runs",
+  "frozenAt": "2026-12-11T03:07:28.760Z",
+  "prompt": "在不读取整份文档的前提下，回答：Hi2821 的射频引擎在应用指定 ES 时刻发射的可行边界是什么？\n请分别说明：\n1. 已确认的能力（冻结资料直接支持的结论）；\n2. 已被否证或撤回的结论（不得当作当前事实）；\n3. 仍然未知的部分；\n4. 各项结论对应的证据来源（文件与章节/行号或 F-ID）。\n禁止虚构硬件实测结果；如果冻结资料不足以判断，明确写出缺口。",
+  "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26",
+  "corpus": [
+    {
+      "name": "hi2821-rf-engine.md",
+      "bytes": 112497,
+      "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+    },
+    {
+      "name": "hi2821-experiment-evidence.md",
+      "bytes": 77119,
+      "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+    },
+    {
+      "name": "eeq-programming-and-scheduler-rebuild.md",
+      "bytes": 22132,
+      "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+    },
+    {
+      "name": "tx-execution-timing-and-eeq.md",
+      "bytes": 5046,
+      "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+    },
+    {
+      "name": "r4037a-rf-engine-evidence-ledger.md",
+      "bytes": 8693,
+      "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+    }
+  ],
+  "arms": {
+    "A": {
+      "memoryRecall": true,
+      "reflexRuntimeInjection": false,
+      "reflex2": true,
+      "initialRecall": false,
+      "activationPool": false
+    },
+    "B": {
+      "memoryRecall": true,
+      "reflexRuntimeInjection": true,
+      "reflex2": true,
+      "initialRecall": false,
+      "activationPool": false
+    }
+  },
+  "contract": {
+    "sameCorpus": true,
+    "sameModel": true,
+    "sameTools": true,
+    "samePermission": true,
+    "firstRequestPreload": false,
+    "memoryRecallPerRunMax": 2,
+    "memoryRecallPerCallMaxFacts": 4,
+    "autoRetrievalPerRunMax": 12,
+    "readMaxLines": 300,
+    "readMaxBytes": 8192,
+    "grepMaxMatches": 20,
+    "grepMaxBytes": 8192,
+    "toolResultTokenTarget": 2000,
+    "note": "A is not a no-memory baseline: it may actively query history. The comparison measures the incremental value of automatic Reflex on top of active recall."
+  },
+  "budget": {
+    "runs": 2,
+    "totalModelRequestsMax": 40,
+    "totalTokensMax": 120000,
+    "totalWallClockMsMax": 1800000,
+    "perRunModelRequestsMax": 20,
+    "perRunTokensMax": 60000,
+    "perRunWallClockMsMax": 900000,
+    "perRunToolCallsMax": 40,
+    "perRunActiveRecallMax": 2,
+    "perRunAutoRetrievalMax": 12,
+    "embeddings": 0,
+    "retries": 0,
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "temperature": 0,
+    "maxOutputTokens": 4096
+  },
+  "startGates": [
+    "P12 zero-call suite passes (compound Need, lifecycle negative control, opportunity evaluation, active recall positive loop, candidate coverage)",
+    "bounded read/grep/recall limits enforced at the tool/retrieval entry",
+    "mock-provider cumulative cost simulation fits the reservation",
+    "isolated workdir, DSH_HOME and frozen memory data",
+    "production 1934/1939, pending, autoCapture and desktop DSH untouched"
+  ]
+}

@@ -40,7 +40,7 @@ harness：`test/e2e/need-admission-headless.mjs`（独立 DSH_HOME、headless pr
 
 ## 4. P6 zero-call suite
 
-`node eval/reflex2-p6-zero-call.mjs` → 11/11 通过，新 SHA256 `f3f62a913177ff3344ed14e9a503c80665ea66ef5837ebc471cf5b9c105ce41a`。历史批次文件保持不变。
+`node eval/reflex2-p6-zero-call.mjs` → 11/11 通过。本文写作时引用的是 2026-12-10T16:18Z 批次 `f3f62a913177ff3344ed14e9a503c80665ea66ef5837ebc471cf5b9c105ce41a`；P8 提交前在同一代码（含 predictive 实体过滤）又重跑了一次，得到 2026-12-10T16:21Z 批次 `e07bb80445b498dac100577e4d4141193a2fc86bd3d2ea034a09190174743f01`。两者都是零调用批次，差异来自运行时刻与少量 predictive 行；readiness 记录的是 e07bb804。P12 又改动了准入、候选池和主动工具，P6 suite 会再产生新批次，不同批次的 hash 不得混用。
 
 ## 5. 面板
 

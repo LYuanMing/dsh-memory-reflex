@@ -120,7 +120,12 @@ export function assessGapCoverage({ need, facts, config }) {
     // is not in the prompt; its wording cannot be expected to overlap the
     // answer. Grounding (focus/attribute/scope/assertion) remains the hard gate.
     const explicitTaskGap = need.source?.explicitKnowledgeGap === true;
-    if (!syntheticQuestion && !defaultParameterNeed && !explicitTaskGap && relevance < config.select.minRelevance) {
+    // A compound sub-proposition is synthesized from the task decision object;
+    // its wording is not the user's utterance. Grounding and the attribute/gap
+    // checks stay hard; the lexical floor would reject the very fact that binds
+    // the subject.
+    const compoundSub = Boolean(need.structure?.compoundOf);
+    if (!syntheticQuestion && !defaultParameterNeed && !explicitTaskGap && !compoundSub && relevance < config.select.minRelevance) {
       rejected.push({ fact, confidence: 0, method: "low_relevance", reason: "low_relevance", relevance });
       continue;
     }
@@ -155,7 +160,7 @@ export function assessGapCoverage({ need, facts, config }) {
       }
     }
 
-    const shape = strict ? answerShape(need.gap.type, fact.statement, need.entities) : true;
+    const shape = strict && !compoundSub ? answerShape(need.gap.type, fact.statement, need.entities) : true;
     if (entityMatch(need, fact) && shape) {
       if (exact) {
         if (grounding.method === "premise_correction") {

@@ -95,7 +95,11 @@ async function installRecallTool(toolCtx, app) {
         const text = rows.map((fact, index) => {
           const id = fact.nativeId || fact.factId || "fact";
           const source = fact.sourceUri ? ` source=${fact.sourceUri}` : "";
-          return `[${index + 1}] ${id} | ${fact.statement}${source}`;
+          const conditions = Array.isArray(fact.conditions) && fact.conditions.length
+            ? ` conditions=${fact.conditions.join("; ")}` : "";
+          const exceptions = Array.isArray(fact.exceptions) && fact.exceptions.length
+            ? ` exceptions=${fact.exceptions.join("; ")}` : "";
+          return `[${index + 1}] ${id} | ${fact.statement}${source}${conditions}${exceptions}`;
         }).join("\n");
         return [{ type: "text", text: "memory_recall (read-only, already in this request):\n" + text }];
       }
@@ -103,13 +107,36 @@ async function installRecallTool(toolCtx, app) {
     isConcurrencySafe: () => false,
     execute: (args, exec) => app.activeRecallTool(args, exec)
   });
+  const definitions = [definition];
+  if (app.config.guardrails?.enabled === true) {
+    definitions.push(define({
+      name: "memory_grep",
+      description: "Bounded search over the staged corpus. Returns at most 20 matching lines (200 chars each) with file:line. Use this instead of grep; then read a narrow range with read(offset, limit<=300).",
+      parameters: {
+        pattern: { type: "string", required: true, description: "Regular expression (case-insensitive)." },
+        path: { type: "string", description: "File or directory under the staged corpus." },
+        include: { type: "string", description: "Optional file suffix filter, e.g. .md" }
+      },
+      output: {
+        schema: { type: "object", properties: { status: { type: "string" }, matches: { type: "array" }, reason: { type: "string" } } },
+        render: (_args, value) => {
+          const rows = Array.isArray(value?.matches) ? value.matches : [];
+          if (!rows.length) return [{ type: "text", text: "memory_grep: no matches (" + (value?.status ?? "empty") + ")" }];
+          const body = rows.map((row) => row.path + ":" + row.line + ": " + row.text).join("\n");
+          return [{ type: "text", text: body + (value?.status === "truncated" ? "\n[truncated: " + value.reason + "]" : "") }];
+        }
+      },
+      isConcurrencySafe: () => true,
+      execute: (args) => app.boundedGrep(args)
+    }));
+  }
   if (typeof toolCtx.effect === "function") {
     toolCtx.effect(() => {
-      const unregister = toolCtx.tools.register(definition);
-      return () => { try { unregister(); } catch { /* already gone */ } };
+      const unregisters = definitions.map((item) => toolCtx.tools.register(item));
+      return () => { for (const unregister of unregisters) { try { unregister(); } catch { /* already gone */ } } };
     });
   } else {
-    toolCtx.tools.register(definition);
+    for (const item of definitions) toolCtx.tools.register(item);
   }
 }
 
@@ -135,6 +162,9 @@ export function apply(ctx, config = {}) {
   });
 
   ctx.on("tools/pre-execute", async (exec, next) => {
+    // Experiment guardrails are enforced before the tool runs, not after.
+    const refusal = app.guardToolCall(exec);
+    if (refusal) throw new Error(refusal);
     try { await app.onToolStart(exec); } catch (error) { app.recordFailure(error); }
     return next();
   });

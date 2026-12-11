@@ -56,7 +56,17 @@ export function createNeed({ id, kind, question, entities = [], gap, blocking = 
       // could not be honestly reduced to a concrete answer shape.
       askKind: structure.askKind ?? null,
       decisionObject: structure.decisionObject ?? null,
-      uncertain: structure.uncertain === true
+      uncertain: structure.uncertain === true,
+      // P2.1: compound task decomposition. The parent is bookkeeping; the
+      // sub-propositions carry compoundOf/subRole and are the selectable Needs.
+      compound: structure.compound === true,
+      compoundOf: structure.compoundOf ?? null,
+      subRole: structure.subRole ?? null,
+      subNeedIds: Array.isArray(structure.subNeedIds) ? [...structure.subNeedIds] : [],
+      // P2.3: candidate opportunities are evaluated by selection but cannot be
+      // delivered without the isolated delivery flag.
+      proposalOnly: structure.proposalOnly === true,
+      opportunityKey: structure.opportunityKey ?? null
     } : null,
     answerCount: 0,
     updatedAtStep: step,

@@ -20,7 +20,7 @@ const LIMIT_Q = /(已知限制|有哪些限制|功能边界|职责边界|能力�
 const LIMIT_FACT = /(限制|不支持|仅支持|无法|不能|边界|局限|尚未|未实现|已知问题|风险|注意)/;
 const FAIL = /(失败|错误|异常|超时|无法|不能|不可)/;
 const CAUSE = /(原因|因为|由于|导致|根因)/;
-const COUNTER = /(反例|失败记录|未验证|未证实|不支持|相反|例外|推翻|否证)/;
+const COUNTER = /(反例|失败记录|未验证|未证实|不支持|相反|例外|推翻|否证|撤回|已撤回|被撤回|冲突)/;
 const DEF = /(是指|指的是|定义为|称为|含义是|含义)/;
 const VERSION = /(?:版本|version|@)\s*(?:为|是|：|:)?\s*[vV]?(\d+\.\d+(?:\.\d+)?)|\bv\d+\.\d+(?:\.\d+)?\b|\b\d+\.\d+\.\d+\b/i;
 const PREMISE = /(不再|取消|没有|并非|不是|废弃|撤销).{0,30}(版本|MVP|划分|限制)|(版本|MVP|划分).{0,30}(取消|不再|没有|废弃|撤销)/;
@@ -63,6 +63,20 @@ export function isLimitationQuestion(need) {
 }
 
 export function containsEntity(text, entity) { return entityIn(text, entity); }
+
+// A compound sub-proposition is about one subject. Facts often introduce the
+// subject in the first clause and state the limit/parameter in a later one; a
+// clause-local entity test rejects exactly those facts. Bind at fact level for
+// sub-propositions only, and never across an explicitly different entity.
+function clauseBound(need, fact, entity, clause) {
+  if (entityIn(clause, entity)) return true;
+  if (!need?.structure?.compoundOf) return false;
+  if (!entityIn(fact?.statement ?? "", entity)) return false;
+  const other = (need.entities ?? []).some((item) => item
+    && String(item).toLowerCase() !== String(entity).toLowerCase()
+    && entityIn(clause, item));
+  return !other;
+}
 
 function entityIn(text, entity) {
   const e = String(entity ?? "").trim();
@@ -309,7 +323,11 @@ function parameterSupport(need, fact, entity) {
   const proposed = yesNo ? proposalValue(need.question) : null;
   const clauseMatch = (c) => {
     if (negatedGap(c, "parameter") && !yesNo) return false;
-    if (!entityIn(c, entity)) return false;
+    const bound = clauseBound(need, fact, entity, c);
+    if (!bound) return false;
+    // A sub-proposition only needs a numeric/limit clause about its subject;
+    // the question's attribute words need not appear verbatim in the fact.
+    if (need?.structure?.compoundOf && /\d/.test(c)) return true;
     if (proposed !== null && !hasDeonticPolarity(c, proposed)) return false;
     const values = bindingValues(c, entity);
     const scalars = values.length ? [] : scalarBindingValues(c, entity, tokens);
@@ -363,11 +381,11 @@ function stepSupport(need, fact, entity) {
   return false;
 }
 
-function limitationSupport(fact, entity) {
+function limitationSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "condition")) continue;
     const asserted = stripQuotedSpans(c);
-    if (entityIn(asserted, entity) && LIMIT_FACT.test(asserted)) return true;
+    if (clauseBound(need, fact, entity, asserted) && LIMIT_FACT.test(asserted)) return true;
   }
   return false;
 }
@@ -380,7 +398,7 @@ function conditionSupport(need, fact, entity) {
     /(只读|read-only|--read-only|避免修改|不修改)/i.test(String(fact?.statement ?? "")) &&
     (fact?.answersGap ?? []).includes("procedure");
   if (readOnlyConstraint && entityIn(fact.statement, entity)) return true;
-  if (isLimitationQuestion(need) && limitationSupport(fact, entity)) return true;
+  if (isLimitationQuestion(need) && limitationSupport(need, fact, entity)) return true;
   const wanted = (need?.structure?.conditions ?? []).map((c) => normalizeSpace(c).toLowerCase()).filter(Boolean);
   const actual = (fact?.conditions ?? []).map((c) => normalizeSpace(c).toLowerCase()).filter(Boolean);
   if (wanted.length && actual.length) {
@@ -388,7 +406,7 @@ function conditionSupport(need, fact, entity) {
   }
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "condition")) continue;
-    if (entityIn(c, entity) && COND.test(c)) return true;
+    if (clauseBound(need, fact, entity, c) && COND.test(c)) return true;
   }
   return false;
 }
@@ -405,7 +423,7 @@ function failureSupport(need, fact, entity) {
 function counterSupport(need, fact, entity) {
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "counterexample")) continue;
-    if (entityIn(c, entity) && COUNTER.test(c)) return true;
+    if (clauseBound(need, fact, entity, c) && COUNTER.test(c)) return true;
   }
   return false;
 }
@@ -415,7 +433,7 @@ function definitionSupport(need, fact, entity) {
   const asksCalculation = /(如何计算|怎么计算|计算方式|计算公式|如何算|怎么算|公式|算法)/.test(String(need?.question ?? ""));
   for (const c of clauses(fact.statement)) {
     if (negatedGap(c, "definition")) continue;
-    if (entityIn(c, entity) && DEF.test(c)) return true;
+    if (clauseBound(need, fact, entity, c) && DEF.test(c)) return true;
     // "X 如何计算" is answered by a bound formula/expression, not only by the
     // literal words "定义为". Require both the focus entity and a syntactic
     // formula/assignment so a nearby numeric fact is not accepted.

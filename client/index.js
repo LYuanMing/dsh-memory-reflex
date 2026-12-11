@@ -501,6 +501,7 @@ window.__ModuleLoader__.load({
           row.closedBy ? " · 关闭原因 " + text(row.closedBy) + " @ step " + text(row.closedAtStep) : ""
         ),
         row.memoryBasis ? h("div", { style: css.small }, "记忆依据: " + text(row.memoryBasis.kind) + (row.memoryBasis.blockingEvidence ? "（正向证据）" : "（非注入许可）")) : null,
+        row.coverage ? h("div", { style: css.small }, "组合覆盖: " + row.coverage.subNeeds.map((sub) => (sub.role || "?") + "=" + ((sub.coveredFacts ?? []).length ? sub.coveredFacts.join("/") : text(sub.status))).join(" · ")) : null,
         Array.isArray(row.events) && row.events.length ? h("div", { style: css.small },
           "生命周期: " + row.events.map((event) => (event.status || "") + "@" + text(event.step) + (event.reason ? "(" + event.reason + ")" : "")).join(" → ")) : null,
         h("button", { type: "button", style: css.linkButton, onClick: () => onOpenNeed(row.id), title: "在 Need / 交付链中定位" }, "在交付链中定位")
@@ -532,7 +533,8 @@ window.__ModuleLoader__.load({
             h("div", { style: css.key }, text(row.reason)),
             h("div", { style: css.value },
               h("div", null, text(row.statement, "unavailable")),
-              h("div", { style: css.small }, "Fact " + text(row.nativeId || row.factId) + " · 相关性 " + fmtScore(row.lexical) + " · step " + text(row.step) + " · 生命周期 " + text(row.lifecycleStatus, "未记录"))
+              h("div", { style: css.small }, "Fact " + text(row.nativeId || row.factId) + " · 相关性 " + fmtScore(row.lexical) + " · step " + text(row.step) + " · 生命周期 " + text(row.lifecycleStatus, "未记录")),
+              h("div", { style: css.small }, row.decision === "admitted" ? "已进入正式评估 → " + text(row.admittedNeedId) : "保留为机会（未进入交付）")
             )
           ))
         ) : null,
@@ -542,7 +544,11 @@ window.__ModuleLoader__.load({
             h("div", { style: css.key }, "step " + text(row.step) + " · epoch " + text(row.epoch)),
             h("div", { style: css.value },
               h("div", null, text(row.statement, "unavailable")),
-              h("div", { style: css.small }, "query: " + text(row.query) + " · Fact " + text(row.nativeId || row.factId) + " · 已进入请求，自动路径不重复注入")
+              h("div", { style: css.small }, "query: " + text(row.query) + " · Fact " + text(row.nativeId || row.factId)),
+              h("div", { style: css.small },
+                h(Badge, { tone: row.status === "delivered" ? "done" : "empty" }, row.status === "delivered" ? "已在实际请求中确认" : "待请求确认"),
+                " · backend " + text(row.backendStatus, "未记录"),
+                row.status === "delivered" ? " · 自动路径不重复注入" : " · 未确认前不据此抑制自动路径")
             )
           ))
         ) : null

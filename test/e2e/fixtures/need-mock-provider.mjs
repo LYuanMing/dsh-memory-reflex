@@ -39,6 +39,9 @@ const server = http.createServer((req, res) => {
     if (scenario === "capability" && toolMessages.length === 0 && tools.includes("memory_recall")) {
       action = { kind: "tool", name: "memory_recall", args: { query: "HI2821 TSCH 精准定时 历史决定 限制", limit: 4 } };
     }
+    if ((scenario === "recall" || scenario === "recall_permission") && toolMessages.length === 0 && tools.includes("memory_recall")) {
+      action = { kind: "tool", name: "memory_recall", args: { query: "Hi2821 射频引擎 应用指定 ES 时刻 发射 边界", limit: 4 } };
+    }
     res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" });
     if (action.kind === "tool") {
       res.write(chunk({ role: "assistant", content: null, tool_calls: [{ index: 0, id: "call_need_" + seq, type: "function", function: { name: action.name, arguments: JSON.stringify(action.args) } }] }));

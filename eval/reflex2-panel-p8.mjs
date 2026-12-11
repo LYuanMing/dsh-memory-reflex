@@ -38,6 +38,13 @@ await app.onToolResult({ agent, name: "run_code", callId: "c1", arguments: "{}" 
   { isError: true, content: [{ type: "text", text: "Error: code run failed (exception): TypeError: Cannot read properties of undefined (reading 'map')\n    at eval (eval at evaluate)" }] });
 state.step = 1;
 await app.activeRecall(state, { query: "HI2821 TSCH 精准定时 历史决定 限制", limit: 4, turn: 5 });
+// The fixture represents the next actual request: the returned facts are visible.
+for (const row of state.activeRecall?.values?.() ?? []) {
+  row.status = "delivered";
+  row.backendStatus = "ok";
+  row.visibleAtStep = 2;
+  row.visibleAt = new Date().toISOString();
+}
 state.rollingPool.add(fact, { origin: "recall", relevance: 0.72, step: 1 });
 state.rollingPool.add(fact2, { origin: "recall", relevance: 0.66, step: 1 });
 const prompt = "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。";

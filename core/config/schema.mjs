@@ -34,6 +34,14 @@ export const DEFAULT_CONFIG = Object.freeze({
     // A recall batch enters the pool ranked and bounded; the soft limit is not
     // re-run once per candidate.
     poolIngestPerBatch: 8,
+    poolProtectPerBatch: 8,
+    // A pool candidate may enter the formal Need/selection path. The Need is
+    // proposalOnly; delivery requires the isolated delivery flag below.
+    candidateOpportunity: {
+      enabled: true,
+      maxPerTurn: 1,
+      delivery: false
+    },
     poolSoftLimit: 32,
     poolHardLimit: 64,
     poolTtlSteps: 24,

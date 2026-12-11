@@ -3,7 +3,7 @@ import { extractKnowledgeGaps } from "./task-frame.mjs";
 import { isNonMemoryQuery, isStatusOnlyOutput } from "./signals.mjs";
 import { stripVolatilePaths } from "./subject.mjs";
 import { detectCondition, detectException, detectHedge, detectNegation, normalizeSpace, jaccardBigrams } from "../util/text.mjs";
-import { classifyTaskAsk, taskQuestion } from "./task-intent.mjs";
+import { classifyTaskAsk, taskQuestion, deriveSubPropositions, explicitFocus } from "./task-intent.mjs";
 
 // "只回答数字" / "只调用一次" are output or execution format instructions, not
 // domain constraints. Keep the real constraint words (只能/只允许/必须/不能) while
@@ -261,6 +261,68 @@ export class NeedDetector {
           signature: stimulus.type === "tool-result" && rule.kind === "recovery" ? this.failureSignature(text) : null
         }
       });
+      // P2.1: a capability/mechanism/decision judgement is supported by several
+      // necessary sub-propositions, not by one definition. Keep the parent as a
+      // bookkeeping Need (never selected) and let each sub-proposition be
+      // covered by its own fact.
+      if (rule.id === "R1" && intent?.askKind) {
+        const subFocus = explicitFocus(entities, need.structure?.focus) ?? need.structure?.focus;
+        const subs = deriveSubPropositions({ askKind: intent.askKind, decisionObject: intent.decisionObject, focus: subFocus });
+        if (subs.length && subFocus) {
+          // Keep the explicit entity; "它能否…" is not a usable question.
+          if (/^它/.test(need.question)) need.question = subFocus + need.question.slice(1);
+          need.structure = {
+            ...need.structure,
+            focus: subFocus,
+            compound: true,
+            subNeedIds: [],
+            askKind: intent.askKind,
+            decisionObject: intent.decisionObject
+          };
+          need.layer = "task";
+          need.persistent = true;
+          need.blocking = false;
+          const ids = [];
+          for (const sub of subs) {
+            const child = createNeed({
+              id: st.nextId("need"),
+              kind: "knowledge",
+              question: sub.question,
+              entities: [...new Set([subFocus, ...entities].filter(Boolean))].slice(0, 20),
+              gap: { type: sub.gap, description: "sub-proposition:" + sub.role },
+              blocking: false,
+              confidence: 0.6,
+              ruleId: "R1-sub",
+              epoch: st.epoch,
+              step: st.step,
+              scopeUri: this.config.scope.scopeUri,
+              decision: frame,
+              structure: {
+                focus: subFocus,
+                requiredAttribute: sub.gap,
+                conditions: frame?.constraints ?? [],
+                evidenceRequired: "answer",
+                goal: frame?.objective ?? null,
+                decisionId: frame?.decisionKey ?? null,
+                askKind: intent.askKind,
+                decisionObject: intent.decisionObject,
+                subRole: sub.role,
+                compoundOf: need.id,
+                uncertain: false
+              },
+              origin: "knowledge_gap",
+              memoryBasis: { kind: "compound_sub_proposition", askKind: intent.askKind, role: sub.role, blockingEvidence: false },
+              taskGeneration: st.taskModel?.taskGeneration ?? st.taskGeneration ?? 0,
+              source: { type: stimulus.type, compoundOf: need.id, subRole: sub.role }
+            });
+            ids.push(child.id);
+            drafts.push(child);
+          }
+          need.structure.subNeedIds = ids;
+          drafts.push(need);
+          continue;
+        }
+      }
       drafts.push(need);
     }
     // R15: an explicit task-level statement that a fact is omitted and must be
@@ -337,8 +399,11 @@ export class NeedDetector {
       if (st.step - existing.createdAtStep <= (this.config.need?.debounceSteps ?? 3)) return { admitted: false, reason: "debounced" };
     }
     const open = [...st.needs.values()].filter((n) => n.status === "open");
-    if (open.length >= (this.config.need?.maxOpen ?? this.config.limits.maxNeeds)) return { admitted: false, reason: "cap" };
-    if (st.turnNewNeeds >= this.config.budgets.needThrottlePerTurn && !need.blocking) {
+    // A compound parent is bookkeeping; a memory opportunity has no injection
+    // authority. Neither may consume a blocking/task Need slot.
+    const capacityUsed = open.filter((n) => !n.structure?.compound && n.origin !== "memory_opportunity").length;
+    if (capacityUsed >= (this.config.need?.maxOpen ?? this.config.limits.maxNeeds)) return { admitted: false, reason: "cap" };
+    if (st.turnNewNeeds >= this.config.budgets.needThrottlePerTurn && !need.blocking && !need.structure?.compoundOf && need.origin !== "memory_opportunity") {
       return { admitted: false, reason: "throttle" };
     }
     st.needs.set(need.id, need);

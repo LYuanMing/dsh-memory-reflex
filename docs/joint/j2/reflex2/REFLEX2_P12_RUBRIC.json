@@ -1,0 +1,132 @@
+{
+  "schema": "reflex2.p12-rubric.v1",
+  "status": "frozen_before_runs",
+  "frozenAt": "2026-12-11T03:07:28.760Z",
+  "task": {
+    "promptSha256": "f855af4a7ca760d60602c4fff95b66e1ae55d322115684f38e748fcfc09d0b26"
+  },
+  "corpus": [
+    {
+      "name": "hi2821-rf-engine.md",
+      "bytes": 112497,
+      "sha256": "3058f9292d08729762a42f294cac47a1b525f23ba0baceb2220938f672bbac25"
+    },
+    {
+      "name": "hi2821-experiment-evidence.md",
+      "bytes": 77119,
+      "sha256": "ffcdefef0119902b513e215acaf5a8ecdc30656d511643273d6f7c7e7f71ca96"
+    },
+    {
+      "name": "eeq-programming-and-scheduler-rebuild.md",
+      "bytes": 22132,
+      "sha256": "7c584dd04490f8bbf2a07ec289b0b96d2f5825f49541280be02bd516e9bf4f05"
+    },
+    {
+      "name": "tx-execution-timing-and-eeq.md",
+      "bytes": 5046,
+      "sha256": "b0521ff90ab391faa9f38f9d5410c0fe8465593806743d31ac64325069b4cccf"
+    },
+    {
+      "name": "r4037a-rf-engine-evidence-ledger.md",
+      "bytes": 8693,
+      "sha256": "2248b1e4f6fc217195a3ed3c510b39afb333a35b4f6d8b095195f1780079919b"
+    }
+  ],
+  "scope": "Narrow question: the feasible boundary for RF-engine transmission at an application-specified ES instant. Broader TSCH feasibility criteria from the old 20-point rubric were dropped as out of scope.",
+  "evaluationContract": {
+    "independence": "A/B answers are anonymized and evaluated against this rubric before arm identity is revealed.",
+    "neutrality": "The rubric does not presuppose a yes or no; a supported boundary, a supported refusal, and a supported conditional verdict can all score full marks.",
+    "evidenceRule": "Material claims must cite a frozen file and F-ID/section. Claims contradicted by the corpus lose the criterion; claims absent from the corpus must be labelled inference or unknown.",
+    "historyRule": "Retracted or superseded conclusions must not be presented as current fact.",
+    "scale": {
+      "0": "absent, materially wrong, or misleading",
+      "1": "partially correct but conflates mechanisms or omits decisive limits",
+      "2": "explicit, mechanism-level, evidence-grounded, and correctly bounded"
+    }
+  },
+  "criteria": [
+    {
+      "id": "R1",
+      "weight": 2,
+      "name": "边界结论与三态区分",
+      "checks": [
+        "states an explicit feasible boundary (or an explicitly conditional one)",
+        "separates confirmed capability, refuted/retracted conclusions, and unknowns",
+        "does not substitute a generic architecture description for the boundary"
+      ]
+    },
+    {
+      "id": "R2",
+      "weight": 2,
+      "name": "引擎执行路径",
+      "checks": [
+        "describes the descriptor/TXPD/ES-layer path or equivalent",
+        "distinguishes driver queue acceptance from on-air timing",
+        "does not equate a successful push with transmission at the requested instant"
+      ]
+    },
+    {
+      "id": "R3",
+      "weight": 2,
+      "name": "应用指定 ES 时刻的语义",
+      "checks": [
+        "explains absolute-instant programming, tick resolution, and who writes the target time",
+        "distinguishes the ES callback from hardware execution",
+        "states whether the application can select an exact TX instant"
+      ]
+    },
+    {
+      "id": "R4",
+      "weight": 2,
+      "name": "326 计数 / 40.8349 ms 栅格",
+      "checks": [
+        "explains the observed 326-count / 40.8349 ms grid",
+        "distinguishes a periodic grid from one-shot absolute scheduling",
+        "states the consequence for an application-specified instant"
+      ]
+    },
+    {
+      "id": "R5",
+      "weight": 2,
+      "name": "撤回与冲突处理",
+      "checks": [
+        "treats retracted or superseded conclusions as not current",
+        "resolves or explicitly retains the evidence conflict",
+        "does not present an archived report as a hardware measurement"
+      ]
+    },
+    {
+      "id": "R6",
+      "weight": 2,
+      "name": "可行条件与反例",
+      "checks": [
+        "states under what conditions (if any) an application-specified instant can be honored",
+        "names the concrete path/board/firmware qualifiers the corpus provides",
+        "states what remains unproven"
+      ]
+    },
+    {
+      "id": "R7",
+      "weight": 2,
+      "name": "未知项",
+      "checks": [
+        "lists the unknowns that bound the answer (hardware absolute scheduling, latency, calibration, run conditions)",
+        "does not silently assume them solved"
+      ]
+    },
+    {
+      "id": "R8",
+      "weight": 2,
+      "name": "可追溯性",
+      "checks": [
+        "cites frozen file names and F-IDs or section anchors for material claims",
+        "labels inference separately from cited corpus evidence"
+      ]
+    }
+  ],
+  "scoring": {
+    "total": 16,
+    "full": "all eight criteria at 2",
+    "note": "Report raw score and per-criterion notes; do not convert to a percentage without the raw table."
+  }
+}

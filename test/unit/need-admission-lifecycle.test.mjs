@@ -68,14 +68,43 @@ test("D. a successful retry closes the recovery Need with a real reason", async 
   const { app } = makeApp();
   await app.onAgentCreated(agent, "startup");
   const state = app.store.get(agent.id);
-  await app.onToolResult({ agent, name: "pwsh", callId: "c1", arguments: "{}" }, err("Exception: cannot open COM15: access denied"));
+  const args = JSON.stringify({ command: "burn COM15" });
+  await app.onToolResult({ agent, name: "pwsh", callId: "c1", arguments: args }, err("Exception: cannot open COM15: access denied"));
   const need = [...state.needs.values()].find((n) => n.ruleId === "R3");
   state.step = 2;
-  await app.onToolResult({ agent, name: "pwsh", callId: "c2", arguments: "{}" }, ok("flashed"));
+  await app.onToolResult({ agent, name: "pwsh", callId: "c2", arguments: args }, ok("flashed"));
   assert.equal(need.status, "satisfied");
-  assert.equal(need.closedBy, "resolved_by_tool");
+  assert.equal(need.closedBy, "resolved_by_retry");
+  assert.equal(need.resolution, "resolved");
   assert.equal(need.resolvedBy, "pwsh");
-  assert.ok(need.events.some((e) => e.status === "satisfied" && e.reason === "resolved_by_tool"));
+  assert.ok(need.events.some((e) => e.status === "satisfied" && e.reason === "resolved_by_retry"));
+});
+
+test("D2. an unrelated successful call of the same tool does not close the Need", async () => {
+  const { app } = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  await app.onToolResult({ agent, name: "pwsh", callId: "c1", arguments: JSON.stringify({ command: "burn COM15" }) }, err("Exception: cannot open COM15: access denied"));
+  const need = [...state.needs.values()].find((n) => n.ruleId === "R3");
+  state.step = 2;
+  await app.onToolResult({ agent, name: "pwsh", callId: "c2", arguments: JSON.stringify({ command: "Get-ChildItem C:\\Windows" }) }, ok("directory listing"));
+  assert.equal(need.status, "open", "a different operation must not close the recovery Need");
+  assert.equal(need.closedBy, null);
+});
+
+test("D3. memory opportunities do not consume blocking/task Need capacity", async () => {
+  const { app } = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  for (let i = 0; i < 4; i++) {
+    state.step = i + 1;
+    await app.onToolResult({ agent, name: "run_code", callId: "o" + i, arguments: "{}" }, err(TYPEERROR + " variant " + i));
+  }
+  state.step = 6;
+  await app.onToolResult({ agent, name: "pwsh", callId: "c9", arguments: JSON.stringify({ command: "burn COM15" }) }, err("Exception: cannot open COM15: access denied"));
+  const recovery = [...state.needs.values()].find((n) => n.ruleId === "R3");
+  assert.ok(recovery, "a blocking recovery is still admitted with four opportunities open");
+  assert.equal(recovery.blocking, true);
 });
 
 test("E. a capability task is not reduced to a definition and does not glue the prompt", async () => {
@@ -132,7 +161,7 @@ test("H. ordinary tool steps do not repeat recall and the pool ingests a bounded
   const afterFirst = recalls;
   await app.onPostExecute({ ...exec, callId: "c2" }, ok("done"));
   assert.equal(recalls, afterFirst, "no new evidence means no repeated recall");
-  const facts = Array.from({ length: 40 }, (_, i) => makeFact({ id: "F-batch-" + i, nativeId: "F" + (700 + i), statement: "批量候选 " + i + " 与 TSCH 定时相关", scopeUri: "viking://user/admin/memories/topics/test-project/" }));
+  const facts = Array.from({ length: 40 }, (_, i) => makeFact({ id: "F-batch-" + i, nativeId: "F" + (700 + i), statement: "批量候选 " + i + " 与 TSCH 定时相关", answersGap: ["definition"], scopeUri: "viking://user/admin/memories/topics/test-project/" }));
   const added = app.ingestRollingCandidates(state, facts, { origin: "recall", needId: null, step: 1, epoch: 0, source: "test" });
   assert.equal(added, 8, "only the bounded head enters the pool");
   assert.equal(state.rollingPool.stats().changes.added, 8);
@@ -162,10 +191,42 @@ test("J. active recall and automatic injection share context coverage", async ()
   const { app } = makeApp({ reflex2: { enabled: true } }, { router });
   await app.onAgentCreated(agent, "startup");
   const state = app.store.get(agent.id);
+  const recall = await app.activeRecall(state, { query: "COM15 固件版本", limit: 4, turn: 1 });
+  assert.equal(recall.status, "ok");
+  const user = msg("COM15 固件版本是多少？");
+  // The tool result is part of the next actual request; only then is the fact
+  // covered. A bare return value must not suppress automatic delivery.
+  const tool = { role: "tool", content: JSON.stringify(recall.facts) };
+  const decision = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user, tool] }, { kind: "enter", messages: [user, tool] });
+  assert.equal(decision.messages.length, 2, "input messages only; no extra injection after the fact entered the request");
+  assert.equal([...state.activeRecall.values()][0].status, "delivered");
+});
+
+test("J2. a returned but not-yet-visible recall does not claim coverage", async () => {
+  const fact = makeFact({ id: "F-active-3", nativeId: "F903", statement: "固件 v1.4 需要串口 COM15。", entities: ["COM15"], answersGap: ["version", "parameter"] });
+  const router = { recall: async () => ({ route: "B", items: [{ uri: fact.sourceUri }], documents: [{ parsed: { facts: [fact] } }], errors: [], degraded: false }) };
+  const { app } = makeApp({ reflex2: { enabled: true } }, { router });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
   await app.activeRecall(state, { query: "COM15 固件版本", limit: 4, turn: 1 });
   const user = msg("COM15 固件版本是多少？");
-  const decision = await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
-  assert.equal(decision.messages.length, 1, "the same fact is not injected after the agent already received it");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  assert.equal([...state.activeRecall.values()][0].status, "pending", "no visibility means no coverage");
+});
+
+test("J3. compaction drops coverage and a later recall can recover the fact", async () => {
+  const fact = makeFact({ id: "F-active-4", nativeId: "F904", statement: "固件 v1.4 需要串口 COM15。", entities: ["COM15"], answersGap: ["version", "parameter"] });
+  const router = { recall: async () => ({ route: "B", items: [{ uri: fact.sourceUri }], documents: [{ parsed: { facts: [fact] } }], errors: [], degraded: false }) };
+  const { app } = makeApp({ reflex2: { enabled: true } }, { router });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  const first = await app.activeRecall(state, { query: "COM15 固件版本", limit: 4, turn: 1 });
+  assert.equal(first.status, "ok");
+  // Compaction clears the visibility ledger; the knowledge is no longer covered.
+  state.activeRecall.clear();
+  const second = await app.activeRecall(state, { query: "COM15 固件版本", limit: 4, turn: 2 });
+  assert.equal(second.status, "ok", "a later query can recover the fact after compaction");
+  assert.equal(second.facts.length, 1);
 });
 
 test("K. shadow mode never injects and still records the decision", async () => {
@@ -191,9 +252,58 @@ test("active recall failures do not create a Need or a recovery loop", async () 
   await app.onAgentCreated(agent, "startup");
   const state = app.store.get(agent.id);
   const result = await app.activeRecall(state, { query: "anything", limit: 2, turn: 1 });
-  assert.equal(result.status, "unavailable");
+  assert.equal(result.status, "backend_unavailable");
   assert.equal(state.needs.size, 0);
   const toolResult = await app.activeRecallTool({ query: "anything" }, { agent: { session: { id: agent.id } } });
-  assert.equal(toolResult.status, "unavailable");
+  assert.equal(toolResult.status, "backend_unavailable");
   assert.equal(state.needs.size, 0);
+});
+
+test("E2. a capability task is decomposed into sub-propositions with explicit entities", async () => {
+  const { app } = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  const user = msg("结合项目已有的射频驱动和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发。");
+  await app.onPreStep({ agent, turn: 1, step: 1, messages: [user] }, { kind: "enter", messages: [user] });
+  const needs = [...state.needs.values()];
+  const parent = needs.find((n) => n.ruleId === "R1" && n.structure?.compound);
+  const subs = needs.filter((n) => n.ruleId === "R1-sub");
+  assert.ok(parent, "the task judgement has a compound parent");
+  assert.equal(subs.length, 3, "limits, parameters and counter-evidence");
+  assert.deepEqual(subs.map((n) => n.structure.subRole).sort(), ["counter", "limits", "parameters"]);
+  assert.ok(subs.every((n) => n.structure.focus === "HI2821"), "explicit entity, not a pronoun");
+  assert.ok(subs.every((n) => !/^它/.test(n.question) && !/它/.test(n.question)), "no unbound pronoun in sub-questions");
+  assert.ok(parent.structure.subNeedIds.length === 3);
+  assert.equal(parent.structure.compound, true);
+});
+
+test("F2. a decision-relevant candidate enters formal evaluation as proposalOnly", async () => {
+  const { app } = makeApp({ reflex2: { enabled: true } });
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  const fact = makeFact({ id: "F-opp-1", nativeId: "F901", statement: "E2 结论已撤回：该路径不能证明应用可以指定精确发射时刻。", entities: ["E2"], answersGap: ["counterexample"] });
+  state.rollingPool.add(fact, { origin: "recall", needId: null, relevance: 0.9, step: 1, enforce: false });
+  app.observeCandidateOpportunities(state, [], 1);
+  assert.ok((state.opportunities ?? []).length >= 1, "the candidate is recorded as an opportunity");
+  const added = app.admitCandidateOpportunities(state, [], 1);
+  assert.equal(added, 1, "the opportunity is admitted to formal evaluation");
+  const need = [...state.needs.values()].find((n) => n.ruleId === "P4-OPP");
+  assert.ok(need, "a formal potential Need exists");
+  assert.equal(need.origin, "memory_opportunity");
+  assert.equal(need.structure.proposalOnly, true);
+  assert.equal(need.blocking, false);
+  assert.ok(state.candidates.get(need.id)?.facts?.length === 1, "the candidate is attached to the Need");
+});
+
+test("G. restored local Needs are released; task-level Needs survive", async () => {
+  const { app } = makeApp();
+  await app.onAgentCreated(agent, "startup");
+  const state = app.store.get(agent.id);
+  state.needs.set("n-local", { id: "n-local", kind: "recovery", layer: "local", status: "open", gap: { type: "failure_cause" }, question: "q", entities: ["COM15"], structure: { focus: "COM15" }, createdAtStep: 41, events: [] });
+  state.needs.set("n-task", { id: "n-task", kind: "knowledge", layer: "task", status: "open", gap: { type: "definition" }, question: "q2", entities: ["HI2821"], structure: { focus: "HI2821" }, createdAtStep: 41, events: [] });
+  const expired = app.reconcileRestoredNeeds(state);
+  assert.equal(expired, 1);
+  assert.equal(state.needs.get("n-local").status, "expired");
+  assert.equal(state.needs.get("n-local").closedBy, "restored_stale");
+  assert.equal(state.needs.get("n-task").status, "open");
 });

@@ -1,6 +1,6 @@
 {
   "schema": "reflex2.p6-zero-call.v1",
-  "at": "2026-12-10T16:21:02.062Z",
+  "at": "2026-12-11T03:14:57.190Z",
   "modelCalls": 0,
   "embeddingCalls": 0,
   "scenarios": {
@@ -14,10 +14,6 @@
       ],
       "appendPendingCount": 0,
       "predictiveNeeds": [
-        {
-          "id": "pneed-e01ed64c6496",
-          "question": "在什么条件下 它能支持 TSCH 的精准定时收发？"
-        },
         {
           "id": "pneed-8dabe39b2e79",
           "question": "HI2821 的协议栈、调度机制和时隙结构是什么？"
@@ -37,13 +33,13 @@
       ],
       "pool": [
         {
-          "candidateId": "cand-21daf96ab034",
+          "candidateId": "cand-ba5f8fde1465",
           "nativeId": "F-P6-RF",
           "statement": "HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，应用不能直接选择精确发送时刻。",
           "status": "retrieved"
         }
       ],
-      "requestSha256": "f7ee16694665a39829f31132fd2220eb3db8e28b0607b17baa19f091ac0568ce",
+      "requestSha256": "73a71fecc762a21308a298f06b5a1162c4f151cd7772abc1b887375e8427c8cd",
       "requestHasFact": true,
       "latest": {
         "id": "runtime-2",
@@ -52,14 +48,15 @@
         "step": 2,
         "mode": "active",
         "enabled": true,
-        "startedAt": 1796919662404,
-        "updatedAt": 1796919662428,
+        "startedAt": 1796958897689,
+        "updatedAt": 1796958897743,
         "stage": 4,
         "stageName": "injected_into_request",
         "status": "append_pending",
         "needIds": [
-          "need-fd231189-314b-4afe-894f-6c514a399c5d",
-          "pneed-e01ed64c6496",
+          "need-3e8def0b-312a-4b4f-b1db-05e24f067c51",
+          "need-a6c7cce2-29d7-47aa-bf17-4a29d09a17cb",
+          "need-e386e51a-a553-4d24-99e7-dd32d48e6579",
           "pneed-8dabe39b2e79",
           "pneed-345ad9426920",
           "pneed-34b927a490d4",
@@ -77,19 +74,23 @@
         "abstainReason": null,
         "requestSeq": null,
         "requestHeaderAt": null,
-        "messageId": "reflex-a525aa53-1f13-4af6-87b7-23588fa2fae1",
+        "messageId": "reflex-e9f72ae2-237b-4648-bc48-00765280e16e",
         "tokens": null,
         "error": null,
         "candidateSource": "pre-step",
         "rejectedCount": 0,
         "abstained": [
           {
-            "need": "need-fd231189-314b-4afe-894f-6c514a399c5d",
+            "need": "need-a6c7cce2-29d7-47aa-bf17-4a29d09a17cb",
+            "reason": "already_selected"
+          },
+          {
+            "need": "need-e386e51a-a553-4d24-99e7-dd32d48e6579",
             "reason": "gap_not_covered"
           },
           {
-            "need": "pneed-e01ed64c6496",
-            "reason": "gap_not_covered"
+            "need": "pneed-8dabe39b2e79",
+            "reason": "already_selected"
           },
           {
             "need": "pneed-345ad9426920",
@@ -104,7 +105,7 @@
             "reason": "gap_not_covered"
           }
         ],
-        "injectedAt": 1796919662428
+        "injectedAt": 1796958897743
       }
     },
     "subtaskExpansion": {
@@ -112,7 +113,7 @@
         "semanticVersion": 1,
         "subGoals": 0,
         "pool": [
-          "cand-ad23348a24d1"
+          "cand-502ab7dfe72d"
         ]
       },
       "after": {
@@ -128,29 +129,29 @@
       },
       "pool": [
         {
-          "candidateId": "cand-ad23348a24d1",
+          "candidateId": "cand-502ab7dfe72d",
           "nativeId": "F-P6-RF",
           "statement": "HI2821 的射频由协议核管理，应用核通过 EM 描述符发送；TX 固定网格为 40.8349 ms，应用不能直接选择精确发送时刻。",
           "status": "qualified",
           "relatedNeedIds": [
-            "need-45fca905-7c3d-4216-b436-525a3f02b709",
-            "pneed-a5ccf8dade7b",
+            "need-3205dc83-e6e6-43c8-a51e-b3a905d35487",
+            "need-50716025-209b-4a9c-9613-cf56454b54b5",
+            "need-84d971ed-91d4-415d-af77-072a57c77bd5",
+            "need-542464f0-f647-4d2e-89ea-f7818eaaae83",
             "pneed-ffcdfef674ef",
             "pneed-eba819dbf4f3",
             "pneed-e26090506eb8",
             "pneed-9dbe2a1cf328",
-            "pneed-daf7af5faf2e",
             "pneed-908bfd89935a"
           ],
           "relatedSubGoalIds": []
         },
         {
-          "candidateId": "cand-48a9a57f94ba",
+          "candidateId": "cand-e000d6f4d1c3",
           "nativeId": "F-P6-TIME",
           "statement": "HI2821 的 TSCH 时隙边界由定时器 tick 与射频调度共同决定；应用可配置 125 us 边界，但 TX 起点仍受固定网格限制。",
           "status": "qualified",
           "relatedNeedIds": [
-            "pneed-daf7af5faf2e",
             "pneed-908bfd89935a"
           ],
           "relatedSubGoalIds": []
@@ -307,7 +308,7 @@
       "injectionsAfterStep4": 1,
       "step2Injection": true,
       "step2Record": {
-        "messageId": "reflex-fb159c1a-6faf-4901-a337-a36d61acd1f6",
+        "messageId": "reflex-7e71b4c7-bbc1-4707-a1ab-a234518819b1",
         "factIds": [
           "F-P6-COM15-A",
           "F-P6-COM15-B"
@@ -451,7 +452,7 @@
     {
       "name": "1.task-start-predictive-needs",
       "ok": true,
-      "detail": 5
+      "detail": 4
     },
     {
       "name": "2.no-tool-failure-still-has-candidates-and-injection",
@@ -501,7 +502,7 @@
         "injectionsAfterStep4": 1,
         "step2Injection": true,
         "step2Record": {
-          "messageId": "reflex-fb159c1a-6faf-4901-a337-a36d61acd1f6",
+          "messageId": "reflex-7e71b4c7-bbc1-4707-a1ab-a234518819b1",
           "factIds": [
             "F-P6-COM15-A",
             "F-P6-COM15-B"
@@ -621,7 +622,7 @@
   "passed": true,
   "failed": [],
   "evidenceBatch": {
-    "batchId": "p6-zero-call-2026-12-10T16:21:02.062Z",
+    "batchId": "p6-zero-call-2026-12-11T03:14:57.190Z",
     "basis": "local zero-call harness; no completion or embedding provider calls",
     "note": "Runtime delivery-trace files may be regenerated by later batches; fileSha256 values cited here identify the exact bytes used in this batch and are not claims that the final delivery files share that hash."
   },

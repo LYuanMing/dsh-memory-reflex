@@ -1,7 +1,7 @@
 {
   "sessionId": "session-panel-p8",
   "enabled": true,
-  "updatedAt": 1796919364949,
+  "updatedAt": 1796959346496,
   "toggleCount": 0,
   "lastToggleAt": null,
   "lastToggleSource": null,
@@ -16,14 +16,16 @@
     "step": 1,
     "mode": "active",
     "enabled": true,
-    "startedAt": 1796919364987,
-    "updatedAt": 1796919365029,
+    "startedAt": 1796959346567,
+    "updatedAt": 1796959346691,
     "stage": 1,
     "stageName": "retrieval_triggered",
     "status": "rejected",
     "needIds": [
-      "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
-      "pneed-f63e436b5000",
+      "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+      "need-396dc499-63b6-4f52-8054-d54328fefb29",
+      "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+      "need-c9a2e150-0199-446c-a269-b252ae17603a",
       "pneed-73656f612e99",
       "pneed-b69efd2f8324",
       "pneed-9ab204633f20"
@@ -41,17 +43,21 @@
       "reason": "predictive_task_model",
       "source": "schedule",
       "sync": false,
-      "at": 1796919365009
+      "at": 1796959346626
     },
-    "lastTriggerAt": 1796919365009,
+    "lastTriggerAt": 1796959346626,
     "rejectedCount": 0,
     "abstained": [
       {
-        "need": "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+        "need": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
         "reason": "no_candidates"
       },
       {
-        "need": "pneed-f63e436b5000",
+        "need": "need-396dc499-63b6-4f52-8054-d54328fefb29",
+        "reason": "no_candidates"
+      },
+      {
+        "need": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
         "reason": "no_candidates"
       },
       {
@@ -81,7 +87,7 @@
       "stage": 1,
       "stageName": "retrieval_triggered",
       "status": "rejected",
-      "at": 1796919364987,
+      "at": 1796959346567,
       "injectedFactIds": [],
       "abstainReason": "no_selection"
     }
@@ -130,13 +136,13 @@
         {
           "type": "tool/result",
           "summary": "run_code error Error: code run failed (exception): TypeError: Cannot read properties of undefined (reading 'map') at eval (eval at evaluate)",
-          "at": "2026-12-10T16:16:04.955Z",
+          "at": "2026-12-11T03:22:26.504Z",
           "material": true
         },
         {
           "type": "user/message",
           "summary": "u-panel: 结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
-          "at": "2026-12-10T16:16:04.987Z",
+          "at": "2026-12-11T03:22:26.568Z",
           "material": true
         }
       ],
@@ -145,7 +151,7 @@
       "taskGeneration": 0,
       "lastTransition": {
         "type": "initial",
-        "at": "2026-12-10T16:16:04.987Z",
+        "at": "2026-12-11T03:22:26.568Z",
         "taskGeneration": 0,
         "previousGoal": null,
         "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
@@ -154,7 +160,7 @@
       "boundaryHistory": [
         {
           "type": "initial",
-          "at": "2026-12-10T16:16:04.987Z",
+          "at": "2026-12-11T03:22:26.568Z",
           "taskGeneration": 0,
           "previousGoal": null,
           "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
@@ -165,7 +171,7 @@
       "seenMessages": [
         "user:u-panel"
       ],
-      "updatedAt": "2026-12-10T16:16:04.987Z"
+      "updatedAt": "2026-12-11T03:22:26.568Z"
     },
     "candidatePool": [
       {
@@ -189,8 +195,8 @@
         "factEvidence": null,
         "associationIsOriginalEvidence": false,
         "relatedNeedIds": [
-          "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
-          "pneed-f63e436b5000"
+          "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+          "need-396dc499-63b6-4f52-8054-d54328fefb29"
         ],
         "relatedSubGoalIds": [],
         "relevance": 0.2,
@@ -202,14 +208,16 @@
         "protected": false,
         "hardRejected": false,
         "rejectReason": null,
-        "retrievedAt": "2026-12-10T16:16:04.983Z",
-        "lastEvaluatedAt": "2026-12-10T16:16:05.027Z",
+        "retrievedAt": "2026-12-11T03:22:26.556Z",
+        "lastEvaluatedAt": "2026-12-11T03:22:26.684Z",
         "lastTouchedStep": 1,
         "contextEpoch": 0,
         "whyEntered": [
           "active_recall",
           "recall",
-          "served:need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+          "served:need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+          "served:need-396dc499-63b6-4f52-8054-d54328fefb29",
+          "served:need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
           "served:pneed-5df3207dcb95",
           "async-recall"
         ],
@@ -244,8 +252,8 @@
         "factEvidence": null,
         "associationIsOriginalEvidence": false,
         "relatedNeedIds": [
-          "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
-          "pneed-f63e436b5000"
+          "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+          "need-396dc499-63b6-4f52-8054-d54328fefb29"
         ],
         "relatedSubGoalIds": [],
         "relevance": 0.2,
@@ -257,8 +265,8 @@
         "protected": false,
         "hardRejected": false,
         "rejectReason": null,
-        "retrievedAt": "2026-12-10T16:16:04.983Z",
-        "lastEvaluatedAt": "2026-12-10T16:16:05.027Z",
+        "retrievedAt": "2026-12-11T03:22:26.557Z",
+        "lastEvaluatedAt": "2026-12-11T03:22:26.685Z",
         "lastTouchedStep": 1,
         "contextEpoch": 0,
         "whyEntered": [
@@ -280,7 +288,7 @@
       "counts": {
         "retrieved": 2
       },
-      "bytes": 2313,
+      "bytes": 2461,
       "softLimit": 32,
       "hardLimit": 64,
       "maxBytes": 131072,
@@ -294,13 +302,13 @@
         "expired": 0,
         "evicted": 0
       },
-      "eventCount": 4,
+      "eventCount": 6,
       "protected": 0,
       "reopenable": 0
     },
     "candidateEvents": [
       {
-        "at": "2026-12-10T16:16:04.983Z",
+        "at": "2026-12-11T03:22:26.557Z",
         "step": 1,
         "action": "entered",
         "candidateId": "cand-c555f4a852d0",
@@ -312,7 +320,7 @@
         "relevance": 0.2
       },
       {
-        "at": "2026-12-10T16:16:04.984Z",
+        "at": "2026-12-11T03:22:26.557Z",
         "step": 1,
         "action": "entered",
         "candidateId": "cand-54594aff9bc6",
@@ -324,19 +332,43 @@
         "relevance": 0.2
       },
       {
-        "at": "2026-12-10T16:16:05.013Z",
+        "at": "2026-12-11T03:22:26.639Z",
         "step": 1,
         "action": "status",
         "candidateId": "cand-c555f4a852d0",
         "factUid": null,
         "localFactId": "F120",
-        "reason": "served:need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+        "reason": "served:need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
         "needId": null,
         "status": "selected",
         "relevance": 0.2162
       },
       {
-        "at": "2026-12-10T16:16:05.015Z",
+        "at": "2026-12-11T03:22:26.642Z",
+        "step": 1,
+        "action": "status",
+        "candidateId": "cand-c555f4a852d0",
+        "factUid": null,
+        "localFactId": "F120",
+        "reason": "served:need-396dc499-63b6-4f52-8054-d54328fefb29",
+        "needId": null,
+        "status": "selected",
+        "relevance": 0.2162
+      },
+      {
+        "at": "2026-12-11T03:22:26.644Z",
+        "step": 1,
+        "action": "status",
+        "candidateId": "cand-c555f4a852d0",
+        "factUid": null,
+        "localFactId": "F120",
+        "reason": "served:need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+        "needId": null,
+        "status": "selected",
+        "relevance": 0.2162
+      },
+      {
+        "at": "2026-12-11T03:22:26.645Z",
         "step": 1,
         "action": "status",
         "candidateId": "cand-c555f4a852d0",
@@ -351,10 +383,124 @@
     "needs": {
       "current": [
         {
-          "id": "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+          "id": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
           "kind": "knowledge",
           "origin": "knowledge_gap",
           "layer": "local",
+          "gap": "condition",
+          "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」有哪些限制或能力边界？",
+          "blocking": false,
+          "focus": "HI2821",
+          "requiredAttribute": "condition",
+          "askKind": "capability",
+          "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+          "uncertain": false,
+          "compound": false,
+          "coverage": null,
+          "status": "open",
+          "createdAtStep": 1,
+          "closedAtStep": null,
+          "closedBy": null,
+          "memoryBasis": {
+            "kind": "compound_sub_proposition",
+            "askKind": "capability",
+            "role": "limits",
+            "blockingEvidence": false
+          },
+          "ruleId": "R1-sub",
+          "injectionCount": 0,
+          "lastInjectedStep": null,
+          "events": [
+            {
+              "step": 1,
+              "status": "open",
+              "reason": "admitted",
+              "ruleId": "R1-sub",
+              "at": "2026-12-11T03:22:26.593Z"
+            }
+          ]
+        },
+        {
+          "id": "need-396dc499-63b6-4f52-8054-d54328fefb29",
+          "kind": "knowledge",
+          "origin": "knowledge_gap",
+          "layer": "local",
+          "gap": "parameter",
+          "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」需要哪些参数、阈值和时序约束？",
+          "blocking": false,
+          "focus": "HI2821",
+          "requiredAttribute": "parameter",
+          "askKind": "capability",
+          "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+          "uncertain": false,
+          "compound": false,
+          "coverage": null,
+          "status": "open",
+          "createdAtStep": 1,
+          "closedAtStep": null,
+          "closedBy": null,
+          "memoryBasis": {
+            "kind": "compound_sub_proposition",
+            "askKind": "capability",
+            "role": "parameters",
+            "blockingEvidence": false
+          },
+          "ruleId": "R1-sub",
+          "injectionCount": 0,
+          "lastInjectedStep": null,
+          "events": [
+            {
+              "step": 1,
+              "status": "open",
+              "reason": "admitted",
+              "ruleId": "R1-sub",
+              "at": "2026-12-11T03:22:26.593Z"
+            }
+          ]
+        },
+        {
+          "id": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+          "kind": "knowledge",
+          "origin": "knowledge_gap",
+          "layer": "local",
+          "gap": "counterexample",
+          "question": "有哪些证据表明 HI2821 不能实现「是否能够支持 TSCH 所需的精准定时收发」？",
+          "blocking": false,
+          "focus": "HI2821",
+          "requiredAttribute": "counterexample",
+          "askKind": "capability",
+          "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+          "uncertain": false,
+          "compound": false,
+          "coverage": null,
+          "status": "open",
+          "createdAtStep": 1,
+          "closedAtStep": null,
+          "closedBy": null,
+          "memoryBasis": {
+            "kind": "compound_sub_proposition",
+            "askKind": "capability",
+            "role": "counter",
+            "blockingEvidence": false
+          },
+          "ruleId": "R1-sub",
+          "injectionCount": 0,
+          "lastInjectedStep": null,
+          "events": [
+            {
+              "step": 1,
+              "status": "open",
+              "reason": "admitted",
+              "ruleId": "R1-sub",
+              "at": "2026-12-11T03:22:26.593Z"
+            }
+          ]
+        },
+        {
+          "id": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+          "kind": "knowledge",
+          "origin": "knowledge_gap",
+          "layer": "task",
           "gap": "condition",
           "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
           "blocking": false,
@@ -363,6 +509,36 @@
           "askKind": "capability",
           "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
           "uncertain": false,
+          "compound": true,
+          "coverage": {
+            "kind": "capability",
+            "subNeeds": [
+              {
+                "id": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+                "role": "limits",
+                "status": "open",
+                "coveredFacts": [
+                  "F-panel-tsch",
+                  "F-panel-decide"
+                ]
+              },
+              {
+                "id": "need-396dc499-63b6-4f52-8054-d54328fefb29",
+                "role": "parameters",
+                "status": "open",
+                "coveredFacts": [
+                  "F-panel-tsch",
+                  "F-panel-decide"
+                ]
+              },
+              {
+                "id": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+                "role": "counter",
+                "status": "open",
+                "coveredFacts": []
+              }
+            ]
+          },
           "status": "open",
           "createdAtStep": 1,
           "closedAtStep": null,
@@ -381,38 +557,7 @@
               "status": "open",
               "reason": "admitted",
               "ruleId": "R1",
-              "at": "2026-12-10T16:16:04.998Z"
-            }
-          ]
-        },
-        {
-          "id": "pneed-f63e436b5000",
-          "kind": "knowledge",
-          "origin": "knowledge_gap",
-          "layer": "task",
-          "gap": "condition",
-          "question": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？",
-          "blocking": false,
-          "focus": "HI2821",
-          "requiredAttribute": "condition",
-          "askKind": null,
-          "decisionObject": null,
-          "uncertain": false,
-          "status": "open",
-          "createdAtStep": 1,
-          "closedAtStep": null,
-          "closedBy": null,
-          "memoryBasis": null,
-          "ruleId": "P1-predictive",
-          "injectionCount": 0,
-          "lastInjectedStep": null,
-          "events": [
-            {
-              "step": 1,
-              "status": "open",
-              "reason": "admitted",
-              "ruleId": "P1-predictive",
-              "at": "2026-12-10T16:16:05.004Z"
+              "at": "2026-12-11T03:22:26.592Z"
             }
           ]
         },
@@ -429,6 +574,8 @@
           "askKind": null,
           "decisionObject": null,
           "uncertain": false,
+          "compound": false,
+          "coverage": null,
           "status": "open",
           "createdAtStep": 1,
           "closedAtStep": null,
@@ -443,7 +590,7 @@
               "status": "open",
               "reason": "admitted",
               "ruleId": "P1-predictive",
-              "at": "2026-12-10T16:16:05.004Z"
+              "at": "2026-12-11T03:22:26.616Z"
             }
           ]
         },
@@ -460,6 +607,8 @@
           "askKind": null,
           "decisionObject": null,
           "uncertain": false,
+          "compound": false,
+          "coverage": null,
           "status": "open",
           "createdAtStep": 1,
           "closedAtStep": null,
@@ -474,7 +623,7 @@
               "status": "open",
               "reason": "admitted",
               "ruleId": "P1-predictive",
-              "at": "2026-12-10T16:16:05.004Z"
+              "at": "2026-12-11T03:22:26.616Z"
             }
           ]
         },
@@ -491,6 +640,8 @@
           "askKind": null,
           "decisionObject": null,
           "uncertain": false,
+          "compound": false,
+          "coverage": null,
           "status": "open",
           "createdAtStep": 1,
           "closedAtStep": null,
@@ -505,7 +656,7 @@
               "status": "open",
               "reason": "admitted",
               "ruleId": "P1-predictive",
-              "at": "2026-12-10T16:16:05.005Z"
+              "at": "2026-12-11T03:22:26.617Z"
             }
           ]
         },
@@ -522,6 +673,8 @@
           "askKind": null,
           "decisionObject": null,
           "uncertain": false,
+          "compound": false,
+          "coverage": null,
           "status": "open",
           "createdAtStep": 1,
           "closedAtStep": null,
@@ -536,7 +689,7 @@
               "status": "open",
               "reason": "admitted",
               "ruleId": "P1-predictive",
-              "at": "2026-12-10T16:16:05.005Z"
+              "at": "2026-12-11T03:22:26.617Z"
             }
           ]
         }
@@ -559,7 +712,7 @@
         "reason": "no_memory_basis",
         "resolvedAtStep": null,
         "resolvedBy": null,
-        "at": "2026-12-10T16:16:04.957Z",
+        "at": "2026-12-11T03:22:26.507Z",
         "panelNote": "已记录工具错误，当前没有充分依据表明需要历史记忆。"
       }
     ],
@@ -574,7 +727,7 @@
         "reason": "retracted_or_updated",
         "lexical": 0.0577,
         "step": 1,
-        "at": "2026-12-10T16:16:05.015Z"
+        "at": "2026-12-11T03:22:26.647Z"
       },
       {
         "factKey": "F124",
@@ -586,7 +739,7 @@
         "reason": "counterexample_or_limit",
         "lexical": 0,
         "step": 1,
-        "at": "2026-12-10T16:16:05.015Z"
+        "at": "2026-12-11T03:22:26.647Z"
       }
     ],
     "activeRecall": [
@@ -604,7 +757,11 @@
         "step": 1,
         "turn": 0,
         "query": "HI2821 TSCH 精准定时 历史决定 限制",
-        "at": "2026-12-10T16:16:04.982Z"
+        "at": "2026-12-11T03:22:26.556Z",
+        "status": "delivered",
+        "visibleAtStep": 2,
+        "visibleAt": "2026-12-11T03:22:26.560Z",
+        "backendStatus": "ok"
       },
       {
         "factId": "F-panel-decide",
@@ -620,7 +777,11 @@
         "step": 1,
         "turn": 0,
         "query": "HI2821 TSCH 精准定时 历史决定 限制",
-        "at": "2026-12-10T16:16:04.982Z"
+        "at": "2026-12-11T03:22:26.556Z",
+        "status": "delivered",
+        "visibleAtStep": 2,
+        "visibleAt": "2026-12-11T03:22:26.560Z",
+        "backendStatus": "ok"
       }
     ],
     "compactionEpochs": 0,
@@ -636,7 +797,7 @@
   },
   "explain": {
     "sessionId": "session-panel-p8",
-    "updatedAt": 1796919365027,
+    "updatedAt": 1796959346686,
     "latest": {
       "id": "runtime-1",
       "sessionId": "session-panel-p8",
@@ -644,20 +805,20 @@
       "step": 1,
       "mode": "active",
       "enabled": true,
-      "startedAt": 1796919364987,
-      "updatedAt": 1796919365027,
+      "startedAt": 1796959346568,
+      "updatedAt": 1796959346686,
       "requestSeq": null,
       "outcome": "abstain",
       "needs": [
         {
-          "id": "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+          "id": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
           "kind": "knowledge",
           "layer": "local",
           "persistent": false,
           "blocking": false,
           "gapType": "condition",
-          "gapDescription": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
-          "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+          "gapDescription": "sub-proposition:limits",
+          "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」有哪些限制或能力边界？",
           "entities": [
             "HI2821",
             "TSCH",
@@ -666,14 +827,14 @@
             "实验记录，判断"
           ],
           "status": "open",
-          "ruleId": "R1",
-          "confidence": 0.7,
+          "ruleId": "R1-sub",
+          "confidence": 0.6,
           "decisionId": "df-7dd6b54f91a0",
           "focus": "HI2821",
           "requiredAttribute": "condition",
           "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
           "createdAtStep": 1,
-          "admittedAt": 1796919364999,
+          "admittedAt": 1796959346599,
           "basis": {
             "type": "user-message",
             "tool": null,
@@ -681,7 +842,7 @@
             "failureClass": null,
             "step": 1,
             "turn": 5,
-            "at": 1796919364999,
+            "at": 1796959346599,
             "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
           },
           "chain": {
@@ -705,12 +866,12 @@
           "shadow": false,
           "messageId": null,
           "requestSeq": null,
-          "updatedAt": 1796919365027,
+          "updatedAt": 1796959346686,
           "rawNeed": {
-            "id": "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+            "id": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
             "kind": "knowledge",
             "layer": "local",
-            "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+            "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」有哪些限制或能力边界？",
             "entities": [
               "HI2821",
               "TSCH",
@@ -720,12 +881,12 @@
             ],
             "gap": {
               "type": "condition",
-              "description": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+              "description": "sub-proposition:limits",
               "resolved": false
             },
             "blocking": false,
             "persistent": false,
-            "ruleId": "R1",
+            "ruleId": "R1-sub",
             "status": "open",
             "createdAtStep": 1,
             "structure": {
@@ -738,7 +899,13 @@
               "decisionId": "df-7dd6b54f91a0",
               "askKind": "capability",
               "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
-              "uncertain": false
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+              "subRole": "limits",
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
             }
           },
           "recall": {
@@ -748,39 +915,43 @@
             "route": null,
             "durationMs": null,
             "error": null,
-            "at": 1796919365000
+            "at": 1796959346601
           }
         },
         {
-          "id": "pneed-f63e436b5000",
+          "id": "need-396dc499-63b6-4f52-8054-d54328fefb29",
           "kind": "knowledge",
-          "layer": "task",
-          "persistent": true,
+          "layer": "local",
+          "persistent": false,
           "blocking": false,
-          "gapType": "condition",
-          "gapDescription": "task asks feasibility; conditions and limits are likely needed before a conclusion",
-          "question": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？",
+          "gapType": "parameter",
+          "gapDescription": "sub-proposition:parameters",
+          "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」需要哪些参数、阈值和时序约束？",
           "entities": [
-            "HI2821"
+            "HI2821",
+            "TSCH",
+            "结合项目已有",
+            "射频驱动、定时器机制",
+            "实验记录，判断"
           ],
           "status": "open",
-          "ruleId": "P1-predictive",
-          "confidence": 0.7,
-          "decisionId": null,
+          "ruleId": "R1-sub",
+          "confidence": 0.6,
+          "decisionId": "df-7dd6b54f91a0",
           "focus": "HI2821",
-          "requiredAttribute": "condition",
+          "requiredAttribute": "parameter",
           "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
           "createdAtStep": 1,
-          "admittedAt": 1796919365005,
+          "admittedAt": 1796959346605,
           "basis": {
-            "type": "predictive",
+            "type": "user-message",
             "tool": null,
             "isError": false,
             "failureClass": null,
             "step": 1,
             "turn": 5,
-            "at": 1796919365005,
-            "excerpt": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？"
+            "at": 1796959346605,
+            "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
           },
           "chain": {
             "needGenerated": true,
@@ -803,46 +974,276 @@
           "shadow": false,
           "messageId": null,
           "requestSeq": null,
-          "updatedAt": 1796919365027,
+          "updatedAt": 1796959346686,
           "rawNeed": {
-            "id": "pneed-f63e436b5000",
+            "id": "need-396dc499-63b6-4f52-8054-d54328fefb29",
+            "kind": "knowledge",
+            "layer": "local",
+            "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」需要哪些参数、阈值和时序约束？",
+            "entities": [
+              "HI2821",
+              "TSCH",
+              "结合项目已有",
+              "射频驱动、定时器机制",
+              "实验记录，判断"
+            ],
+            "gap": {
+              "type": "parameter",
+              "description": "sub-proposition:parameters",
+              "resolved": false
+            },
+            "blocking": false,
+            "persistent": false,
+            "ruleId": "R1-sub",
+            "status": "open",
+            "createdAtStep": 1,
+            "structure": {
+              "focus": "HI2821",
+              "requiredAttribute": "parameter",
+              "conditions": [],
+              "evidenceRequired": "answer",
+              "defaultParameter": false,
+              "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+              "decisionId": "df-7dd6b54f91a0",
+              "askKind": "capability",
+              "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+              "subRole": "parameters",
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
+            }
+          },
+          "recall": {
+            "reason": "stimulus",
+            "source": "schedule",
+            "sync": false,
+            "route": null,
+            "durationMs": null,
+            "error": null,
+            "at": 1796959346606
+          }
+        },
+        {
+          "id": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+          "kind": "knowledge",
+          "layer": "local",
+          "persistent": false,
+          "blocking": false,
+          "gapType": "counterexample",
+          "gapDescription": "sub-proposition:counter",
+          "question": "有哪些证据表明 HI2821 不能实现「是否能够支持 TSCH 所需的精准定时收发」？",
+          "entities": [
+            "HI2821",
+            "TSCH",
+            "结合项目已有",
+            "射频驱动、定时器机制",
+            "实验记录，判断"
+          ],
+          "status": "open",
+          "ruleId": "R1-sub",
+          "confidence": 0.6,
+          "decisionId": "df-7dd6b54f91a0",
+          "focus": "HI2821",
+          "requiredAttribute": "counterexample",
+          "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+          "createdAtStep": 1,
+          "admittedAt": 1796959346607,
+          "basis": {
+            "type": "user-message",
+            "tool": null,
+            "isError": false,
+            "failureClass": null,
+            "step": 1,
+            "turn": 5,
+            "at": 1796959346607,
+            "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
+          },
+          "chain": {
+            "needGenerated": true,
+            "recallTriggered": true,
+            "candidatesFound": false,
+            "passedFilter": false,
+            "selected": false,
+            "serialized": false,
+            "inRequest": false
+          },
+          "candidateCount": 0,
+          "candidates": [],
+          "selectionRecorded": true,
+          "serializationRecorded": false,
+          "requestRecorded": false,
+          "shadowSimulated": false,
+          "selectedFactIds": [],
+          "filterReason": "no_candidates",
+          "outcome": "no_candidates",
+          "shadow": false,
+          "messageId": null,
+          "requestSeq": null,
+          "updatedAt": 1796959346686,
+          "rawNeed": {
+            "id": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+            "kind": "knowledge",
+            "layer": "local",
+            "question": "有哪些证据表明 HI2821 不能实现「是否能够支持 TSCH 所需的精准定时收发」？",
+            "entities": [
+              "HI2821",
+              "TSCH",
+              "结合项目已有",
+              "射频驱动、定时器机制",
+              "实验记录，判断"
+            ],
+            "gap": {
+              "type": "counterexample",
+              "description": "sub-proposition:counter",
+              "resolved": false
+            },
+            "blocking": false,
+            "persistent": false,
+            "ruleId": "R1-sub",
+            "status": "open",
+            "createdAtStep": 1,
+            "structure": {
+              "focus": "HI2821",
+              "requiredAttribute": "counterexample",
+              "conditions": [],
+              "evidenceRequired": "answer",
+              "defaultParameter": false,
+              "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+              "decisionId": "df-7dd6b54f91a0",
+              "askKind": "capability",
+              "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+              "subRole": "counter",
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
+            }
+          },
+          "recall": {
+            "reason": "stimulus",
+            "source": "schedule",
+            "sync": false,
+            "route": null,
+            "durationMs": null,
+            "error": null,
+            "at": 1796959346608
+          }
+        },
+        {
+          "id": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+          "kind": "knowledge",
+          "layer": "task",
+          "persistent": true,
+          "blocking": false,
+          "gapType": "condition",
+          "gapDescription": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+          "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+          "entities": [
+            "HI2821",
+            "TSCH",
+            "结合项目已有",
+            "射频驱动、定时器机制",
+            "实验记录，判断"
+          ],
+          "status": "open",
+          "ruleId": "R1",
+          "confidence": 0.7,
+          "decisionId": "df-7dd6b54f91a0",
+          "focus": "HI2821",
+          "requiredAttribute": "condition",
+          "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+          "createdAtStep": 1,
+          "admittedAt": 1796959346609,
+          "basis": {
+            "type": "user-message",
+            "tool": null,
+            "isError": false,
+            "failureClass": null,
+            "step": 1,
+            "turn": 5,
+            "at": 1796959346609,
+            "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
+          },
+          "chain": {
+            "needGenerated": true,
+            "recallTriggered": true,
+            "candidatesFound": false,
+            "passedFilter": false,
+            "selected": false,
+            "serialized": false,
+            "inRequest": false
+          },
+          "candidateCount": 0,
+          "candidates": [],
+          "selectionRecorded": false,
+          "serializationRecorded": false,
+          "requestRecorded": false,
+          "shadowSimulated": false,
+          "selectedFactIds": [],
+          "filterReason": null,
+          "outcome": "pending",
+          "shadow": false,
+          "messageId": null,
+          "requestSeq": null,
+          "updatedAt": 1796959346610,
+          "rawNeed": {
+            "id": "need-c9a2e150-0199-446c-a269-b252ae17603a",
             "kind": "knowledge",
             "layer": "task",
-            "question": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？",
+            "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
             "entities": [
-              "HI2821"
+              "HI2821",
+              "TSCH",
+              "结合项目已有",
+              "射频驱动、定时器机制",
+              "实验记录，判断"
             ],
             "gap": {
               "type": "condition",
-              "description": "task asks feasibility; conditions and limits are likely needed before a conclusion",
+              "description": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
               "resolved": false
             },
             "blocking": false,
             "persistent": true,
-            "ruleId": "P1-predictive",
+            "ruleId": "R1",
             "status": "open",
             "createdAtStep": 1,
             "structure": {
               "focus": "HI2821",
               "requiredAttribute": "condition",
               "conditions": [],
-              "evidenceRequired": null,
+              "evidenceRequired": "answer",
               "defaultParameter": false,
               "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
-              "decisionId": null,
-              "askKind": null,
-              "decisionObject": null,
-              "uncertain": false
+              "decisionId": "df-7dd6b54f91a0",
+              "askKind": "capability",
+              "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+              "uncertain": false,
+              "compound": true,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [
+                "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+                "need-396dc499-63b6-4f52-8054-d54328fefb29",
+                "need-fd13cb1a-02b7-46da-8786-051bd23ab8df"
+              ],
+              "proposalOnly": false,
+              "opportunityKey": null
             }
           },
           "recall": {
-            "reason": "predictive_task_model",
+            "reason": "stimulus",
             "source": "schedule",
             "sync": false,
             "route": null,
             "durationMs": null,
             "error": null,
-            "at": 1796919365006
+            "at": 1796959346610
           }
         },
         {
@@ -865,7 +1266,7 @@
           "requiredAttribute": "definition",
           "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
           "createdAtStep": 1,
-          "admittedAt": 1796919365006,
+          "admittedAt": 1796959346618,
           "basis": {
             "type": "predictive",
             "tool": null,
@@ -873,7 +1274,7 @@
             "failureClass": null,
             "step": 1,
             "turn": 5,
-            "at": 1796919365006,
+            "at": 1796959346618,
             "excerpt": "HI2821 的协议栈、调度机制和时隙结构是什么？"
           },
           "chain": {
@@ -897,7 +1298,7 @@
           "shadow": false,
           "messageId": null,
           "requestSeq": null,
-          "updatedAt": 1796919365027,
+          "updatedAt": 1796959346686,
           "rawNeed": {
             "id": "pneed-73656f612e99",
             "kind": "knowledge",
@@ -926,7 +1327,13 @@
               "decisionId": null,
               "askKind": null,
               "decisionObject": null,
-              "uncertain": false
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
             }
           },
           "recall": {
@@ -936,7 +1343,7 @@
             "route": null,
             "durationMs": null,
             "error": null,
-            "at": 1796919365007
+            "at": 1796959346621
           }
         },
         {
@@ -959,7 +1366,7 @@
           "requiredAttribute": "definition",
           "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
           "createdAtStep": 1,
-          "admittedAt": 1796919365007,
+          "admittedAt": 1796959346623,
           "basis": {
             "type": "predictive",
             "tool": null,
@@ -967,7 +1374,7 @@
             "failureClass": null,
             "step": 1,
             "turn": 5,
-            "at": 1796919365007,
+            "at": 1796959346623,
             "excerpt": "HI2821 的架构、射频/基带分工和工作机制是什么？"
           },
           "chain": {
@@ -991,7 +1398,7 @@
           "shadow": false,
           "messageId": null,
           "requestSeq": null,
-          "updatedAt": 1796919365027,
+          "updatedAt": 1796959346686,
           "rawNeed": {
             "id": "pneed-b69efd2f8324",
             "kind": "knowledge",
@@ -1020,7 +1427,13 @@
               "decisionId": null,
               "askKind": null,
               "decisionObject": null,
-              "uncertain": false
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
             }
           },
           "recall": {
@@ -1030,7 +1443,7 @@
             "route": null,
             "durationMs": null,
             "error": null,
-            "at": 1796919365008
+            "at": 1796959346625
           }
         },
         {
@@ -1053,7 +1466,7 @@
           "requiredAttribute": "definition",
           "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
           "createdAtStep": 1,
-          "admittedAt": 1796919365008,
+          "admittedAt": 1796959346625,
           "basis": {
             "type": "predictive",
             "tool": null,
@@ -1061,7 +1474,7 @@
             "failureClass": null,
             "step": 1,
             "turn": 5,
-            "at": 1796919365008,
+            "at": 1796959346625,
             "excerpt": "HI2821 的关键能力、限制和适用条件是什么？"
           },
           "chain": {
@@ -1085,7 +1498,7 @@
           "shadow": false,
           "messageId": null,
           "requestSeq": null,
-          "updatedAt": 1796919365027,
+          "updatedAt": 1796959346686,
           "rawNeed": {
             "id": "pneed-9ab204633f20",
             "kind": "knowledge",
@@ -1114,7 +1527,13 @@
               "decisionId": null,
               "askKind": null,
               "decisionObject": null,
-              "uncertain": false
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
             }
           },
           "recall": {
@@ -1124,7 +1543,7 @@
             "route": null,
             "durationMs": null,
             "error": null,
-            "at": 1796919365009
+            "at": 1796959346626
           }
         },
         {
@@ -1147,7 +1566,7 @@
           "requiredAttribute": "definition",
           "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
           "createdAtStep": 1,
-          "admittedAt": 1796919365009,
+          "admittedAt": 1796959346627,
           "basis": {
             "type": "predictive",
             "tool": null,
@@ -1155,7 +1574,7 @@
             "failureClass": null,
             "step": 1,
             "turn": 5,
-            "at": 1796919365009,
+            "at": 1796959346627,
             "excerpt": "TSCH 的关键能力、限制和适用条件是什么？"
           },
           "chain": {
@@ -1179,7 +1598,7 @@
           "shadow": false,
           "messageId": null,
           "requestSeq": null,
-          "updatedAt": 1796919365027,
+          "updatedAt": 1796959346686,
           "rawNeed": {
             "id": "pneed-5df3207dcb95",
             "kind": "knowledge",
@@ -1208,7 +1627,13 @@
               "decisionId": null,
               "askKind": null,
               "decisionObject": null,
-              "uncertain": false
+              "uncertain": false,
+              "compound": false,
+              "compoundOf": null,
+              "subRole": null,
+              "subNeedIds": [],
+              "proposalOnly": false,
+              "opportunityKey": null
             }
           }
         }
@@ -1222,20 +1647,20 @@
         "step": 1,
         "mode": "active",
         "enabled": true,
-        "startedAt": 1796919364987,
-        "updatedAt": 1796919365027,
+        "startedAt": 1796959346568,
+        "updatedAt": 1796959346686,
         "requestSeq": null,
         "outcome": "abstain",
         "needs": [
           {
-            "id": "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+            "id": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
             "kind": "knowledge",
             "layer": "local",
             "persistent": false,
             "blocking": false,
             "gapType": "condition",
-            "gapDescription": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
-            "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+            "gapDescription": "sub-proposition:limits",
+            "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」有哪些限制或能力边界？",
             "entities": [
               "HI2821",
               "TSCH",
@@ -1244,14 +1669,14 @@
               "实验记录，判断"
             ],
             "status": "open",
-            "ruleId": "R1",
-            "confidence": 0.7,
+            "ruleId": "R1-sub",
+            "confidence": 0.6,
             "decisionId": "df-7dd6b54f91a0",
             "focus": "HI2821",
             "requiredAttribute": "condition",
             "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
             "createdAtStep": 1,
-            "admittedAt": 1796919364999,
+            "admittedAt": 1796959346599,
             "basis": {
               "type": "user-message",
               "tool": null,
@@ -1259,7 +1684,7 @@
               "failureClass": null,
               "step": 1,
               "turn": 5,
-              "at": 1796919364999,
+              "at": 1796959346599,
               "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
             },
             "chain": {
@@ -1283,12 +1708,12 @@
             "shadow": false,
             "messageId": null,
             "requestSeq": null,
-            "updatedAt": 1796919365027,
+            "updatedAt": 1796959346686,
             "rawNeed": {
-              "id": "need-5ccebef9-9e5a-49df-a805-0ddd92c71e2f",
+              "id": "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
               "kind": "knowledge",
               "layer": "local",
-              "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+              "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」有哪些限制或能力边界？",
               "entities": [
                 "HI2821",
                 "TSCH",
@@ -1298,12 +1723,12 @@
               ],
               "gap": {
                 "type": "condition",
-                "description": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+                "description": "sub-proposition:limits",
                 "resolved": false
               },
               "blocking": false,
               "persistent": false,
-              "ruleId": "R1",
+              "ruleId": "R1-sub",
               "status": "open",
               "createdAtStep": 1,
               "structure": {
@@ -1316,7 +1741,13 @@
                 "decisionId": "df-7dd6b54f91a0",
                 "askKind": "capability",
                 "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
-                "uncertain": false
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+                "subRole": "limits",
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
               }
             },
             "recall": {
@@ -1326,39 +1757,43 @@
               "route": null,
               "durationMs": null,
               "error": null,
-              "at": 1796919365000
+              "at": 1796959346601
             }
           },
           {
-            "id": "pneed-f63e436b5000",
+            "id": "need-396dc499-63b6-4f52-8054-d54328fefb29",
             "kind": "knowledge",
-            "layer": "task",
-            "persistent": true,
+            "layer": "local",
+            "persistent": false,
             "blocking": false,
-            "gapType": "condition",
-            "gapDescription": "task asks feasibility; conditions and limits are likely needed before a conclusion",
-            "question": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？",
+            "gapType": "parameter",
+            "gapDescription": "sub-proposition:parameters",
+            "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」需要哪些参数、阈值和时序约束？",
             "entities": [
-              "HI2821"
+              "HI2821",
+              "TSCH",
+              "结合项目已有",
+              "射频驱动、定时器机制",
+              "实验记录，判断"
             ],
             "status": "open",
-            "ruleId": "P1-predictive",
-            "confidence": 0.7,
-            "decisionId": null,
+            "ruleId": "R1-sub",
+            "confidence": 0.6,
+            "decisionId": "df-7dd6b54f91a0",
             "focus": "HI2821",
-            "requiredAttribute": "condition",
+            "requiredAttribute": "parameter",
             "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
             "createdAtStep": 1,
-            "admittedAt": 1796919365005,
+            "admittedAt": 1796959346605,
             "basis": {
-              "type": "predictive",
+              "type": "user-message",
               "tool": null,
               "isError": false,
               "failureClass": null,
               "step": 1,
               "turn": 5,
-              "at": 1796919365005,
-              "excerpt": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？"
+              "at": 1796959346605,
+              "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
             },
             "chain": {
               "needGenerated": true,
@@ -1381,46 +1816,276 @@
             "shadow": false,
             "messageId": null,
             "requestSeq": null,
-            "updatedAt": 1796919365027,
+            "updatedAt": 1796959346686,
             "rawNeed": {
-              "id": "pneed-f63e436b5000",
+              "id": "need-396dc499-63b6-4f52-8054-d54328fefb29",
+              "kind": "knowledge",
+              "layer": "local",
+              "question": "HI2821 实现「是否能够支持 TSCH 所需的精准定时收发」需要哪些参数、阈值和时序约束？",
+              "entities": [
+                "HI2821",
+                "TSCH",
+                "结合项目已有",
+                "射频驱动、定时器机制",
+                "实验记录，判断"
+              ],
+              "gap": {
+                "type": "parameter",
+                "description": "sub-proposition:parameters",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R1-sub",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "HI2821",
+                "requiredAttribute": "parameter",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+                "decisionId": "df-7dd6b54f91a0",
+                "askKind": "capability",
+                "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+                "subRole": "parameters",
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "schedule",
+              "sync": false,
+              "route": null,
+              "durationMs": null,
+              "error": null,
+              "at": 1796959346606
+            }
+          },
+          {
+            "id": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+            "kind": "knowledge",
+            "layer": "local",
+            "persistent": false,
+            "blocking": false,
+            "gapType": "counterexample",
+            "gapDescription": "sub-proposition:counter",
+            "question": "有哪些证据表明 HI2821 不能实现「是否能够支持 TSCH 所需的精准定时收发」？",
+            "entities": [
+              "HI2821",
+              "TSCH",
+              "结合项目已有",
+              "射频驱动、定时器机制",
+              "实验记录，判断"
+            ],
+            "status": "open",
+            "ruleId": "R1-sub",
+            "confidence": 0.6,
+            "decisionId": "df-7dd6b54f91a0",
+            "focus": "HI2821",
+            "requiredAttribute": "counterexample",
+            "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+            "createdAtStep": 1,
+            "admittedAt": 1796959346607,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 1,
+              "turn": 5,
+              "at": 1796959346607,
+              "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": true,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": "no_candidates",
+            "outcome": "no_candidates",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796959346686,
+            "rawNeed": {
+              "id": "need-fd13cb1a-02b7-46da-8786-051bd23ab8df",
+              "kind": "knowledge",
+              "layer": "local",
+              "question": "有哪些证据表明 HI2821 不能实现「是否能够支持 TSCH 所需的精准定时收发」？",
+              "entities": [
+                "HI2821",
+                "TSCH",
+                "结合项目已有",
+                "射频驱动、定时器机制",
+                "实验记录，判断"
+              ],
+              "gap": {
+                "type": "counterexample",
+                "description": "sub-proposition:counter",
+                "resolved": false
+              },
+              "blocking": false,
+              "persistent": false,
+              "ruleId": "R1-sub",
+              "status": "open",
+              "createdAtStep": 1,
+              "structure": {
+                "focus": "HI2821",
+                "requiredAttribute": "counterexample",
+                "conditions": [],
+                "evidenceRequired": "answer",
+                "defaultParameter": false,
+                "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+                "decisionId": "df-7dd6b54f91a0",
+                "askKind": "capability",
+                "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+                "subRole": "counter",
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
+              }
+            },
+            "recall": {
+              "reason": "stimulus",
+              "source": "schedule",
+              "sync": false,
+              "route": null,
+              "durationMs": null,
+              "error": null,
+              "at": 1796959346608
+            }
+          },
+          {
+            "id": "need-c9a2e150-0199-446c-a269-b252ae17603a",
+            "kind": "knowledge",
+            "layer": "task",
+            "persistent": true,
+            "blocking": false,
+            "gapType": "condition",
+            "gapDescription": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+            "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
+            "entities": [
+              "HI2821",
+              "TSCH",
+              "结合项目已有",
+              "射频驱动、定时器机制",
+              "实验记录，判断"
+            ],
+            "status": "open",
+            "ruleId": "R1",
+            "confidence": 0.7,
+            "decisionId": "df-7dd6b54f91a0",
+            "focus": "HI2821",
+            "requiredAttribute": "condition",
+            "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
+            "createdAtStep": 1,
+            "admittedAt": 1796959346609,
+            "basis": {
+              "type": "user-message",
+              "tool": null,
+              "isError": false,
+              "failureClass": null,
+              "step": 1,
+              "turn": 5,
+              "at": 1796959346609,
+              "excerpt": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。"
+            },
+            "chain": {
+              "needGenerated": true,
+              "recallTriggered": true,
+              "candidatesFound": false,
+              "passedFilter": false,
+              "selected": false,
+              "serialized": false,
+              "inRequest": false
+            },
+            "candidateCount": 0,
+            "candidates": [],
+            "selectionRecorded": false,
+            "serializationRecorded": false,
+            "requestRecorded": false,
+            "shadowSimulated": false,
+            "selectedFactIds": [],
+            "filterReason": null,
+            "outcome": "pending",
+            "shadow": false,
+            "messageId": null,
+            "requestSeq": null,
+            "updatedAt": 1796959346610,
+            "rawNeed": {
+              "id": "need-c9a2e150-0199-446c-a269-b252ae17603a",
               "kind": "knowledge",
               "layer": "task",
-              "question": "在什么条件下 HI2821 能够支持 TSCH 所需的精准定时收发？",
+              "question": "HI2821 是否能够支持 TSCH 所需的精准定时收发？",
               "entities": [
-                "HI2821"
+                "HI2821",
+                "TSCH",
+                "结合项目已有",
+                "射频驱动、定时器机制",
+                "实验记录，判断"
               ],
               "gap": {
                 "type": "condition",
-                "description": "task asks feasibility; conditions and limits are likely needed before a conclusion",
+                "description": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
                 "resolved": false
               },
               "blocking": false,
               "persistent": true,
-              "ruleId": "P1-predictive",
+              "ruleId": "R1",
               "status": "open",
               "createdAtStep": 1,
               "structure": {
                 "focus": "HI2821",
                 "requiredAttribute": "condition",
                 "conditions": [],
-                "evidenceRequired": null,
+                "evidenceRequired": "answer",
                 "defaultParameter": false,
                 "goal": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
-                "decisionId": null,
-                "askKind": null,
-                "decisionObject": null,
-                "uncertain": false
+                "decisionId": "df-7dd6b54f91a0",
+                "askKind": "capability",
+                "decisionObject": "HI2821 是否能够支持 TSCH 所需的精准定时收发",
+                "uncertain": false,
+                "compound": true,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [
+                  "need-ec3d00d6-2edf-48bc-9e35-a3ddf8ca0c2e",
+                  "need-396dc499-63b6-4f52-8054-d54328fefb29",
+                  "need-fd13cb1a-02b7-46da-8786-051bd23ab8df"
+                ],
+                "proposalOnly": false,
+                "opportunityKey": null
               }
             },
             "recall": {
-              "reason": "predictive_task_model",
+              "reason": "stimulus",
               "source": "schedule",
               "sync": false,
               "route": null,
               "durationMs": null,
               "error": null,
-              "at": 1796919365006
+              "at": 1796959346610
             }
           },
           {
@@ -1443,7 +2108,7 @@
             "requiredAttribute": "definition",
             "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
             "createdAtStep": 1,
-            "admittedAt": 1796919365006,
+            "admittedAt": 1796959346618,
             "basis": {
               "type": "predictive",
               "tool": null,
@@ -1451,7 +2116,7 @@
               "failureClass": null,
               "step": 1,
               "turn": 5,
-              "at": 1796919365006,
+              "at": 1796959346618,
               "excerpt": "HI2821 的协议栈、调度机制和时隙结构是什么？"
             },
             "chain": {
@@ -1475,7 +2140,7 @@
             "shadow": false,
             "messageId": null,
             "requestSeq": null,
-            "updatedAt": 1796919365027,
+            "updatedAt": 1796959346686,
             "rawNeed": {
               "id": "pneed-73656f612e99",
               "kind": "knowledge",
@@ -1504,7 +2169,13 @@
                 "decisionId": null,
                 "askKind": null,
                 "decisionObject": null,
-                "uncertain": false
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
               }
             },
             "recall": {
@@ -1514,7 +2185,7 @@
               "route": null,
               "durationMs": null,
               "error": null,
-              "at": 1796919365007
+              "at": 1796959346621
             }
           },
           {
@@ -1537,7 +2208,7 @@
             "requiredAttribute": "definition",
             "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
             "createdAtStep": 1,
-            "admittedAt": 1796919365007,
+            "admittedAt": 1796959346623,
             "basis": {
               "type": "predictive",
               "tool": null,
@@ -1545,7 +2216,7 @@
               "failureClass": null,
               "step": 1,
               "turn": 5,
-              "at": 1796919365007,
+              "at": 1796959346623,
               "excerpt": "HI2821 的架构、射频/基带分工和工作机制是什么？"
             },
             "chain": {
@@ -1569,7 +2240,7 @@
             "shadow": false,
             "messageId": null,
             "requestSeq": null,
-            "updatedAt": 1796919365027,
+            "updatedAt": 1796959346686,
             "rawNeed": {
               "id": "pneed-b69efd2f8324",
               "kind": "knowledge",
@@ -1598,7 +2269,13 @@
                 "decisionId": null,
                 "askKind": null,
                 "decisionObject": null,
-                "uncertain": false
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
               }
             },
             "recall": {
@@ -1608,7 +2285,7 @@
               "route": null,
               "durationMs": null,
               "error": null,
-              "at": 1796919365008
+              "at": 1796959346625
             }
           },
           {
@@ -1631,7 +2308,7 @@
             "requiredAttribute": "definition",
             "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
             "createdAtStep": 1,
-            "admittedAt": 1796919365008,
+            "admittedAt": 1796959346625,
             "basis": {
               "type": "predictive",
               "tool": null,
@@ -1639,7 +2316,7 @@
               "failureClass": null,
               "step": 1,
               "turn": 5,
-              "at": 1796919365008,
+              "at": 1796959346625,
               "excerpt": "HI2821 的关键能力、限制和适用条件是什么？"
             },
             "chain": {
@@ -1663,7 +2340,7 @@
             "shadow": false,
             "messageId": null,
             "requestSeq": null,
-            "updatedAt": 1796919365027,
+            "updatedAt": 1796959346686,
             "rawNeed": {
               "id": "pneed-9ab204633f20",
               "kind": "knowledge",
@@ -1692,7 +2369,13 @@
                 "decisionId": null,
                 "askKind": null,
                 "decisionObject": null,
-                "uncertain": false
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
               }
             },
             "recall": {
@@ -1702,7 +2385,7 @@
               "route": null,
               "durationMs": null,
               "error": null,
-              "at": 1796919365009
+              "at": 1796959346626
             }
           },
           {
@@ -1725,7 +2408,7 @@
             "requiredAttribute": "definition",
             "task": "结合项目已有的射频驱动、定时器机制和实验记录，判断 HI2821 是否能够支持 TSCH 所需的精准定时收发，并明确已确认能力、限制和未知项。",
             "createdAtStep": 1,
-            "admittedAt": 1796919365009,
+            "admittedAt": 1796959346627,
             "basis": {
               "type": "predictive",
               "tool": null,
@@ -1733,7 +2416,7 @@
               "failureClass": null,
               "step": 1,
               "turn": 5,
-              "at": 1796919365009,
+              "at": 1796959346627,
               "excerpt": "TSCH 的关键能力、限制和适用条件是什么？"
             },
             "chain": {
@@ -1757,7 +2440,7 @@
             "shadow": false,
             "messageId": null,
             "requestSeq": null,
-            "updatedAt": 1796919365027,
+            "updatedAt": 1796959346686,
             "rawNeed": {
               "id": "pneed-5df3207dcb95",
               "kind": "knowledge",
@@ -1786,7 +2469,13 @@
                 "decisionId": null,
                 "askKind": null,
                 "decisionObject": null,
-                "uncertain": false
+                "uncertain": false,
+                "compound": false,
+                "compoundOf": null,
+                "subRole": null,
+                "subNeedIds": [],
+                "proposalOnly": false,
+                "opportunityKey": null
               }
             }
           }
